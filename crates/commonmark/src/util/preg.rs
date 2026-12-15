@@ -44,23 +44,7 @@ fn match_error(e: &php2rust_regex::MatchError) -> Error {
 
 /// `preg_match($pattern, $subject, $m, PREG_OFFSET_CAPTURE, $offset)`:
 /// the byte ranges of the groups of the first match.
-///
-/// php2rust-regex anchors `\G` at the start of the subject only, so for a
-/// pattern with `\G` and an offset the subject is matched from the offset
-/// on and the ranges are moved back. The `\G` patterns of this crate have
-/// no look-behind and no `^`, so this matches what PHP matches.
 pub fn match_at(pattern: &str, subject: &str, offset: usize) -> Result<Option<Groups>> {
-    if offset > 0 && pattern.contains("\\G") {
-        let Some(rest) = subject.get(offset..) else {
-            return Ok(None);
-        };
-        return Ok(match_at(pattern, rest, 0)?.map(|groups| {
-            groups
-                .into_iter()
-                .map(|g| g.map(|(s, e)| (s + offset, e + offset)))
-                .collect()
-        }));
-    }
     with_pattern(pattern, |p| {
         p.captures_from(subject.as_bytes(), offset)
             .map_err(|e| match_error(&e))

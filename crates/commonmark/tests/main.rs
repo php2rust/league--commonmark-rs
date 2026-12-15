@@ -44,3 +44,13 @@ mod functional {
         mod delimiter_processing_test;
     }
 }
+
+/// league/commonmark unit tests.
+mod unit {
+    mod parser {
+        mod cursor_test;
+    }
+    mod util {
+        mod regex_helper_test;
+    }
+}
