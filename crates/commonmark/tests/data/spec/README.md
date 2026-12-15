@@ -1,0 +1,11 @@
+# Spec test data
+
+Copied unchanged for the spec tests (`tests/functional/spec_test.rs` and
+the regression tests), as league/commonmark's tests read them from its
+`vendor/` directory:
+
+| File | Source | Licence |
+|---|---|---|
+| `commonmark.js-spec.txt` | commonmark/commonmark.js 0.31.1 (16ff08a7f86c2b958474bf94b515e4626a4fb8f3), `test/spec.txt`: the CommonMark Spec 0.31.2 by John MacFarlane | CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) |
+| `commonmark.js-regression.txt` | commonmark/commonmark.js 0.31.1, `test/regression.txt` | BSD 2-Clause, see `LICENSE-commonmark.js` |
+| `cmark-regression.txt` | commonmark/cmark 0.31.1 (bb3678d7a73cb02d35c8876ecd097072636200a8), `test/regression.txt` | BSD 2-Clause, see `COPYING-cmark` |

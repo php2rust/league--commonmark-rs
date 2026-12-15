@@ -21,7 +21,7 @@ allow-expect-in-tests = true
 allow-print-in-tests = true
 allow-dbg-in-tests = false
 # Product and standard names used as prose in doc comments.
-doc-valid-idents = ["PHPUnit", "XPath", ".."]
+doc-valid-idents = ["PHPUnit", "XPath", "CommonMark", "HeadingPermalink", ".."]
 
 disallowed-types = [
     # #avoid-rc-and-arc: shared ownership is a judgment call, so each use carries an

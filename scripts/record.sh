@@ -5,19 +5,19 @@
 #
 # Each target runs oracle/recorders/<target>.php in the oracle image
 # (php:8.4.27-cli-bookworm) and writes its JSON under the crate's
-# tests/data/. The recorders load zenstruck/foundry and its
+# tests/data/. The recorders load league/commonmark and its
 # dependencies from a Composer install of oracle/composer.json, made in
 # upstream/oracle-vendor/ with the composer:2 image on first use
 # (COMPOSER_PREFER_SOURCE=1 installs from Git where dist archives are not
 # reachable; CA_BUNDLE names a CA file for a proxy).
 #
-# Targets: extension
+# Targets: config-messages, fallback-xml
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 cd "$root"
 
 docker=${DOCKER:-docker}
-data=crates/foundry/tests/data
+data=crates/commonmark/tests/data
 
 install() {
     local dir=upstream/oracle-vendor
@@ -48,7 +48,7 @@ record() { # target output
 target=${1:?usage: scripts/record.sh TARGET}
 install
 case "$target" in
-    extension) record extension extension.json ;;
-    faker) data=crates/faker/tests/data record faker faker.json ;;
+    config-messages) record config_messages config_messages.json ;;
+    fallback-xml) record fallback_xml fallback_xml.json ;;
     *) echo "unknown target: $target" >&2; exit 2 ;;
 esac
