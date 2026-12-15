@@ -5,3 +5,9 @@
 
 pub mod dot_access_data;
 pub mod exception;
+pub mod extension;
+pub mod node;
+pub mod normalizer;
+pub mod parser;
+pub mod reference;
+pub mod util;
