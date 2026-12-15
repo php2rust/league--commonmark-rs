@@ -45,6 +45,7 @@ pub struct TypeSchema {
     base: Base,
     r#type: String,
     items: Option<Box<Schema>>,
+    items_key: Option<Box<Schema>>,
     range: (Option<f64>, Option<f64>),
     merge: bool,
 }
@@ -91,6 +92,7 @@ impl Expect {
             },
             r#type: r#type.to_owned(),
             items: None,
+            items_key: None,
             range: (None, None),
             merge: true,
         })
@@ -124,6 +126,11 @@ impl Expect {
     /// `Expect::arrayOf($valueType)`.
     pub fn array_of(value_type: Schema) -> Schema {
         Self::r#type("array").items(value_type)
+    }
+
+    /// `Expect::arrayOf($valueType, $keyType)`.
+    pub fn array_of_keyed(value_type: Schema, key_type: Schema) -> Schema {
+        Self::r#type("array").items_keyed(value_type, key_type)
     }
 
     /// `Expect::listOf($type)`.
@@ -233,6 +240,16 @@ impl Schema {
     pub fn items(mut self, value_type: Self) -> Self {
         if let Self::Type(t) = &mut self {
             t.items = Some(Box::new(value_type));
+        }
+        self
+    }
+
+    /// `items($valueType, $keyType)`.
+    #[must_use]
+    pub fn items_keyed(mut self, value_type: Self, key_type: Self) -> Self {
+        if let Self::Type(t) = &mut self {
+            t.items = Some(Box::new(value_type));
+            t.items_key = Some(Box::new(key_type));
         }
         self
     }
@@ -347,7 +364,21 @@ impl TypeSchema {
             let mut res = PhpArray::new();
             for (key, val) in array.iter() {
                 context.path.push(key_string(key));
-                res.insert(key.clone(), items.complete(val.clone(), context));
+                context.is_key = true;
+                let key_errors = context.errors.len();
+                if let Some(items_key) = &self.items_key {
+                    let key_value = match key {
+                        Key::Int(i) => Value::Int(*i),
+                        Key::Str(s) => Value::String(s.clone()),
+                    };
+                    items_key.complete(key_value, context);
+                }
+                context.is_key = false;
+                let key_ok = context.errors.len() == key_errors;
+                let val = items.complete(val.clone(), context);
+                if key_ok {
+                    res.insert(key.clone(), val);
+                }
                 context.path.pop();
             }
             value = Value::Array(res);
