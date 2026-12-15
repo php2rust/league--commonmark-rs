@@ -27,6 +27,15 @@ impl Text {
         })
     }
 
+    /// `new Text($contents, ['delim' => true])`: the text of a delimiter
+    /// run or bracket.
+    pub fn node_with_delim(contents: impl Into<String>) -> Node {
+        let node = Self::node(contents);
+        // Setting a top-level key cannot fail.
+        let _ = node.data_mut().set("delim", php_value::Value::Bool(true));
+        node
+    }
+
     /// `append($literal)`.
     pub fn append(&mut self, literal: &str) {
         self.literal.push_str(literal);

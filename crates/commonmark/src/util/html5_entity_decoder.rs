@@ -6,7 +6,8 @@
 use std::collections::HashMap;
 use std::sync::LazyLock;
 
-/// The HTML5 named references: `name;` to its characters.
+/// The HTML5 named references: the name (without `&` and `;`) to its
+/// characters.
 static ENTITIES: LazyLock<HashMap<String, String>> = LazyLock::new(|| {
     include_str!("../../data/html5_entities.tsv")
         .lines()
@@ -27,6 +28,7 @@ static ENTITIES: LazyLock<HashMap<String, String>> = LazyLock::new(|| {
 pub fn html_entity_decode_html5(entity: &str) -> String {
     entity
         .strip_prefix('&')
+        .and_then(|name| name.strip_suffix(';'))
         .and_then(|name| ENTITIES.get(name))
         .map_or_else(|| entity.to_owned(), Clone::clone)
 }

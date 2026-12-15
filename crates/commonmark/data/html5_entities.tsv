@@ -1,4 +1,4 @@
-# The HTML5 named character references (with their `;`), from the WHATWG
+# The HTML5 named character references (without `&` and `;`), from the WHATWG
 # list that league/commonmark's tests/unit/Util/entities.json holds: name, then
 # the code points in hex. html_entity_decode(.., ENT_HTML5) decodes these.
 AElig	C6

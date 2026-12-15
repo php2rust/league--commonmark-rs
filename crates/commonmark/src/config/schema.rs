@@ -549,7 +549,9 @@ fn is(value: &Value, expected: &str) -> bool {
             }
             "number" => matches!(value, Value::Int(_) | Value::Float(_)),
             "mixed" => true,
-            class => matches!(value, Value::Object(o) if o.instance_of(class)),
+            class => {
+                matches!(value, Value::Object(o) if o.class() == class || o.instance_of(class))
+            }
         }
     })
 }

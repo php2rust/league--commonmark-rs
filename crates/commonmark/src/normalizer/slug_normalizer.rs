@@ -5,6 +5,8 @@
 use php_value::{Key, PhpArray, Value, ops};
 
 use super::TextNormalizerInterface;
+use crate::config::ReadOnlyConfiguration;
+use crate::exception::Result;
 use crate::util::mb;
 
 /// `SlugNormalizer`.
@@ -35,6 +37,15 @@ fn is_slug_char(c: char) -> bool {
 }
 
 impl TextNormalizerInterface for SlugNormalizer {
+    fn class(&self) -> &'static str {
+        "League\\CommonMark\\Normalizer\\SlugNormalizer"
+    }
+
+    fn set_configuration(&mut self, configuration: &ReadOnlyConfiguration) -> Result<()> {
+        self.default_max_length = ops::to_int(&configuration.get("slug_normalizer/max_length")?);
+        Ok(())
+    }
+
     fn normalize(&mut self, text: &str, context: &PhpArray) -> String {
         // Add any requested prefix
         let prefix = context

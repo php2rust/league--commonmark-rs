@@ -92,6 +92,15 @@ pub const PARTIAL_LINK_DESTINATION_BRACES: &str = r"(?:<(?:[^<>\n\\\x00]++|\\.)*
 /// `RegexHelper::REGEX_LINK_DESTINATION_BRACES`.
 pub const REGEX_LINK_DESTINATION_BRACES: &str = r"/^(?:<(?:[^<>\n\\\x00]|\\.)*>)/";
 
+/// `preg_match($pattern, $subject) === 1`.
+///
+/// # Errors
+///
+/// When the pattern cannot be matched.
+pub fn matches(pattern: &str, subject: &str) -> Result<bool> {
+    preg::is_match(pattern, subject)
+}
+
 /// `isEscapable($character)`.
 pub fn is_escapable(character: &str) -> bool {
     // The class is the ASCII punctuation characters; the pattern is not

@@ -11,6 +11,7 @@ pub mod mb;
 pub mod preg;
 pub mod prioritized_list;
 pub mod regex_helper;
+pub mod spec_reader;
 pub mod url_encoder;
 pub mod xml;
 

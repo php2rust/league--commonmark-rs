@@ -41,6 +41,10 @@ impl TextNormalizer {
 }
 
 impl TextNormalizerInterface for TextNormalizer {
+    fn class(&self) -> &'static str {
+        "League\\CommonMark\\Normalizer\\TextNormalizer"
+    }
+
     fn normalize(&mut self, text: &str, _context: &PhpArray) -> String {
         Self::normalize_text(text)
     }

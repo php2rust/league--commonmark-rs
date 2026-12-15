@@ -44,7 +44,23 @@ fn match_error(e: &php2rust_regex::MatchError) -> Error {
 
 /// `preg_match($pattern, $subject, $m, PREG_OFFSET_CAPTURE, $offset)`:
 /// the byte ranges of the groups of the first match.
+///
+/// php2rust-regex anchors `\G` at the start of the subject only, so for a
+/// pattern with `\G` and an offset the subject is matched from the offset
+/// on and the ranges are moved back. The `\G` patterns of this crate have
+/// no look-behind and no `^`, so this matches what PHP matches.
 pub fn match_at(pattern: &str, subject: &str, offset: usize) -> Result<Option<Groups>> {
+    if offset > 0 && pattern.contains("\\G") {
+        let Some(rest) = subject.get(offset..) else {
+            return Ok(None);
+        };
+        return Ok(match_at(pattern, rest, 0)?.map(|groups| {
+            groups
+                .into_iter()
+                .map(|g| g.map(|(s, e)| (s + offset, e + offset)))
+                .collect()
+        }));
+    }
     with_pattern(pattern, |p| {
         p.captures_from(subject.as_bytes(), offset)
             .map_err(|e| match_error(&e))
@@ -125,4 +141,40 @@ pub fn split_whitespace(subject: &str) -> Vec<String> {
     }
     parts.push(current);
     parts
+}
+
+/// Every match of `pattern` in `subject`, as `preg_replace_callback()`
+/// visits them: the byte ranges of the groups of each match.
+///
+/// # Errors
+///
+/// When the pattern does not compile or matching fails part-way (PHP's
+/// `null` result).
+pub fn match_all(pattern: &str, subject: &str) -> Result<Vec<Groups>> {
+    with_pattern(pattern, |p| {
+        let mut found = Vec::new();
+        let mut pos = 0;
+        while pos <= subject.len() {
+            let Some(groups) = p
+                .captures_from(subject.as_bytes(), pos)
+                .map_err(|e| match_error(&e))?
+            else {
+                break;
+            };
+            let Some((start, end)) = groups.first().copied().flatten() else {
+                break;
+            };
+            pos = if end == start {
+                // An empty match: go on after the next character.
+                subject[end..]
+                    .chars()
+                    .next()
+                    .map_or(end + 1, |c| end + c.len_utf8())
+            } else {
+                end
+            };
+            found.push(groups);
+        }
+        Ok(found)
+    })
 }

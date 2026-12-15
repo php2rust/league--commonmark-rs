@@ -13,8 +13,15 @@ use std::cell::RefCell;
 use std::fmt::Debug;
 use std::rc::Rc;
 
+use php_value::{PhpArray, PhpObject, Value};
+
 pub use self::reference_parser::ReferenceParser;
 use crate::normalizer::TextNormalizer;
+
+/// `League\\CommonMark\\Reference\\Reference`.
+pub const REFERENCE: &str = "League\\CommonMark\\Reference\\Reference";
+/// `League\\CommonMark\\Reference\\ReferenceInterface`.
+pub const REFERENCE_INTERFACE: &str = "League\\CommonMark\\Reference\\ReferenceInterface";
 
 /// `Reference` (`ReferenceInterface`).
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -47,6 +54,24 @@ impl Reference {
     /// `getTitle()`.
     pub fn get_title(&self) -> &str {
         &self.title
+    }
+}
+
+impl PhpObject for Reference {
+    fn class(&self) -> &str {
+        REFERENCE
+    }
+
+    fn properties(&self) -> PhpArray {
+        let mut properties = PhpArray::new();
+        properties.insert("label", Value::from(self.label.as_str()));
+        properties.insert("destination", Value::from(self.destination.as_str()));
+        properties.insert("title", Value::from(self.title.as_str()));
+        properties
+    }
+
+    fn instance_of(&self, class: &str) -> bool {
+        class == REFERENCE || class == REFERENCE_INTERFACE
     }
 }
 

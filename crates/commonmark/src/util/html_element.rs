@@ -5,6 +5,8 @@
 
 use std::fmt;
 
+use php_value::{PhpArray, Value, ops};
+
 use super::xml;
 
 /// An attribute's value: `true` writes the bare name, `false` leaves the
@@ -228,4 +230,29 @@ impl fmt::Display for HtmlElement {
             write!(f, "></{}>", self.tag_name)
         }
     }
+}
+
+/// The attributes of a node's `attributes` data (`array<string,
+/// string|string[]|bool>`), as `new HtmlElement()` takes them.
+pub fn attributes_from_array(attributes: &PhpArray) -> Vec<(String, AttributeValue)> {
+    attributes
+        .iter()
+        .map(|(key, value)| {
+            let name = String::from_utf8_lossy(&key.bytes()).into_owned();
+            let value = match value {
+                Value::Bool(flag) => AttributeValue::Bool(*flag),
+                Value::Array(values) => values
+                    .iter()
+                    .map(|(_, v)| php_string(v))
+                    .collect::<Vec<_>>()
+                    .into(),
+                other => AttributeValue::Str(php_string(other)),
+            };
+            (name, value)
+        })
+        .collect()
+}
+
+fn php_string(value: &Value) -> String {
+    ops::to_string(value).map_or_default(|s| s.to_string_lossy().into_owned())
 }

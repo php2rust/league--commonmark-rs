@@ -33,6 +33,14 @@ impl UniqueSlugNormalizer {
 }
 
 impl TextNormalizerInterface for UniqueSlugNormalizer {
+    fn class(&self) -> &'static str {
+        "League\\CommonMark\\Normalizer\\UniqueSlugNormalizer"
+    }
+
+    fn as_unique_mut(&mut self) -> Option<&mut dyn UniqueSlugNormalizerInterface> {
+        Some(self)
+    }
+
     fn normalize(&mut self, text: &str, context: &PhpArray) -> String {
         let mut normalized = self.inner_normalizer.normalize(text, context);
 
