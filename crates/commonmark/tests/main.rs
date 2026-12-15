@@ -35,6 +35,9 @@ mod functional {
             mod common_mark_core_extension_test;
             mod common_mark_xml_test;
         }
+        mod heading_permalink {
+            mod heading_permalink_extension_test;
+        }
         mod table;
     }
     mod cmark_regression_test;
@@ -57,6 +60,9 @@ mod unit {
     mod common_mark_converter_test;
     mod markdown_converter_test;
     mod extension {
+        mod heading_permalink {
+            mod heading_permalink_processor_test;
+        }
         mod table {
             mod table_cell_renderer_test;
             mod table_cell_test;

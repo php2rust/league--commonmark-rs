@@ -37,7 +37,7 @@ src/Extension/Attributes/Node/AttributesInline.php	AttributesInline	26	pending
 src/Extension/Attributes/Parser/AttributesBlockContinueParser.php	AttributesBlockContinueParser	82	pending	
 src/Extension/Attributes/Parser/AttributesBlockStartParser.php	AttributesBlockStartParser	22	pending	
 src/Extension/Attributes/Parser/AttributesInlineParser.php	AttributesInlineParser	33	pending	
-src/Extension/Attributes/Util/AttributesHelper.php	AttributesHelper	130	pending	
+src/Extension/Attributes/Util/AttributesHelper.php	AttributesHelper	130	ported	crates/commonmark/src/extension/attributes.rs
 src/Extension/Autolink/AutolinkExtension.php	AutolinkExtension	24	pending	
 src/Extension/Autolink/EmailAutolinkParser.php	EmailAutolinkParser	27	pending	
 src/Extension/Autolink/UrlAutolinkParser.php	UrlAutolinkParser	95	pending	
@@ -156,10 +156,10 @@ src/Extension/FrontMatter/Listener/FrontMatterPostRenderListener.php	FrontMatter
 src/Extension/FrontMatter/Listener/FrontMatterPreParser.php	FrontMatterPreParser	19	pending	
 src/Extension/FrontMatter/Output/RenderedContentWithFrontMatter.php	RenderedContentWithFrontMatter	18	pending	
 src/Extension/GithubFlavoredMarkdownExtension.php	GithubFlavoredMarkdownExtension	19	pending	
-src/Extension/HeadingPermalink/HeadingPermalink.php	HeadingPermalink	16	pending	
-src/Extension/HeadingPermalink/HeadingPermalinkExtension.php	HeadingPermalinkExtension	31	pending	
-src/Extension/HeadingPermalink/HeadingPermalinkProcessor.php	HeadingPermalinkProcessor	73	pending	
-src/Extension/HeadingPermalink/HeadingPermalinkRenderer.php	HeadingPermalinkRenderer	58	pending	
+src/Extension/HeadingPermalink/HeadingPermalink.php	HeadingPermalink	16	ported	crates/commonmark/src/extension/heading_permalink.rs
+src/Extension/HeadingPermalink/HeadingPermalinkExtension.php	HeadingPermalinkExtension	31	ported	crates/commonmark/src/extension/heading_permalink.rs
+src/Extension/HeadingPermalink/HeadingPermalinkProcessor.php	HeadingPermalinkProcessor	73	ported	crates/commonmark/src/extension/heading_permalink.rs
+src/Extension/HeadingPermalink/HeadingPermalinkRenderer.php	HeadingPermalinkRenderer	58	ported	crates/commonmark/src/extension/heading_permalink.rs
 src/Extension/Highlight/HighlightExtension.php	HighlightExtension	12	pending	
 src/Extension/Highlight/Mark.php	Mark	21	pending	
 src/Extension/Highlight/MarkDelimiterProcessor.php	MarkDelimiterProcessor	45	pending	
@@ -186,17 +186,17 @@ src/Extension/Strikethrough/Strikethrough.php	Strikethrough	21	pending
 src/Extension/Strikethrough/StrikethroughDelimiterProcessor.php	StrikethroughDelimiterProcessor	45	pending	
 src/Extension/Strikethrough/StrikethroughExtension.php	StrikethroughExtension	12	pending	
 src/Extension/Strikethrough/StrikethroughRenderer.php	StrikethroughRenderer	23	pending	
-src/Extension/Table/Table.php	Table	6	pending	
-src/Extension/Table/TableCell.php	TableCell	35	pending	
-src/Extension/Table/TableCellRenderer.php	TableCellRenderer	44	pending	
-src/Extension/Table/TableExtension.php	TableExtension	43	pending	
-src/Extension/Table/TableParser.php	TableParser	123	pending	
-src/Extension/Table/TableRenderer.php	TableRenderer	26	pending	
-src/Extension/Table/TableRow.php	TableRow	6	pending	
-src/Extension/Table/TableRowRenderer.php	TableRowRenderer	25	pending	
-src/Extension/Table/TableSection.php	TableSection	26	pending	
-src/Extension/Table/TableSectionRenderer.php	TableSectionRenderer	32	pending	
-src/Extension/Table/TableStartParser.php	TableStartParser	112	pending	
+src/Extension/Table/Table.php	Table	6	ported	crates/commonmark/src/extension/table/node.rs
+src/Extension/Table/TableCell.php	TableCell	35	ported	crates/commonmark/src/extension/table/node.rs
+src/Extension/Table/TableCellRenderer.php	TableCellRenderer	44	ported	crates/commonmark/src/extension/table/renderer.rs
+src/Extension/Table/TableExtension.php	TableExtension	43	ported	crates/commonmark/src/extension/table.rs
+src/Extension/Table/TableParser.php	TableParser	123	ported	crates/commonmark/src/extension/table/parser.rs
+src/Extension/Table/TableRenderer.php	TableRenderer	26	ported	crates/commonmark/src/extension/table/renderer.rs
+src/Extension/Table/TableRow.php	TableRow	6	ported	crates/commonmark/src/extension/table/node.rs
+src/Extension/Table/TableRowRenderer.php	TableRowRenderer	25	ported	crates/commonmark/src/extension/table/renderer.rs
+src/Extension/Table/TableSection.php	TableSection	26	ported	crates/commonmark/src/extension/table/node.rs
+src/Extension/Table/TableSectionRenderer.php	TableSectionRenderer	32	ported	crates/commonmark/src/extension/table/renderer.rs
+src/Extension/Table/TableStartParser.php	TableStartParser	112	ported	crates/commonmark/src/extension/table/parser.rs
 src/Extension/TableOfContents/Node/TableOfContents.php	TableOfContents	6	pending	
 src/Extension/TableOfContents/Node/TableOfContentsPlaceholder.php	TableOfContentsPlaceholder	6	pending	
 src/Extension/TableOfContents/Node/TableOfContentsReference.php	TableOfContentsReference	23	pending	
