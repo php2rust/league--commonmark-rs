@@ -30,6 +30,12 @@ mod league_config {
 
 /// league/commonmark functional tests.
 mod functional {
+    mod extension {
+        mod common_mark {
+            mod common_mark_core_extension_test;
+            mod common_mark_xml_test;
+        }
+    }
     mod cmark_regression_test;
     mod common_mark_js_regression_test;
     mod html_input_test;
@@ -164,6 +170,11 @@ mod unit {
         }
         mod inline_parser_engine_test;
         mod markdown_parser_test;
+    }
+    mod xml {
+        mod fallback_node_xml_recorded_test;
+        mod fallback_node_xml_renderer_test;
+        mod markdown_to_xml_converter_test;
     }
     mod util {
         mod array_collection_test;

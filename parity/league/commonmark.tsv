@@ -15,8 +15,8 @@ tests/functional/Extension/Autolink/UrlAutolinkParserTest.php	UrlAutolinkParserT
 tests/functional/Extension/Autolink/UrlAutolinkParserTest.php	UrlAutolinkParserTest::testUrlAutolinks	pending	
 tests/functional/Extension/Autolink/UrlAutolinkParserTest.php	UrlAutolinkParserTest::testUrlAutolinksWithConfigurableSchemes	pending	
 tests/functional/Extension/Autolink/UrlAutolinkParserTest.php	UrlAutolinkParserTest::testUrlAutolinksWithStrikethrough	pending	
-tests/functional/Extension/CommonMark/CommonMarkCoreExtensionTest.php	CommonMarkCoreExtensionTest::testConfiguration	pending	
-tests/functional/Extension/CommonMark/CommonMarkXmlTest.php	CommonMarkXmlTest::testWithLocalData	pending	
+tests/functional/Extension/CommonMark/CommonMarkCoreExtensionTest.php	CommonMarkCoreExtensionTest::testConfiguration	ported	crates/commonmark/tests/functional/extension/common_mark/common_mark_core_extension_test.rs::testConfiguration
+tests/functional/Extension/CommonMark/CommonMarkXmlTest.php	CommonMarkXmlTest::testWithLocalData	ported	crates/commonmark/tests/functional/extension/common_mark/common_mark_xml_test.rs::testWithLocalData
 tests/functional/Extension/DefaultAttributes/DefaultAttributesConfigurationTest.php	DefaultAttributesConfigurationTest::testExplicitAttributesWinOverStrayFlatKeys	pending	
 tests/functional/Extension/DefaultAttributes/DefaultAttributesConfigurationTest.php	DefaultAttributesConfigurationTest::testInvalidAttributeMapIsRejected	pending	
 tests/functional/Extension/DefaultAttributes/DefaultAttributesConfigurationTest.php	DefaultAttributesConfigurationTest::testInvalidAttributesValueIsRejected	pending	
@@ -605,8 +605,8 @@ tests/unit/Util/RegexHelperTest.php	RegexHelperTest::testValidHtmlBlockOpenRegex
 tests/unit/Util/UrlEncoderTest.php	UrlEncoderTest::testInvalidUnicodeProducesAnException	ported	crates/commonmark/tests/unit/util/url_encoder_test.rs::testInvalidUnicodeProducesAnException
 tests/unit/Util/UrlEncoderTest.php	UrlEncoderTest::testUnescapeAndEncode	ported	crates/commonmark/tests/unit/util/url_encoder_test.rs::testUnescapeAndEncode
 tests/unit/Util/XmlTest.php	XmlTest::testEscape	ported	crates/commonmark/tests/unit/util/xml_test.rs::testEscape
-tests/unit/Xml/FallbackNodeXmlRendererTest.php	FallbackNodeXmlRendererTest::testIt	pending	
-tests/unit/Xml/MarkdownToXmlConverterTest.php	MarkdownToXmlConverterTest::testConvert	pending	
-tests/unit/Xml/MarkdownToXmlConverterTest.php	MarkdownToXmlConverterTest::testDeeplyNestedDocumentDoesNotExplodeOutputSize	pending	
-tests/unit/Xml/MarkdownToXmlConverterTest.php	MarkdownToXmlConverterTest::testInvokeReturnsSameOutputAsConvert	pending	
-tests/unit/Xml/MarkdownToXmlConverterTest.php	MarkdownToXmlConverterTest::testMaxIndentationLevelIsConfigurable	pending	
+tests/unit/Xml/FallbackNodeXmlRendererTest.php	FallbackNodeXmlRendererTest::testIt	ported	crates/commonmark/tests/unit/xml/fallback_node_xml_renderer_test.rs::testIt
+tests/unit/Xml/MarkdownToXmlConverterTest.php	MarkdownToXmlConverterTest::testConvert	ported	crates/commonmark/tests/unit/xml/markdown_to_xml_converter_test.rs::testConvert
+tests/unit/Xml/MarkdownToXmlConverterTest.php	MarkdownToXmlConverterTest::testDeeplyNestedDocumentDoesNotExplodeOutputSize	ported	crates/commonmark/tests/unit/xml/markdown_to_xml_converter_test.rs::testDeeplyNestedDocumentDoesNotExplodeOutputSize
+tests/unit/Xml/MarkdownToXmlConverterTest.php	MarkdownToXmlConverterTest::testInvokeReturnsSameOutputAsConvert	ported	crates/commonmark/tests/unit/xml/markdown_to_xml_converter_test.rs::testInvokeReturnsSameOutputAsConvert
+tests/unit/Xml/MarkdownToXmlConverterTest.php	MarkdownToXmlConverterTest::testMaxIndentationLevelIsConfigurable	ported	crates/commonmark/tests/unit/xml/markdown_to_xml_converter_test.rs::testMaxIndentationLevelIsConfigurable

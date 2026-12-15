@@ -109,6 +109,7 @@ crates/commonmark/src/extension/common_mark/renderer/inline.rs	league/commonmark
 crates/commonmark/src/extension/common_mark/renderer/inline.rs	league/commonmark	src/Extension/CommonMark/Renderer/Inline/ImageRenderer.php	a5f8f142e6c17e01da2a1df5b4da00488cc77f47
 crates/commonmark/src/extension/common_mark/renderer/inline.rs	league/commonmark	src/Extension/CommonMark/Renderer/Inline/LinkRenderer.php	a5f8f142e6c17e01da2a1df5b4da00488cc77f47
 crates/commonmark/src/extension/common_mark/renderer/inline.rs	league/commonmark	src/Extension/CommonMark/Renderer/Inline/StrongRenderer.php	a5f8f142e6c17e01da2a1df5b4da00488cc77f47
+crates/commonmark/src/extension/smart_punct.rs	league/commonmark	src/Extension/SmartPunct/Quote.php	a5f8f142e6c17e01da2a1df5b4da00488cc77f47
 crates/commonmark/src/input.rs	league/commonmark	src/Input/MarkdownInput.php	a5f8f142e6c17e01da2a1df5b4da00488cc77f47
 crates/commonmark/src/input.rs	league/commonmark	src/Input/MarkdownInputInterface.php	a5f8f142e6c17e01da2a1df5b4da00488cc77f47
 crates/commonmark/src/node.rs	league/commonmark	src/Node/Node.php	a5f8f142e6c17e01da2a1df5b4da00488cc77f47
@@ -188,6 +189,9 @@ crates/commonmark/src/util/regex_helper.rs	league/commonmark	src/Util/RegexHelpe
 crates/commonmark/src/util/spec_reader.rs	league/commonmark	src/Util/SpecReader.php	a5f8f142e6c17e01da2a1df5b4da00488cc77f47
 crates/commonmark/src/util/url_encoder.rs	league/commonmark	src/Util/UrlEncoder.php	a5f8f142e6c17e01da2a1df5b4da00488cc77f47
 crates/commonmark/src/util/xml.rs	league/commonmark	src/Util/Xml.php	a5f8f142e6c17e01da2a1df5b4da00488cc77f47
+crates/commonmark/src/xml.rs	league/commonmark	src/Xml/FallbackNodeXmlRenderer.php	a5f8f142e6c17e01da2a1df5b4da00488cc77f47
+crates/commonmark/src/xml.rs	league/commonmark	src/Xml/MarkdownToXmlConverter.php	a5f8f142e6c17e01da2a1df5b4da00488cc77f47
+crates/commonmark/src/xml.rs	league/commonmark	src/Xml/XmlRenderer.php	a5f8f142e6c17e01da2a1df5b4da00488cc77f47
 crates/commonmark/tests/dflydev/data_test.rs	dflydev/dot-access-data	tests/DataTest.php	a23a2bf4f31d3518f3ecb38660c95715dfead60f
 crates/commonmark/tests/dflydev/util_test.rs	dflydev/dot-access-data	tests/UtilTest.php	a23a2bf4f31d3518f3ecb38660c95715dfead60f
 crates/commonmark/tests/functional/cmark_regression_test.rs	league/commonmark	tests/functional/CMarkRegressionTest.php	a5f8f142e6c17e01da2a1df5b4da00488cc77f47
@@ -198,6 +202,8 @@ crates/commonmark/tests/functional/delimiter/delimiter_processing_test.rs	league
 crates/commonmark/tests/functional/delimiter/delimiter_processing_test.rs	league/commonmark	tests/functional/Delimiter/UppercaseDelimiterProcessor.php	a5f8f142e6c17e01da2a1df5b4da00488cc77f47
 crates/commonmark/tests/functional/delimiter/delimiter_processing_test.rs	league/commonmark	tests/functional/Delimiter/UppercaseText.php	a5f8f142e6c17e01da2a1df5b4da00488cc77f47
 crates/commonmark/tests/functional/delimiter/delimiter_processing_test.rs	league/commonmark	tests/functional/Delimiter/UppercaseTextRenderer.php	a5f8f142e6c17e01da2a1df5b4da00488cc77f47
+crates/commonmark/tests/functional/extension/common_mark/common_mark_core_extension_test.rs	league/commonmark	tests/functional/Extension/CommonMark/CommonMarkCoreExtensionTest.php	a5f8f142e6c17e01da2a1df5b4da00488cc77f47
+crates/commonmark/tests/functional/extension/common_mark/common_mark_xml_test.rs	league/commonmark	tests/functional/Extension/CommonMark/CommonMarkXmlTest.php	a5f8f142e6c17e01da2a1df5b4da00488cc77f47
 crates/commonmark/tests/functional/html_input_test.rs	league/commonmark	tests/functional/HtmlInputTest.php	a5f8f142e6c17e01da2a1df5b4da00488cc77f47
 crates/commonmark/tests/functional/link_label_length_test.rs	league/commonmark	tests/functional/LinkLabelLengthTest.php	a5f8f142e6c17e01da2a1df5b4da00488cc77f47
 crates/commonmark/tests/functional/local_data_test.rs	league/commonmark	tests/functional/LocalDataTest.php	a5f8f142e6c17e01da2a1df5b4da00488cc77f47
@@ -294,3 +300,5 @@ crates/commonmark/tests/unit/util/prioritized_list_test.rs	league/commonmark	tes
 crates/commonmark/tests/unit/util/regex_helper_test.rs	league/commonmark	tests/unit/Util/RegexHelperTest.php	a5f8f142e6c17e01da2a1df5b4da00488cc77f47
 crates/commonmark/tests/unit/util/url_encoder_test.rs	league/commonmark	tests/unit/Util/UrlEncoderTest.php	a5f8f142e6c17e01da2a1df5b4da00488cc77f47
 crates/commonmark/tests/unit/util/xml_test.rs	league/commonmark	tests/unit/Util/XmlTest.php	a5f8f142e6c17e01da2a1df5b4da00488cc77f47
+crates/commonmark/tests/unit/xml/fallback_node_xml_renderer_test.rs	league/commonmark	tests/unit/Xml/FallbackNodeXmlRendererTest.php	a5f8f142e6c17e01da2a1df5b4da00488cc77f47
+crates/commonmark/tests/unit/xml/markdown_to_xml_converter_test.rs	league/commonmark	tests/unit/Xml/MarkdownToXmlConverterTest.php	a5f8f142e6c17e01da2a1df5b4da00488cc77f47
