@@ -10,8 +10,8 @@ resolver = "3"
 # repositories at once, override the git sources with local paths in an
 # uncommitted .cargo/config.toml.
 [workspace.dependencies]
-php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", rev = "1298ebdf0a7263ee1a794abbfe71075344ec344f" }
-php2rust-regex = { git = "https://github.com/php2rust/compatibility-tools", rev = "1298ebdf0a7263ee1a794abbfe71075344ec344f" }
+php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", rev = "eb2a99467e9bd691c61da708819e16550c94ae71" }
+php2rust-regex = { git = "https://github.com/php2rust/compatibility-tools", rev = "eb2a99467e9bd691c61da708819e16550c94ae71" }
 
 # Unicode case mapping and folding (mb_strtolower(), MB_CASE_FOLD) and the
 # general categories PCRE's \p{..} classes test, at the ICU4X line

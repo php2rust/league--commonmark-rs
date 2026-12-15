@@ -231,7 +231,7 @@ dependencies = [
 [[package]]
 name = "php2rust-regex"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?rev=1298ebdf0a7263ee1a794abbfe71075344ec344f#1298ebdf0a7263ee1a794abbfe71075344ec344f"
+source = "git+https://github.com/php2rust/compatibility-tools?rev=eb2a99467e9bd691c61da708819e16550c94ae71#eb2a99467e9bd691c61da708819e16550c94ae71"
 dependencies = [
  "fancy-regex",
 ]
@@ -239,7 +239,7 @@ dependencies = [
 [[package]]
 name = "php2rust-value"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?rev=1298ebdf0a7263ee1a794abbfe71075344ec344f#1298ebdf0a7263ee1a794abbfe71075344ec344f"
+source = "git+https://github.com/php2rust/compatibility-tools?rev=eb2a99467e9bd691c61da708819e16550c94ae71#eb2a99467e9bd691c61da708819e16550c94ae71"
 dependencies = [
  "jiff",
 ]
