@@ -14,6 +14,7 @@
     reason = "the environment and its components are shared like PHP objects by converters, parsers and renderers"
 )]
 
+use std::any::Any;
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 use std::fmt;
@@ -26,7 +27,9 @@ use crate::config::{
 };
 use crate::delimiter::delimiter_parser::DelimiterParser;
 use crate::delimiter::processor::{DelimiterProcessorCollection, SharedDelimiterProcessor};
-use crate::event::{DOCUMENT_PARSED_EVENT, EventInterface, Listener, ListenerData};
+use crate::event::{
+    DOCUMENT_PARSED_EVENT, EventInterface, Listener, ListenerData, SharedEventDispatcher,
+};
 use crate::exception::{Error, Result};
 use crate::extension::common_mark::CommonMarkCoreExtension;
 use crate::normalizer::{
@@ -63,8 +66,20 @@ pub trait Aware {
     }
 }
 
+/// An extension as `Any`, for `instanceof`.
+pub trait AsAnyExtension {
+    /// As `Any`, for downcasting.
+    fn as_any(&self) -> &dyn Any;
+}
+
+impl<T: Any> AsAnyExtension for T {
+    fn as_any(&self) -> &dyn Any {
+        self
+    }
+}
+
 /// `ExtensionInterface` (and `ConfigurableExtensionInterface`).
-pub trait ExtensionInterface {
+pub trait ExtensionInterface: AsAnyExtension {
     /// `configureSchema($builder)` of a `ConfigurableExtensionInterface`
     /// (nothing for another extension).
     fn configure_schema(&self, builder: &mut Configuration) {
@@ -93,6 +108,7 @@ pub struct Environment {
     delimiter_processors: RefCell<DelimiterProcessorCollection>,
     renderers_by_class: RefCell<HashMap<String, PrioritizedList<SharedNodeRenderer>>>,
     listener_data: RefCell<PrioritizedList<ListenerData>>,
+    event_dispatcher: RefCell<Option<SharedEventDispatcher>>,
     config: SharedConfiguration,
     slug_normalizer: RefCell<Option<Object>>,
 }
@@ -125,6 +141,7 @@ impl Environment {
             delimiter_processors: RefCell::new(DelimiterProcessorCollection::new()),
             renderers_by_class: RefCell::new(HashMap::new()),
             listener_data: RefCell::new(PrioritizedList::default()),
+            event_dispatcher: RefCell::new(None),
             config: configuration.into_shared(),
             slug_normalizer: RefCell::new(None),
         });
@@ -143,6 +160,18 @@ impl Environment {
     /// `getConfiguration()`.
     pub fn get_configuration(&self) -> ReadOnlyConfiguration {
         reader(&self.config)
+    }
+
+    /// `mergeConfig($config)` (deprecated upstream since 2.0: the
+    /// configuration should be given to [`Environment::new`]).
+    ///
+    /// # Errors
+    ///
+    /// `AlreadyInitializedException` once the extensions are initialized.
+    pub fn merge_config(&self, config: &PhpArray) -> Result<()> {
+        self.assert_uninitialized("Failed to modify configuration.")?;
+        self.config.borrow_mut().merge(config);
+        Ok(())
     }
 
     /// `addBlockStartParser($parser, $priority)`.
@@ -336,6 +365,33 @@ impl Environment {
         Ok(self)
     }
 
+    /// `addEventListener()` with a callable on an object (`[$object,
+    /// 'method']` or an invokable object): the object gets the environment
+    /// and the configuration, as PHP gives them to an `*AwareInterface`
+    /// callable.
+    ///
+    /// # Errors
+    ///
+    /// `AlreadyInitializedException` once the extensions are initialized,
+    /// or what the object's `setConfiguration()` returns.
+    pub fn add_event_listener_on(
+        &self,
+        event_class: &str,
+        listener: Listener,
+        object: &dyn Aware,
+        priority: i64,
+    ) -> Result<&Self> {
+        self.add_event_listener(event_class, listener, priority)?;
+        self.inject_environment_and_configuration_if_needed(object)?;
+        Ok(self)
+    }
+
+    /// `setEventDispatcher($dispatcher)`: events go to it instead of to
+    /// the listeners added here.
+    pub fn set_event_dispatcher(&self, dispatcher: SharedEventDispatcher) {
+        *self.event_dispatcher.borrow_mut() = Some(dispatcher);
+    }
+
     /// `dispatch($event)`.
     ///
     /// # Errors
@@ -343,6 +399,10 @@ impl Environment {
     /// When an extension fails to register or a listener fails.
     pub fn dispatch(&self, event: &mut dyn EventInterface) -> Result<()> {
         self.initialize_extensions_if_needed()?;
+        let dispatcher = self.event_dispatcher.borrow().clone();
+        if let Some(dispatcher) = dispatcher {
+            return dispatcher.dispatch(event);
+        }
         for listener in self.get_listeners_for_event(event) {
             if event.is_propagation_stopped() {
                 return Ok(());

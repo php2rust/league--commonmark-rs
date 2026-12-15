@@ -125,7 +125,7 @@ pub fn shared(parser: impl BlockContinueParserInterface + 'static) -> SharedBloc
 }
 
 /// `BlockStartParserInterface`.
-pub trait BlockStartParserInterface: Aware + fmt::Debug {
+pub trait BlockStartParserInterface: AsAnyParser + Aware + fmt::Debug {
     /// `tryStart($cursor, $parserState)`.
     ///
     /// # Errors

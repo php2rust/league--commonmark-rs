@@ -31,6 +31,20 @@ pub const DOCUMENT_PRE_RENDER_EVENT: &str = "League\\CommonMark\\Event\\Document
 /// `League\CommonMark\Event\DocumentRenderedEvent`.
 pub const DOCUMENT_RENDERED_EVENT: &str = "League\\CommonMark\\Event\\DocumentRenderedEvent";
 
+/// `Psr\EventDispatcher\EventDispatcherInterface`: the one method the
+/// environment calls (psr/event-dispatcher has no port of its own).
+pub trait EventDispatcherInterface {
+    /// `dispatch($event)`.
+    ///
+    /// # Errors
+    ///
+    /// When a listener fails.
+    fn dispatch(&self, event: &mut dyn EventInterface) -> Result<()>;
+}
+
+/// An event dispatcher as the environment keeps it.
+pub type SharedEventDispatcher = Rc<dyn EventDispatcherInterface>;
+
 /// An event object.
 pub trait EventInterface: Any {
     /// The class and its parents, nearest first (for `is_a()`).

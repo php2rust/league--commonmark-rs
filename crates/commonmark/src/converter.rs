@@ -54,6 +54,15 @@ impl MarkdownConverter {
 
         self.html_renderer.render_document(&document_ast)
     }
+
+    /// `__invoke($input)`: the same as [`MarkdownConverter::convert`].
+    ///
+    /// # Errors
+    ///
+    /// As [`MarkdownConverter::convert`].
+    pub fn invoke(&self, input: impl AsRef<[u8]>) -> Result<RenderedContent> {
+        self.convert(input)
+    }
 }
 
 /// `CommonMarkConverter`: a converter pre-configured for CommonMark.
