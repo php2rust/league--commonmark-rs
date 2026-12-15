@@ -1,0 +1,14 @@
+# league/config at 754b3604fb2984c71f4af4a9cbe7b57f346ec1f3: upstream test	method	status	rust test
+tests/ConfigurationTest.php	ConfigurationTest::testAddSchema	pending	
+tests/ConfigurationTest.php	ConfigurationTest::testExists	pending	
+tests/ConfigurationTest.php	ConfigurationTest::testGet	pending	
+tests/ConfigurationTest.php	ConfigurationTest::testGetNonExistentPath	pending	
+tests/ConfigurationTest.php	ConfigurationTest::testGetWhenSchemaValidationFails	pending	
+tests/ConfigurationTest.php	ConfigurationTest::testMerge	pending	
+tests/ConfigurationTest.php	ConfigurationTest::testReader	pending	
+tests/ConfigurationTest.php	ConfigurationTest::testSet	pending	
+tests/ConfigurationTest.php	ConfigurationTest::testSetInvalidType	pending	
+tests/ConfigurationTest.php	ConfigurationTest::testSetNested	pending	
+tests/ConfigurationTest.php	ConfigurationTest::testSetNestedWhenOptionNotNested	pending	
+tests/ConfigurationTest.php	ConfigurationTest::testSetUndefinedKeyDoesNotThrowException	pending	
+tests/Exception/InvalidConfigurationExceptionTest.php	InvalidConfigurationExceptionTest::testForConfigOption	pending	

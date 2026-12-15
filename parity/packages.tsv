@@ -1,0 +1,7 @@
+# Upstream packages, at the version symfony/ux-toolkit v3.6.0's dev install
+# resolves (league/commonmark ^2.8, resolved on 2026-12-15).
+# Checked out at upstream/<package> by scripts/fetch-upstream.sh.
+# package	version	reference	repository
+league/commonmark	2.10.12	a5f8f142e6c17e01da2a1df5b4da00488cc77f47	https://github.com/thephpleague/commonmark.git
+league/config	v1.2.0	754b3604fb2984c71f4af4a9cbe7b57f346ec1f3	https://github.com/thephpleague/config.git
+dflydev/dot-access-data	v3.0.3	a23a2bf4f31d3518f3ecb38660c95715dfead60f	https://github.com/dflydev/dflydev-dot-access-data.git

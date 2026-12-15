@@ -1,0 +1,19 @@
+# dflydev/dot-access-data at a23a2bf4f31d3518f3ecb38660c95715dfead60f: upstream test	method	status	rust test
+tests/DataTest.php	DataTest::testAppend	pending	
+tests/DataTest.php	DataTest::testExport	pending	
+tests/DataTest.php	DataTest::testGet	pending	
+tests/DataTest.php	DataTest::testGetData	pending	
+tests/DataTest.php	DataTest::testGetDataOnNonArrayValue	pending	
+tests/DataTest.php	DataTest::testGetWhenValueDoesNotExist	pending	
+tests/DataTest.php	DataTest::testHas	pending	
+tests/DataTest.php	DataTest::testImport	pending	
+tests/DataTest.php	DataTest::testImportData	pending	
+tests/DataTest.php	DataTest::testOffsetExists	pending	
+tests/DataTest.php	DataTest::testOffsetGet	pending	
+tests/DataTest.php	DataTest::testOffsetSet	pending	
+tests/DataTest.php	DataTest::testOffsetUnset	pending	
+tests/DataTest.php	DataTest::testRemove	pending	
+tests/DataTest.php	DataTest::testSet	pending	
+tests/DataTest.php	DataTest::testSetClobberStringInPath	pending	
+tests/UtilTest.php	UtilTest::testIsAssoc	pending	
+tests/UtilTest.php	UtilTest::testMergeAssocArray	pending	
