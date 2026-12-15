@@ -47,6 +47,19 @@ mod functional {
 
 /// league/commonmark unit tests.
 mod unit {
+    mod event {
+        mod abstract_event_test;
+        mod document_parsed_event_test;
+        mod document_pre_parsed_event_test;
+        mod document_pre_render_event_test;
+        mod document_rendered_event_test;
+        mod support;
+    }
+    mod delimiter {
+        mod delimiter_processor_collection_test;
+        mod delimiter_stack_test;
+        mod delimiter_test;
+    }
     mod input {
         mod markdown_input_test;
     }
@@ -57,6 +70,10 @@ mod unit {
     }
     mod output {
         mod rendered_content_test;
+    }
+    mod reference {
+        mod reference_map_test;
+        mod reference_parser_test;
     }
     mod node {
         mod block {

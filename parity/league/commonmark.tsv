@@ -128,24 +128,24 @@ tests/unit/CommonMarkConverterTest.php	CommonMarkConverterTest::testConvertingIn
 tests/unit/CommonMarkConverterTest.php	CommonMarkConverterTest::testEmptyConstructor	pending	
 tests/unit/CommonMarkConverterTest.php	CommonMarkConverterTest::testGetEnvironmentReturnsMainEnvironmentClass	pending	
 tests/unit/CommonMarkConverterTest.php	CommonMarkConverterTest::testInvokeReturnsSameOutputAsConvert	pending	
-tests/unit/Delimiter/DelimiterProcessorCollectionTest.php	DelimiterProcessorCollectionTest::testAddNewProcessor	pending	
-tests/unit/Delimiter/DelimiterProcessorCollectionTest.php	DelimiterProcessorCollectionTest::testAddProcessorForCharacterAlreadyRegistered	pending	
-tests/unit/Delimiter/DelimiterStackTest.php	DelimiterStackTest::testAddBracket	pending	
-tests/unit/Delimiter/DelimiterStackTest.php	DelimiterStackTest::testDeactivateLinkOpeners	pending	
-tests/unit/Delimiter/DelimiterStackTest.php	DelimiterStackTest::testFindEarliest	pending	
-tests/unit/Delimiter/DelimiterStackTest.php	DelimiterStackTest::testGetIndex	pending	
-tests/unit/Delimiter/DelimiterStackTest.php	DelimiterStackTest::testPush	pending	
-tests/unit/Delimiter/DelimiterStackTest.php	DelimiterStackTest::testRemoveAll	pending	
-tests/unit/Delimiter/DelimiterStackTest.php	DelimiterStackTest::testRemoveAllWithStackBottomGiven	pending	
-tests/unit/Delimiter/DelimiterStackTest.php	DelimiterStackTest::testRemoveBracket	pending	
-tests/unit/Delimiter/DelimiterStackTest.php	DelimiterStackTest::testRemoveDelimiter	pending	
-tests/unit/Delimiter/DelimiterStackTest.php	DelimiterStackTest::testRemoveDelimitersBetween	pending	
-tests/unit/Delimiter/DelimiterStackTest.php	DelimiterStackTest::testRemoveEarlierMatches	pending	
-tests/unit/Delimiter/DelimiterTest.php	DelimiterTest::testConstructorAndGetters	pending	
-tests/unit/Delimiter/DelimiterTest.php	DelimiterTest::testSetActive	pending	
-tests/unit/Delimiter/DelimiterTest.php	DelimiterTest::testSetLength	pending	
-tests/unit/Delimiter/DelimiterTest.php	DelimiterTest::testSetNext	pending	
-tests/unit/Delimiter/DelimiterTest.php	DelimiterTest::testSetPrevious	pending	
+tests/unit/Delimiter/DelimiterProcessorCollectionTest.php	DelimiterProcessorCollectionTest::testAddNewProcessor	ported	crates/commonmark/tests/unit/delimiter/delimiter_processor_collection_test.rs::testAddNewProcessor
+tests/unit/Delimiter/DelimiterProcessorCollectionTest.php	DelimiterProcessorCollectionTest::testAddProcessorForCharacterAlreadyRegistered	ported	crates/commonmark/tests/unit/delimiter/delimiter_processor_collection_test.rs::testAddProcessorForCharacterAlreadyRegistered
+tests/unit/Delimiter/DelimiterStackTest.php	DelimiterStackTest::testAddBracket	ported	crates/commonmark/tests/unit/delimiter/delimiter_stack_test.rs::testAddBracket
+tests/unit/Delimiter/DelimiterStackTest.php	DelimiterStackTest::testDeactivateLinkOpeners	ported	crates/commonmark/tests/unit/delimiter/delimiter_stack_test.rs::testDeactivateLinkOpeners
+tests/unit/Delimiter/DelimiterStackTest.php	DelimiterStackTest::testFindEarliest	ported	crates/commonmark/tests/unit/delimiter/delimiter_stack_test.rs::testFindEarliest
+tests/unit/Delimiter/DelimiterStackTest.php	DelimiterStackTest::testGetIndex	ported	crates/commonmark/tests/unit/delimiter/delimiter_stack_test.rs::testGetIndex
+tests/unit/Delimiter/DelimiterStackTest.php	DelimiterStackTest::testPush	ported	crates/commonmark/tests/unit/delimiter/delimiter_stack_test.rs::testPush
+tests/unit/Delimiter/DelimiterStackTest.php	DelimiterStackTest::testRemoveAll	ported	crates/commonmark/tests/unit/delimiter/delimiter_stack_test.rs::testRemoveAll
+tests/unit/Delimiter/DelimiterStackTest.php	DelimiterStackTest::testRemoveAllWithStackBottomGiven	ported	crates/commonmark/tests/unit/delimiter/delimiter_stack_test.rs::testRemoveAllWithStackBottomGiven
+tests/unit/Delimiter/DelimiterStackTest.php	DelimiterStackTest::testRemoveBracket	ported	crates/commonmark/tests/unit/delimiter/delimiter_stack_test.rs::testRemoveBracket
+tests/unit/Delimiter/DelimiterStackTest.php	DelimiterStackTest::testRemoveDelimiter	ported	crates/commonmark/tests/unit/delimiter/delimiter_stack_test.rs::testRemoveDelimiter
+tests/unit/Delimiter/DelimiterStackTest.php	DelimiterStackTest::testRemoveDelimitersBetween	ported	crates/commonmark/tests/unit/delimiter/delimiter_stack_test.rs::testRemoveDelimitersBetween
+tests/unit/Delimiter/DelimiterStackTest.php	DelimiterStackTest::testRemoveEarlierMatches	ported	crates/commonmark/tests/unit/delimiter/delimiter_stack_test.rs::testRemoveEarlierMatches
+tests/unit/Delimiter/DelimiterTest.php	DelimiterTest::testConstructorAndGetters	ported	crates/commonmark/tests/unit/delimiter/delimiter_test.rs::testConstructorAndGetters
+tests/unit/Delimiter/DelimiterTest.php	DelimiterTest::testSetActive	ported	crates/commonmark/tests/unit/delimiter/delimiter_test.rs::testSetActive
+tests/unit/Delimiter/DelimiterTest.php	DelimiterTest::testSetLength	ported	crates/commonmark/tests/unit/delimiter/delimiter_test.rs::testSetLength
+tests/unit/Delimiter/DelimiterTest.php	DelimiterTest::testSetNext	ported	crates/commonmark/tests/unit/delimiter/delimiter_test.rs::testSetNext
+tests/unit/Delimiter/DelimiterTest.php	DelimiterTest::testSetPrevious	ported	crates/commonmark/tests/unit/delimiter/delimiter_test.rs::testSetPrevious
 tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testAddBlockStartParserAndGetter	pending	
 tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testAddBlockStartParserFailsAfterInitialization	pending	
 tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testAddDelimiterProcessor	pending	
@@ -188,15 +188,15 @@ tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testUniqueSlugNormal
 tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testUniqueSlugNormalizerPerDocument	pending	
 tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testUniqueSlugNormalizerPerEnvironment	pending	
 tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testUniqueSlugNormalizerWithReservedSlugs	pending	
-tests/unit/Event/AbstractEventTest.php	AbstractEventTest::testStopPropagation	pending	
-tests/unit/Event/DocumentParsedEventTest.php	DocumentParsedEventTest::testEventDispatchedAtCorrectTime	pending	
-tests/unit/Event/DocumentParsedEventTest.php	DocumentParsedEventTest::testGetDocument	pending	
-tests/unit/Event/DocumentPreParsedEventTest.php	DocumentPreParsedEventTest::testEventDispatchedAtCorrectTime	pending	
-tests/unit/Event/DocumentPreParsedEventTest.php	DocumentPreParsedEventTest::testGetDocument	pending	
-tests/unit/Event/DocumentPreRenderEventTest.php	DocumentPreRenderEventTest::testEventDispatchedAtCorrectTime	pending	
-tests/unit/Event/DocumentPreRenderEventTest.php	DocumentPreRenderEventTest::testGettersAndReplacers	pending	
-tests/unit/Event/DocumentRenderedEventTest.php	DocumentRenderedEventTest::testEventDispatchedAtCorrectTime	pending	
-tests/unit/Event/DocumentRenderedEventTest.php	DocumentRenderedEventTest::testGettersAndReplacers	pending	
+tests/unit/Event/AbstractEventTest.php	AbstractEventTest::testStopPropagation	ported	crates/commonmark/tests/unit/event/abstract_event_test.rs::testStopPropagation
+tests/unit/Event/DocumentParsedEventTest.php	DocumentParsedEventTest::testEventDispatchedAtCorrectTime	ported	crates/commonmark/tests/unit/event/document_parsed_event_test.rs::testEventDispatchedAtCorrectTime
+tests/unit/Event/DocumentParsedEventTest.php	DocumentParsedEventTest::testGetDocument	ported	crates/commonmark/tests/unit/event/document_parsed_event_test.rs::testGetDocument
+tests/unit/Event/DocumentPreParsedEventTest.php	DocumentPreParsedEventTest::testEventDispatchedAtCorrectTime	ported	crates/commonmark/tests/unit/event/document_pre_parsed_event_test.rs::testEventDispatchedAtCorrectTime
+tests/unit/Event/DocumentPreParsedEventTest.php	DocumentPreParsedEventTest::testGetDocument	ported	crates/commonmark/tests/unit/event/document_pre_parsed_event_test.rs::testGetDocument
+tests/unit/Event/DocumentPreRenderEventTest.php	DocumentPreRenderEventTest::testEventDispatchedAtCorrectTime	ported	crates/commonmark/tests/unit/event/document_pre_render_event_test.rs::testEventDispatchedAtCorrectTime
+tests/unit/Event/DocumentPreRenderEventTest.php	DocumentPreRenderEventTest::testGettersAndReplacers	ported	crates/commonmark/tests/unit/event/document_pre_render_event_test.rs::testGettersAndReplacers
+tests/unit/Event/DocumentRenderedEventTest.php	DocumentRenderedEventTest::testEventDispatchedAtCorrectTime	ported	crates/commonmark/tests/unit/event/document_rendered_event_test.rs::testEventDispatchedAtCorrectTime
+tests/unit/Event/DocumentRenderedEventTest.php	DocumentRenderedEventTest::testGettersAndReplacers	ported	crates/commonmark/tests/unit/event/document_rendered_event_test.rs::testGettersAndReplacers
 tests/unit/Extension/Attributes/Event/AttributesListenerTest.php	AttributesListenerTest::testSeededClassWithoutAnyClasses	pending	
 tests/unit/Extension/Attributes/Util/AttributesHelperTest.php	AttributesHelperTest::testFilterAttributes	pending	
 tests/unit/Extension/Attributes/Util/AttributesHelperTest.php	AttributesHelperTest::testMergeAttributes	pending	
@@ -500,17 +500,17 @@ tests/unit/Parser/InlineParserEngineTest.php	InlineParserEngineTest::testRegexTh
 tests/unit/Parser/InlineParserEngineTest.php	InlineParserEngineTest::testRegexThatMatchesBeforeThePreviousMatchEnds	pending	
 tests/unit/Parser/InlineParserEngineTest.php	InlineParserEngineTest::testRegexThatMatchesTwiceAtOnePosition	pending	
 tests/unit/Parser/MarkdownParserTest.php	MarkdownParserTest::testParsingWithInvalidUTF8	pending	
-tests/unit/Reference/ReferenceMapTest.php	ReferenceMapTest::testAddNewReference	pending	
-tests/unit/Reference/ReferenceMapTest.php	ReferenceMapTest::testCount	pending	
-tests/unit/Reference/ReferenceMapTest.php	ReferenceMapTest::testGetIterator	pending	
-tests/unit/Reference/ReferenceMapTest.php	ReferenceMapTest::testGetReferenceWhenNotExists	pending	
-tests/unit/Reference/ReferenceMapTest.php	ReferenceMapTest::testOverwriteReference	pending	
-tests/unit/Reference/ReferenceMapTest.php	ReferenceMapTest::testUnicodeCaseFolding	pending	
-tests/unit/Reference/ReferenceParserTest.php	ReferenceParserTest::testGettingReferencesKeepsATitleThatIsStillOpen	pending	
-tests/unit/Reference/ReferenceParserTest.php	ReferenceParserTest::testParenthesizedTitleCannotContainUnescapedOpeningParen	pending	
-tests/unit/Reference/ReferenceParserTest.php	ReferenceParserTest::testTextAfterDestinationOnSameLineIsNotADefinition	pending	
-tests/unit/Reference/ReferenceParserTest.php	ReferenceParserTest::testTitleFollowedByOtherTextIsNotUsed	pending	
-tests/unit/Reference/ReferenceParserTest.php	ReferenceParserTest::testUnclosedTitleIsNotUsed	pending	
+tests/unit/Reference/ReferenceMapTest.php	ReferenceMapTest::testAddNewReference	ported	crates/commonmark/tests/unit/reference/reference_map_test.rs::testAddNewReference
+tests/unit/Reference/ReferenceMapTest.php	ReferenceMapTest::testCount	ported	crates/commonmark/tests/unit/reference/reference_map_test.rs::testCount
+tests/unit/Reference/ReferenceMapTest.php	ReferenceMapTest::testGetIterator	ported	crates/commonmark/tests/unit/reference/reference_map_test.rs::testGetIterator
+tests/unit/Reference/ReferenceMapTest.php	ReferenceMapTest::testGetReferenceWhenNotExists	ported	crates/commonmark/tests/unit/reference/reference_map_test.rs::testGetReferenceWhenNotExists
+tests/unit/Reference/ReferenceMapTest.php	ReferenceMapTest::testOverwriteReference	ported	crates/commonmark/tests/unit/reference/reference_map_test.rs::testOverwriteReference
+tests/unit/Reference/ReferenceMapTest.php	ReferenceMapTest::testUnicodeCaseFolding	ported	crates/commonmark/tests/unit/reference/reference_map_test.rs::testUnicodeCaseFolding
+tests/unit/Reference/ReferenceParserTest.php	ReferenceParserTest::testGettingReferencesKeepsATitleThatIsStillOpen	ported	crates/commonmark/tests/unit/reference/reference_parser_test.rs::testGettingReferencesKeepsATitleThatIsStillOpen
+tests/unit/Reference/ReferenceParserTest.php	ReferenceParserTest::testParenthesizedTitleCannotContainUnescapedOpeningParen	ported	crates/commonmark/tests/unit/reference/reference_parser_test.rs::testParenthesizedTitleCannotContainUnescapedOpeningParen
+tests/unit/Reference/ReferenceParserTest.php	ReferenceParserTest::testTextAfterDestinationOnSameLineIsNotADefinition	ported	crates/commonmark/tests/unit/reference/reference_parser_test.rs::testTextAfterDestinationOnSameLineIsNotADefinition
+tests/unit/Reference/ReferenceParserTest.php	ReferenceParserTest::testTitleFollowedByOtherTextIsNotUsed	ported	crates/commonmark/tests/unit/reference/reference_parser_test.rs::testTitleFollowedByOtherTextIsNotUsed
+tests/unit/Reference/ReferenceParserTest.php	ReferenceParserTest::testUnclosedTitleIsNotUsed	ported	crates/commonmark/tests/unit/reference/reference_parser_test.rs::testUnclosedTitleIsNotUsed
 tests/unit/Renderer/Block/DocumentRendererTest.php	DocumentRendererTest::testRenderDocument	pending	
 tests/unit/Renderer/Block/DocumentRendererTest.php	DocumentRendererTest::testRenderEmptyDocument	pending	
 tests/unit/Renderer/Block/DocumentRendererTest.php	DocumentRendererTest::testRenderWithInvalidType	pending	

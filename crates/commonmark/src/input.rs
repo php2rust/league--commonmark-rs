@@ -5,7 +5,7 @@
 use crate::exception::{Error, Result};
 
 /// `MarkdownInput`.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct MarkdownInput {
     content: String,
     line_offset: i64,

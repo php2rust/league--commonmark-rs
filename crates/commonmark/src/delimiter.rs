@@ -109,6 +109,16 @@ impl Delimiter {
         self.previous
     }
 
+    /// `setNext($next)`.
+    pub const fn set_next(&mut self, next: Option<DelimiterId>) {
+        self.next = next;
+    }
+
+    /// `setPrevious($previous)`.
+    pub const fn set_previous(&mut self, previous: Option<DelimiterId>) {
+        self.previous = previous;
+    }
+
     /// `getLength()`.
     pub const fn get_length(&self) -> i64 {
         self.length
@@ -277,7 +287,9 @@ impl DelimiterStack {
         self.brackets.map(|id| &self.brackets_arena[id])
     }
 
-    fn find_earliest(&mut self, stack_bottom: i64) -> Option<DelimiterId> {
+    /// `findEarliest($stackBottom)` (private in PHP; upstream's tests
+    /// call it).
+    pub fn find_earliest(&mut self, stack_bottom: i64) -> Option<DelimiterId> {
         // Move back to first relevant delim.
         let mut delimiter = self.top;
         let mut last_checked = None;
@@ -323,7 +335,9 @@ impl DelimiterStack {
         self.remove_delimiter(delimiter);
     }
 
-    fn remove_delimiters_between(&mut self, opener: DelimiterId, closer: DelimiterId) {
+    /// `removeDelimitersBetween($opener, $closer)` (private in PHP;
+    /// upstream's tests call it).
+    pub fn remove_delimiters_between(&mut self, opener: DelimiterId, closer: DelimiterId) {
         let mut delimiter = self.delimiters[closer].previous;
         let opener_position = self.get_index(Some(opener));
         while let Some(d) = delimiter
@@ -512,7 +526,8 @@ impl DelimiterStack {
         Ok(())
     }
 
-    fn get_index(&mut self, delimiter: Option<DelimiterId>) -> i64 {
+    /// `getIndex($delimiter)` (private in PHP; upstream's tests call it).
+    pub fn get_index(&mut self, delimiter: Option<DelimiterId>) -> i64 {
         let Some(delimiter) = delimiter else {
             return -1;
         };
