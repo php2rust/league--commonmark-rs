@@ -400,53 +400,53 @@ tests/unit/Input/MarkdownInputTest.php	MarkdownInputTest::testInvalidContent	pen
 tests/unit/Input/MarkdownInputTest.php	MarkdownInputTest::testLineOffset	pending	
 tests/unit/MarkdownConverterTest.php	MarkdownConverterTest::testConstructorAndGetEnvironment	pending	
 tests/unit/MarkdownConverterTest.php	MarkdownConverterTest::testInvokeReturnsSameOutputAsConvert	pending	
-tests/unit/Node/Block/AbstractBlockTest.php	AbstractBlockTest::testGetSetEndLine	pending	
-tests/unit/Node/Block/AbstractBlockTest.php	AbstractBlockTest::testGetStartLine	pending	
-tests/unit/Node/Block/AbstractBlockTest.php	AbstractBlockTest::testSetParent	pending	
-tests/unit/Node/Block/AbstractBlockTest.php	AbstractBlockTest::testSetParentWithInvalidNode	pending	
-tests/unit/Node/Block/DocumentTest.php	DocumentTest::testCanContain	pending	
-tests/unit/Node/Block/DocumentTest.php	DocumentTest::testDefaultConstructorAndGetReferenceMap	pending	
-tests/unit/Node/Block/DocumentTest.php	DocumentTest::testIsCode	pending	
-tests/unit/Node/Block/DocumentTest.php	DocumentTest::testMatchesNextLine	pending	
-tests/unit/Node/Block/DocumentTest.php	DocumentTest::testReferenceMapPassedIntoConstructor	pending	
-tests/unit/Node/Inline/AdjacentTextMergerTest.php	AdjacentTextMergerTest::testMergeChildNodes	pending	
-tests/unit/Node/Inline/AdjacentTextMergerTest.php	AdjacentTextMergerTest::testMergeTextNodesBetweenExclusive	pending	
-tests/unit/Node/Inline/AdjacentTextMergerTest.php	AdjacentTextMergerTest::testMergeWithDirectlyAdjacentNodes	pending	
-tests/unit/Node/NodeIteratorTest.php	NodeIteratorTest::testIterator	pending	
-tests/unit/Node/NodeIteratorTest.php	NodeIteratorTest::testSiblingChangesWhileIterating	pending	
-tests/unit/Node/NodeTest.php	NodeTest::testClone	pending	
-tests/unit/Node/NodeTest.php	NodeTest::testCloneGivesEveryNodeInTheSubtreeItsOwnData	pending	
-tests/unit/Node/NodeTest.php	NodeTest::testCloneLeavesTheOriginalChildrenAttached	pending	
-tests/unit/Node/NodeTest.php	NodeTest::testDetachChildren	pending	
-tests/unit/Node/NodeTest.php	NodeTest::testInsertAfterWithParent	pending	
-tests/unit/Node/NodeTest.php	NodeTest::testInsertAfterWithoutParent	pending	
-tests/unit/Node/NodeTest.php	NodeTest::testInsertBeforeElementWhichAlreadyHasPrevious	pending	
-tests/unit/Node/NodeTest.php	NodeTest::testInsertBeforeElementWhichDoesNotHaveAPreviousOne	pending	
-tests/unit/Node/NodeTest.php	NodeTest::testInsertBeforeWithParent	pending	
-tests/unit/Node/NodeTest.php	NodeTest::testInsertBeforeWithoutParent	pending	
-tests/unit/Node/NodeTest.php	NodeTest::testPrependChildToChildlessParent	pending	
-tests/unit/Node/NodeTest.php	NodeTest::testPrependChildToParentWhichAlreadyHasChildren	pending	
-tests/unit/Node/NodeTest.php	NodeTest::testReplaceChildren	pending	
-tests/unit/Node/NodeWalkerTest.php	NodeWalkerTest::testResumeAt	pending	
-tests/unit/Node/NodeWalkerTest.php	NodeWalkerTest::testWalkEmptyBlockNode	pending	
-tests/unit/Node/NodeWalkerTest.php	NodeWalkerTest::testWalkEmptyInlineNode	pending	
-tests/unit/Node/NodeWalkerTest.php	NodeWalkerTest::testWalkNestedNodes	pending	
-tests/unit/Node/QueryTest.php	QueryTest::testFindAll	pending	
-tests/unit/Node/QueryTest.php	QueryTest::testFindAllWhenNothingMatches	pending	
-tests/unit/Node/QueryTest.php	QueryTest::testFindAllWithLimit	pending	
-tests/unit/Node/QueryTest.php	QueryTest::testFindAllWithMixedConditions	pending	
-tests/unit/Node/QueryTest.php	QueryTest::testFindAllWithNoCriteria	pending	
-tests/unit/Node/QueryTest.php	QueryTest::testFindOne	pending	
-tests/unit/Node/QueryTest.php	QueryTest::testFindOneWhenNothingMatches	pending	
-tests/unit/Node/QueryTest.php	QueryTest::testFindOneWithNoCriteria	pending	
-tests/unit/Node/QueryTest.php	QueryTest::testHasChild	pending	
-tests/unit/Node/QueryTest.php	QueryTest::testHasChildWithCondition	pending	
-tests/unit/Node/QueryTest.php	QueryTest::testHasParent	pending	
-tests/unit/Node/QueryTest.php	QueryTest::testHasParentWithCondition	pending	
-tests/unit/Node/QueryTest.php	QueryTest::testOrWhereUsingExpressionInterface	pending	
-tests/unit/Node/QueryTest.php	QueryTest::testType	pending	
-tests/unit/Node/QueryTest.php	QueryTest::testWhereClausesUsingExpressionInterface	pending	
-tests/unit/Node/QueryTest.php	QueryTest::testWhereUsingExpressionInterface	pending	
+tests/unit/Node/Block/AbstractBlockTest.php	AbstractBlockTest::testGetSetEndLine	ported	crates/commonmark/tests/unit/node/block/abstract_block_test.rs::testGetSetEndLine
+tests/unit/Node/Block/AbstractBlockTest.php	AbstractBlockTest::testGetStartLine	ported	crates/commonmark/tests/unit/node/block/abstract_block_test.rs::testGetStartLine
+tests/unit/Node/Block/AbstractBlockTest.php	AbstractBlockTest::testSetParent	ported	crates/commonmark/tests/unit/node/block/abstract_block_test.rs::testSetParent
+tests/unit/Node/Block/AbstractBlockTest.php	AbstractBlockTest::testSetParentWithInvalidNode	ported	crates/commonmark/tests/unit/node/block/abstract_block_test.rs::testSetParentWithInvalidNode
+tests/unit/Node/Block/DocumentTest.php	DocumentTest::testCanContain	ported	crates/commonmark/tests/unit/node/block/document_test.rs::testCanContain
+tests/unit/Node/Block/DocumentTest.php	DocumentTest::testDefaultConstructorAndGetReferenceMap	ported	crates/commonmark/tests/unit/node/block/document_test.rs::testDefaultConstructorAndGetReferenceMap
+tests/unit/Node/Block/DocumentTest.php	DocumentTest::testIsCode	ported	crates/commonmark/tests/unit/node/block/document_test.rs::testIsCode
+tests/unit/Node/Block/DocumentTest.php	DocumentTest::testMatchesNextLine	ported	crates/commonmark/tests/unit/node/block/document_test.rs::testMatchesNextLine
+tests/unit/Node/Block/DocumentTest.php	DocumentTest::testReferenceMapPassedIntoConstructor	ported	crates/commonmark/tests/unit/node/block/document_test.rs::testReferenceMapPassedIntoConstructor
+tests/unit/Node/Inline/AdjacentTextMergerTest.php	AdjacentTextMergerTest::testMergeChildNodes	ported	crates/commonmark/tests/unit/node/inline/adjacent_text_merger_test.rs::testMergeChildNodes
+tests/unit/Node/Inline/AdjacentTextMergerTest.php	AdjacentTextMergerTest::testMergeTextNodesBetweenExclusive	ported	crates/commonmark/tests/unit/node/inline/adjacent_text_merger_test.rs::testMergeTextNodesBetweenExclusive
+tests/unit/Node/Inline/AdjacentTextMergerTest.php	AdjacentTextMergerTest::testMergeWithDirectlyAdjacentNodes	ported	crates/commonmark/tests/unit/node/inline/adjacent_text_merger_test.rs::testMergeWithDirectlyAdjacentNodes
+tests/unit/Node/NodeIteratorTest.php	NodeIteratorTest::testIterator	ported	crates/commonmark/tests/unit/node/node_iterator_test.rs::testIterator
+tests/unit/Node/NodeIteratorTest.php	NodeIteratorTest::testSiblingChangesWhileIterating	ported	crates/commonmark/tests/unit/node/node_iterator_test.rs::testSiblingChangesWhileIterating
+tests/unit/Node/NodeTest.php	NodeTest::testClone	ported	crates/commonmark/tests/unit/node/node_test.rs::testClone
+tests/unit/Node/NodeTest.php	NodeTest::testCloneGivesEveryNodeInTheSubtreeItsOwnData	ported	crates/commonmark/tests/unit/node/node_test.rs::testCloneGivesEveryNodeInTheSubtreeItsOwnData
+tests/unit/Node/NodeTest.php	NodeTest::testCloneLeavesTheOriginalChildrenAttached	ported	crates/commonmark/tests/unit/node/node_test.rs::testCloneLeavesTheOriginalChildrenAttached
+tests/unit/Node/NodeTest.php	NodeTest::testDetachChildren	ported	crates/commonmark/tests/unit/node/node_test.rs::testDetachChildren
+tests/unit/Node/NodeTest.php	NodeTest::testInsertAfterWithParent	ported	crates/commonmark/tests/unit/node/node_test.rs::testInsertAfterWithParent
+tests/unit/Node/NodeTest.php	NodeTest::testInsertAfterWithoutParent	ported	crates/commonmark/tests/unit/node/node_test.rs::testInsertAfterWithoutParent
+tests/unit/Node/NodeTest.php	NodeTest::testInsertBeforeElementWhichAlreadyHasPrevious	ported	crates/commonmark/tests/unit/node/node_test.rs::testInsertBeforeElementWhichAlreadyHasPrevious
+tests/unit/Node/NodeTest.php	NodeTest::testInsertBeforeElementWhichDoesNotHaveAPreviousOne	ported	crates/commonmark/tests/unit/node/node_test.rs::testInsertBeforeElementWhichDoesNotHaveAPreviousOne
+tests/unit/Node/NodeTest.php	NodeTest::testInsertBeforeWithParent	ported	crates/commonmark/tests/unit/node/node_test.rs::testInsertBeforeWithParent
+tests/unit/Node/NodeTest.php	NodeTest::testInsertBeforeWithoutParent	ported	crates/commonmark/tests/unit/node/node_test.rs::testInsertBeforeWithoutParent
+tests/unit/Node/NodeTest.php	NodeTest::testPrependChildToChildlessParent	ported	crates/commonmark/tests/unit/node/node_test.rs::testPrependChildToChildlessParent
+tests/unit/Node/NodeTest.php	NodeTest::testPrependChildToParentWhichAlreadyHasChildren	ported	crates/commonmark/tests/unit/node/node_test.rs::testPrependChildToParentWhichAlreadyHasChildren
+tests/unit/Node/NodeTest.php	NodeTest::testReplaceChildren	ported	crates/commonmark/tests/unit/node/node_test.rs::testReplaceChildren
+tests/unit/Node/NodeWalkerTest.php	NodeWalkerTest::testResumeAt	ported	crates/commonmark/tests/unit/node/node_walker_test.rs::testResumeAt
+tests/unit/Node/NodeWalkerTest.php	NodeWalkerTest::testWalkEmptyBlockNode	ported	crates/commonmark/tests/unit/node/node_walker_test.rs::testWalkEmptyBlockNode
+tests/unit/Node/NodeWalkerTest.php	NodeWalkerTest::testWalkEmptyInlineNode	ported	crates/commonmark/tests/unit/node/node_walker_test.rs::testWalkEmptyInlineNode
+tests/unit/Node/NodeWalkerTest.php	NodeWalkerTest::testWalkNestedNodes	ported	crates/commonmark/tests/unit/node/node_walker_test.rs::testWalkNestedNodes
+tests/unit/Node/QueryTest.php	QueryTest::testFindAll	ported	crates/commonmark/tests/unit/node/query_test.rs::testFindAll
+tests/unit/Node/QueryTest.php	QueryTest::testFindAllWhenNothingMatches	ported	crates/commonmark/tests/unit/node/query_test.rs::testFindAllWhenNothingMatches
+tests/unit/Node/QueryTest.php	QueryTest::testFindAllWithLimit	ported	crates/commonmark/tests/unit/node/query_test.rs::testFindAllWithLimit
+tests/unit/Node/QueryTest.php	QueryTest::testFindAllWithMixedConditions	ported	crates/commonmark/tests/unit/node/query_test.rs::testFindAllWithMixedConditions
+tests/unit/Node/QueryTest.php	QueryTest::testFindAllWithNoCriteria	ported	crates/commonmark/tests/unit/node/query_test.rs::testFindAllWithNoCriteria
+tests/unit/Node/QueryTest.php	QueryTest::testFindOne	ported	crates/commonmark/tests/unit/node/query_test.rs::testFindOne
+tests/unit/Node/QueryTest.php	QueryTest::testFindOneWhenNothingMatches	ported	crates/commonmark/tests/unit/node/query_test.rs::testFindOneWhenNothingMatches
+tests/unit/Node/QueryTest.php	QueryTest::testFindOneWithNoCriteria	ported	crates/commonmark/tests/unit/node/query_test.rs::testFindOneWithNoCriteria
+tests/unit/Node/QueryTest.php	QueryTest::testHasChild	ported	crates/commonmark/tests/unit/node/query_test.rs::testHasChild
+tests/unit/Node/QueryTest.php	QueryTest::testHasChildWithCondition	ported	crates/commonmark/tests/unit/node/query_test.rs::testHasChildWithCondition
+tests/unit/Node/QueryTest.php	QueryTest::testHasParent	ported	crates/commonmark/tests/unit/node/query_test.rs::testHasParent
+tests/unit/Node/QueryTest.php	QueryTest::testHasParentWithCondition	ported	crates/commonmark/tests/unit/node/query_test.rs::testHasParentWithCondition
+tests/unit/Node/QueryTest.php	QueryTest::testOrWhereUsingExpressionInterface	ported	crates/commonmark/tests/unit/node/query_test.rs::testOrWhereUsingExpressionInterface
+tests/unit/Node/QueryTest.php	QueryTest::testType	ported	crates/commonmark/tests/unit/node/query_test.rs::testType
+tests/unit/Node/QueryTest.php	QueryTest::testWhereClausesUsingExpressionInterface	ported	crates/commonmark/tests/unit/node/query_test.rs::testWhereClausesUsingExpressionInterface
+tests/unit/Node/QueryTest.php	QueryTest::testWhereUsingExpressionInterface	ported	crates/commonmark/tests/unit/node/query_test.rs::testWhereUsingExpressionInterface
 tests/unit/Normalizer/SlugNormalizerTest.php	SlugNormalizerTest::testNormalize	pending	
 tests/unit/Normalizer/SlugNormalizerTest.php	SlugNormalizerTest::testNormalizeWithMaxLength	pending	
 tests/unit/Normalizer/SlugNormalizerTest.php	SlugNormalizerTest::testNormalizerWithDefaultMaxLength	pending	

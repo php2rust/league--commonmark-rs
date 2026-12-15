@@ -47,6 +47,20 @@ mod functional {
 
 /// league/commonmark unit tests.
 mod unit {
+    mod node {
+        mod block {
+            mod abstract_block_test;
+            mod document_test;
+        }
+        mod inline {
+            mod adjacent_text_merger_test;
+        }
+        mod node_iterator_test;
+        mod node_test;
+        mod node_walker_test;
+        mod query_test;
+        mod simple_node;
+    }
     mod parser {
         mod cursor_test;
     }

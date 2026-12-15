@@ -5,6 +5,7 @@
 use std::fmt;
 
 use super::{ABSTRACT_BLOCK, Node, NodeValue};
+use crate::parser::Cursor;
 use crate::reference::{SharedReferenceMap, shared_reference_map};
 
 /// `League\CommonMark\Node\Block\Document`.
@@ -37,6 +38,24 @@ impl Document {
     /// `getReferenceMap()`.
     pub fn get_reference_map(&self) -> SharedReferenceMap {
         self.reference_map.clone()
+    }
+
+    /// `canContain($block)`: a document holds any block.
+    #[expect(clippy::unused_self, reason = "an instance method in PHP")]
+    pub const fn can_contain(&self, _block: &Node) -> bool {
+        true
+    }
+
+    /// `isCode()`.
+    #[expect(clippy::unused_self, reason = "an instance method in PHP")]
+    pub const fn is_code(&self) -> bool {
+        false
+    }
+
+    /// `matchesNextLine($cursor)`: a document continues on every line.
+    #[expect(clippy::unused_self, reason = "an instance method in PHP")]
+    pub const fn matches_next_line(&self, _cursor: &Cursor) -> bool {
+        true
     }
 }
 
