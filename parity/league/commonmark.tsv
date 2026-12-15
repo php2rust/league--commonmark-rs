@@ -1,10 +1,10 @@
 # league/commonmark at a5f8f142e6c17e01da2a1df5b4da00488cc77f47: upstream test	method	status	rust test
-tests/functional/CMarkRegressionTest.php	CMarkRegressionTest::testSpecExample	pending	
-tests/functional/CommonMarkJSRegressionTest.php	CommonMarkJSRegressionTest::testSpecExample	pending	
-tests/functional/Delimiter/DelimiterProcessingTest.php	DelimiterProcessingTest::testAsymmetricDelimiterProcessing	pending	
-tests/functional/Delimiter/DelimiterProcessingTest.php	DelimiterProcessingTest::testDelimiterProcessorWithInvalidDelimiterUse	pending	
-tests/functional/Delimiter/DelimiterProcessingTest.php	DelimiterProcessingTest::testMultipleDelimitersWithDifferentLengths	pending	
-tests/functional/Delimiter/DelimiterProcessingTest.php	DelimiterProcessingTest::testMultipleDelimitersWithSameLength	pending	
+tests/functional/CMarkRegressionTest.php	CMarkRegressionTest::testSpecExample	ported	crates/commonmark/tests/functional/cmark_regression_test.rs::testSpecExample
+tests/functional/CommonMarkJSRegressionTest.php	CommonMarkJSRegressionTest::testSpecExample	ported	crates/commonmark/tests/functional/common_mark_js_regression_test.rs::testSpecExample
+tests/functional/Delimiter/DelimiterProcessingTest.php	DelimiterProcessingTest::testAsymmetricDelimiterProcessing	ported	crates/commonmark/tests/functional/delimiter/delimiter_processing_test.rs::testAsymmetricDelimiterProcessing
+tests/functional/Delimiter/DelimiterProcessingTest.php	DelimiterProcessingTest::testDelimiterProcessorWithInvalidDelimiterUse	ported	crates/commonmark/tests/functional/delimiter/delimiter_processing_test.rs::testDelimiterProcessorWithInvalidDelimiterUse
+tests/functional/Delimiter/DelimiterProcessingTest.php	DelimiterProcessingTest::testMultipleDelimitersWithDifferentLengths	ported	crates/commonmark/tests/functional/delimiter/delimiter_processing_test.rs::testMultipleDelimitersWithDifferentLengths
+tests/functional/Delimiter/DelimiterProcessingTest.php	DelimiterProcessingTest::testMultipleDelimitersWithSameLength	ported	crates/commonmark/tests/functional/delimiter/delimiter_processing_test.rs::testMultipleDelimitersWithSameLength
 tests/functional/Extension/Attributes/AttributeNameCaseTest.php	AttributeNameCaseTest::testAttributeNameCase	pending	
 tests/functional/Extension/Attributes/LocalDataTest.php	LocalDataTest::testWithLocalData	pending	
 tests/functional/Extension/Attributes/ObfuscatedAttributeNameTest.php	ObfuscatedAttributeNameTest::testObfuscatedAttributeNamesAreFiltered	pending	
@@ -108,21 +108,21 @@ tests/functional/Extension/TableOfContents/TableOfContentsExtensionTest.php	Tabl
 tests/functional/Extension/TableOfContents/TableOfContentsExtensionTest.php	TableOfContentsExtensionTest::testWithLocalData	pending	
 tests/functional/Extension/TableOfContents/TableOfContentsXmlTest.php	TableOfContentsXmlTest::testWithLocalData	pending	
 tests/functional/Extension/TaskList/TaskListXmlTest.php	TaskListXmlTest::testWithLocalData	pending	
-tests/functional/HtmlInputTest.php	HtmlInputTest::testAllowHtmlInputConfig	pending	
-tests/functional/HtmlInputTest.php	HtmlInputTest::testDefaultConfig	pending	
-tests/functional/HtmlInputTest.php	HtmlInputTest::testEscapeHtmlInputConfig	pending	
-tests/functional/HtmlInputTest.php	HtmlInputTest::testStripHtmlInputConfig	pending	
-tests/functional/LinkLabelLengthTest.php	LinkLabelLengthTest::testLabelLengthBoundary	pending	
-tests/functional/LinkLabelLengthTest.php	LinkLabelLengthTest::testWhitespaceIsCountedBeforeItIsCollapsed	pending	
-tests/functional/LocalDataTest.php	LocalDataTest::testWithLocalData	pending	
-tests/functional/LongLineTest.php	LongLineTest::testLongLine	pending	
-tests/functional/MaxDelimitersPerLineTest.php	MaxDelimitersPerLineTest::testIt	pending	
-tests/functional/MaximumNestingLevelTest.php	MaximumNestingLevelTest::testThatWeCanHitTheLimit	pending	
-tests/functional/MaximumNestingLevelTest.php	MaximumNestingLevelTest::testThatWeCannotExceedTheLimit	pending	
-tests/functional/SafeLinksTest.php	SafeLinksTest::testDefaultConfig	pending	
+tests/functional/HtmlInputTest.php	HtmlInputTest::testAllowHtmlInputConfig	ported	crates/commonmark/tests/functional/html_input_test.rs::testAllowHtmlInputConfig
+tests/functional/HtmlInputTest.php	HtmlInputTest::testDefaultConfig	ported	crates/commonmark/tests/functional/html_input_test.rs::testDefaultConfig
+tests/functional/HtmlInputTest.php	HtmlInputTest::testEscapeHtmlInputConfig	ported	crates/commonmark/tests/functional/html_input_test.rs::testEscapeHtmlInputConfig
+tests/functional/HtmlInputTest.php	HtmlInputTest::testStripHtmlInputConfig	ported	crates/commonmark/tests/functional/html_input_test.rs::testStripHtmlInputConfig
+tests/functional/LinkLabelLengthTest.php	LinkLabelLengthTest::testLabelLengthBoundary	ported	crates/commonmark/tests/functional/link_label_length_test.rs::testLabelLengthBoundary
+tests/functional/LinkLabelLengthTest.php	LinkLabelLengthTest::testWhitespaceIsCountedBeforeItIsCollapsed	ported	crates/commonmark/tests/functional/link_label_length_test.rs::testWhitespaceIsCountedBeforeItIsCollapsed
+tests/functional/LocalDataTest.php	LocalDataTest::testWithLocalData	ported	crates/commonmark/tests/functional/local_data_test.rs::testWithLocalData
+tests/functional/LongLineTest.php	LongLineTest::testLongLine	ported	crates/commonmark/tests/functional/long_line_test.rs::testLongLine
+tests/functional/MaxDelimitersPerLineTest.php	MaxDelimitersPerLineTest::testIt	ported	crates/commonmark/tests/functional/max_delimiters_per_line_test.rs::testIt
+tests/functional/MaximumNestingLevelTest.php	MaximumNestingLevelTest::testThatWeCanHitTheLimit	ported	crates/commonmark/tests/functional/maximum_nesting_level_test.rs::testThatWeCanHitTheLimit
+tests/functional/MaximumNestingLevelTest.php	MaximumNestingLevelTest::testThatWeCannotExceedTheLimit	ported	crates/commonmark/tests/functional/maximum_nesting_level_test.rs::testThatWeCannotExceedTheLimit
+tests/functional/SafeLinksTest.php	SafeLinksTest::testDefaultConfig	ported	crates/commonmark/tests/functional/safe_links_test.rs::testDefaultConfig
 tests/functional/SafeLinksTest.php	SafeLinksTest::testObfuscatedUnsafeSchemesInAttributes	pending	
-tests/functional/SafeLinksTest.php	SafeLinksTest::testSafeConfig	pending	
-tests/functional/SpecTest.php	SpecTest::testSpecExample	pending	
+tests/functional/SafeLinksTest.php	SafeLinksTest::testSafeConfig	ported	crates/commonmark/tests/functional/safe_links_test.rs::testSafeConfig
+tests/functional/SpecTest.php	SpecTest::testSpecExample	ported	crates/commonmark/tests/functional/spec_test.rs::testSpecExample
 tests/unit/CommonMarkConverterTest.php	CommonMarkConverterTest::testConstructorWithConfig	pending	
 tests/unit/CommonMarkConverterTest.php	CommonMarkConverterTest::testConvertingInvalidUTF8	pending	
 tests/unit/CommonMarkConverterTest.php	CommonMarkConverterTest::testEmptyConstructor	pending	

@@ -118,11 +118,19 @@ impl BlockStartParserInterface for FencedCodeStartParser {
 
         let indent = cursor.get_indent();
         // The lookahead is possessive so a long info string can't hit PCRE's
-        // backtrack limit
-        let Some(fence) = cursor.match_in_place("/\\G[ \\t]*+(?:`{3,}+(?![^`]*+`)|~{3,}+)/")?
-        else {
+        // backtrack limit. (php2rust-regex would still hit its limit on the
+        // lookahead `(?![^`]*+`)`, so that check is made on the rest of the
+        // line instead: the quantifiers are possessive, so a failed
+        // lookahead fails the whole match.)
+        let state = cursor.save_state();
+        let Some(fence) = cursor.match_in_place("/\\G[ \\t]*+(?:`{3,}+|~{3,}+)/")? else {
             return Ok(BlockStart::none());
         };
+        if fence.ends_with('`') && cursor.get_remainder().contains('`') {
+            cursor.restore_state(state);
+
+            return Ok(BlockStart::none());
+        }
 
         // fenced code block
         let fence = fence.trim_start_matches([' ', '\t']);

@@ -161,7 +161,17 @@ pub fn match_first(pattern: &str, subject: &str, offset: usize) -> Result<Option
 pub fn unescape(string: &str) -> Result<String> {
     let all_escaped_char = format!("/\\\\({PARTIAL_ESCAPABLE})/");
 
-    let escaped = preg::replace(&all_escaped_char, "$1", string)?;
+    // Neither pattern can match without its first character, and
+    // php2rust-regex counts backtracking over the whole subject, so long
+    // strings without one are not searched.
+    let escaped = if string.contains('\\') {
+        preg::replace(&all_escaped_char, "$1", string)?
+    } else {
+        string.to_owned()
+    };
+    if !escaped.contains('&') {
+        return Ok(escaped);
+    }
 
     preg::replace_callback(&format!("/{PARTIAL_ENTITY}/i"), &escaped, |e| {
         Html5EntityDecoder::decode(e[0].unwrap_or(""))

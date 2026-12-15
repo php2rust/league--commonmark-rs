@@ -27,3 +27,20 @@ mod league_config {
         mod invalid_configuration_exception_test;
     }
 }
+
+/// league/commonmark functional tests.
+mod functional {
+    mod cmark_regression_test;
+    mod common_mark_js_regression_test;
+    mod html_input_test;
+    mod link_label_length_test;
+    mod local_data_test;
+    mod long_line_test;
+    mod max_delimiters_per_line_test;
+    mod maximum_nesting_level_test;
+    mod safe_links_test;
+    mod spec_test;
+    mod delimiter {
+        mod delimiter_processing_test;
+    }
+}

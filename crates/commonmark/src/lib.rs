@@ -18,4 +18,7 @@ pub mod output;
 pub mod parser;
 pub mod reference;
 pub mod renderer;
+mod share;
 pub mod util;
+
+pub use self::share::share;
