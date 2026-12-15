@@ -49,6 +49,29 @@ mod functional {
 mod unit {
     mod extension {
         mod common_mark {
+            mod node {
+                mod block {
+                    mod fenced_code_test;
+                    mod heading_test;
+                    mod html_block_test;
+                    mod indented_code_test;
+                    mod list_block_test;
+                    mod list_item_test;
+                }
+                mod inline {
+                    mod abstract_web_resource_test;
+                    mod emphasis_test;
+                    mod strong_test;
+                }
+            }
+            mod parser {
+                mod block {
+                    mod list_block_start_parser_test;
+                }
+                mod inline {
+                    mod backtick_parser_test;
+                }
+            }
             mod renderer {
                 mod block {
                     mod block_quote_renderer_test;
@@ -128,6 +151,12 @@ mod unit {
     }
     mod parser {
         mod cursor_test;
+        mod inline {
+            pub mod fake_inline_parser;
+            mod inline_parser_match_test;
+        }
+        mod inline_parser_engine_test;
+        mod markdown_parser_test;
     }
     mod util {
         mod array_collection_test;

@@ -201,37 +201,37 @@ tests/unit/Extension/Attributes/Event/AttributesListenerTest.php	AttributesListe
 tests/unit/Extension/Attributes/Util/AttributesHelperTest.php	AttributesHelperTest::testFilterAttributes	pending	
 tests/unit/Extension/Attributes/Util/AttributesHelperTest.php	AttributesHelperTest::testMergeAttributes	pending	
 tests/unit/Extension/Attributes/Util/AttributesHelperTest.php	AttributesHelperTest::testParseAttributes	pending	
-tests/unit/Extension/CommonMark/Node/Block/FencedCodeTest.php	FencedCodeTest::testConstructorAndGetters	pending	
-tests/unit/Extension/CommonMark/Node/Block/FencedCodeTest.php	FencedCodeTest::testGetAndSetInfo	pending	
-tests/unit/Extension/CommonMark/Node/Block/FencedCodeTest.php	FencedCodeTest::testSetChar	pending	
-tests/unit/Extension/CommonMark/Node/Block/FencedCodeTest.php	FencedCodeTest::testSetLength	pending	
-tests/unit/Extension/CommonMark/Node/Block/FencedCodeTest.php	FencedCodeTest::testSetOffset	pending	
-tests/unit/Extension/CommonMark/Node/Block/HeadingTest.php	HeadingTest::testConstructorAndGetLevel	pending	
-tests/unit/Extension/CommonMark/Node/Block/HtmlBlockTest.php	HtmlBlockTest::testConstructor	pending	
-tests/unit/Extension/CommonMark/Node/Block/HtmlBlockTest.php	HtmlBlockTest::testGetAndSetLiteral	pending	
-tests/unit/Extension/CommonMark/Node/Block/HtmlBlockTest.php	HtmlBlockTest::testGetSetType	pending	
-tests/unit/Extension/CommonMark/Node/Block/IndentedCodeTest.php	IndentedCodeTest::testGetAndSetLiteral	pending	
-tests/unit/Extension/CommonMark/Node/Block/ListBlockTest.php	ListBlockTest::testConstructorAndGetListData	pending	
-tests/unit/Extension/CommonMark/Node/Block/ListBlockTest.php	ListBlockTest::testSetTight	pending	
-tests/unit/Extension/CommonMark/Node/Block/ListItemTest.php	ListItemTest::testConstructorAndGetListData	pending	
-tests/unit/Extension/CommonMark/Node/Inline/AbstractWebResourceTest.php	AbstractWebResourceTest::testConstructorAndGetUrl	pending	
-tests/unit/Extension/CommonMark/Node/Inline/AbstractWebResourceTest.php	AbstractWebResourceTest::testSetUrl	pending	
-tests/unit/Extension/CommonMark/Node/Inline/EmphasisTest.php	EmphasisTest::testConstructor	pending	
-tests/unit/Extension/CommonMark/Node/Inline/EmphasisTest.php	EmphasisTest::testEmptyConstructor	pending	
-tests/unit/Extension/CommonMark/Node/Inline/StrongTest.php	StrongTest::testConstructor	pending	
-tests/unit/Extension/CommonMark/Node/Inline/StrongTest.php	StrongTest::testEmptyConstructor	pending	
-tests/unit/Extension/CommonMark/Parser/Block/ListBlockStartParserTest.php	ListBlockStartParserTest::testInvalidListMarkerConfiguration	pending	
-tests/unit/Extension/CommonMark/Parser/Block/ListBlockStartParserTest.php	ListBlockStartParserTest::testOrderedListStartingAtOne	pending	
-tests/unit/Extension/CommonMark/Parser/Block/ListBlockStartParserTest.php	ListBlockStartParserTest::testOrderedListStartingAtTwo	pending	
-tests/unit/Extension/CommonMark/Parser/Block/ListBlockStartParserTest.php	ListBlockStartParserTest::testUnorderedListWithAsteriskMarker	pending	
-tests/unit/Extension/CommonMark/Parser/Block/ListBlockStartParserTest.php	ListBlockStartParserTest::testUnorderedListWithCustomMarker	pending	
-tests/unit/Extension/CommonMark/Parser/Block/ListBlockStartParserTest.php	ListBlockStartParserTest::testUnorderedListWithDashMarker	pending	
-tests/unit/Extension/CommonMark/Parser/Block/ListBlockStartParserTest.php	ListBlockStartParserTest::testUnorderedListWithDisabledMarker	pending	
-tests/unit/Extension/CommonMark/Parser/Block/ListBlockStartParserTest.php	ListBlockStartParserTest::testUnorderedListWithPlusMarker	pending	
-tests/unit/Extension/CommonMark/Parser/Inline/BacktickParserTest.php	BacktickParserTest::testParse	pending	
-tests/unit/Extension/CommonMark/Parser/Inline/BacktickParserTest.php	BacktickParserTest::testParseAfterFullScan	pending	
-tests/unit/Extension/CommonMark/Parser/Inline/BacktickParserTest.php	BacktickParserTest::testParseOpenerPartwayThroughRun	pending	
-tests/unit/Extension/CommonMark/Parser/Inline/BacktickParserTest.php	BacktickParserTest::testParseWhenNotAtBacktick	pending	
+tests/unit/Extension/CommonMark/Node/Block/FencedCodeTest.php	FencedCodeTest::testConstructorAndGetters	ported	crates/commonmark/tests/unit/extension/common_mark/node/block/fenced_code_test.rs::testConstructorAndGetters
+tests/unit/Extension/CommonMark/Node/Block/FencedCodeTest.php	FencedCodeTest::testGetAndSetInfo	ported	crates/commonmark/tests/unit/extension/common_mark/node/block/fenced_code_test.rs::testGetAndSetInfo
+tests/unit/Extension/CommonMark/Node/Block/FencedCodeTest.php	FencedCodeTest::testSetChar	ported	crates/commonmark/tests/unit/extension/common_mark/node/block/fenced_code_test.rs::testSetChar
+tests/unit/Extension/CommonMark/Node/Block/FencedCodeTest.php	FencedCodeTest::testSetLength	ported	crates/commonmark/tests/unit/extension/common_mark/node/block/fenced_code_test.rs::testSetLength
+tests/unit/Extension/CommonMark/Node/Block/FencedCodeTest.php	FencedCodeTest::testSetOffset	ported	crates/commonmark/tests/unit/extension/common_mark/node/block/fenced_code_test.rs::testSetOffset
+tests/unit/Extension/CommonMark/Node/Block/HeadingTest.php	HeadingTest::testConstructorAndGetLevel	ported	crates/commonmark/tests/unit/extension/common_mark/node/block/heading_test.rs::testConstructorAndGetLevel
+tests/unit/Extension/CommonMark/Node/Block/HtmlBlockTest.php	HtmlBlockTest::testConstructor	ported	crates/commonmark/tests/unit/extension/common_mark/node/block/html_block_test.rs::testConstructor
+tests/unit/Extension/CommonMark/Node/Block/HtmlBlockTest.php	HtmlBlockTest::testGetAndSetLiteral	ported	crates/commonmark/tests/unit/extension/common_mark/node/block/html_block_test.rs::testGetAndSetLiteral
+tests/unit/Extension/CommonMark/Node/Block/HtmlBlockTest.php	HtmlBlockTest::testGetSetType	ported	crates/commonmark/tests/unit/extension/common_mark/node/block/html_block_test.rs::testGetSetType
+tests/unit/Extension/CommonMark/Node/Block/IndentedCodeTest.php	IndentedCodeTest::testGetAndSetLiteral	ported	crates/commonmark/tests/unit/extension/common_mark/node/block/indented_code_test.rs::testGetAndSetLiteral
+tests/unit/Extension/CommonMark/Node/Block/ListBlockTest.php	ListBlockTest::testConstructorAndGetListData	ported	crates/commonmark/tests/unit/extension/common_mark/node/block/list_block_test.rs::testConstructorAndGetListData
+tests/unit/Extension/CommonMark/Node/Block/ListBlockTest.php	ListBlockTest::testSetTight	ported	crates/commonmark/tests/unit/extension/common_mark/node/block/list_block_test.rs::testSetTight
+tests/unit/Extension/CommonMark/Node/Block/ListItemTest.php	ListItemTest::testConstructorAndGetListData	ported	crates/commonmark/tests/unit/extension/common_mark/node/block/list_item_test.rs::testConstructorAndGetListData
+tests/unit/Extension/CommonMark/Node/Inline/AbstractWebResourceTest.php	AbstractWebResourceTest::testConstructorAndGetUrl	ported	crates/commonmark/tests/unit/extension/common_mark/node/inline/abstract_web_resource_test.rs::testConstructorAndGetUrl
+tests/unit/Extension/CommonMark/Node/Inline/AbstractWebResourceTest.php	AbstractWebResourceTest::testSetUrl	ported	crates/commonmark/tests/unit/extension/common_mark/node/inline/abstract_web_resource_test.rs::testSetUrl
+tests/unit/Extension/CommonMark/Node/Inline/EmphasisTest.php	EmphasisTest::testConstructor	ported	crates/commonmark/tests/unit/extension/common_mark/node/inline/emphasis_test.rs::testConstructor
+tests/unit/Extension/CommonMark/Node/Inline/EmphasisTest.php	EmphasisTest::testEmptyConstructor	ported	crates/commonmark/tests/unit/extension/common_mark/node/inline/emphasis_test.rs::testEmptyConstructor
+tests/unit/Extension/CommonMark/Node/Inline/StrongTest.php	StrongTest::testConstructor	ported	crates/commonmark/tests/unit/extension/common_mark/node/inline/strong_test.rs::testConstructor
+tests/unit/Extension/CommonMark/Node/Inline/StrongTest.php	StrongTest::testEmptyConstructor	ported	crates/commonmark/tests/unit/extension/common_mark/node/inline/strong_test.rs::testEmptyConstructor
+tests/unit/Extension/CommonMark/Parser/Block/ListBlockStartParserTest.php	ListBlockStartParserTest::testInvalidListMarkerConfiguration	ported	crates/commonmark/tests/unit/extension/common_mark/parser/block/list_block_start_parser_test.rs::testInvalidListMarkerConfiguration
+tests/unit/Extension/CommonMark/Parser/Block/ListBlockStartParserTest.php	ListBlockStartParserTest::testOrderedListStartingAtOne	ported	crates/commonmark/tests/unit/extension/common_mark/parser/block/list_block_start_parser_test.rs::testOrderedListStartingAtOne
+tests/unit/Extension/CommonMark/Parser/Block/ListBlockStartParserTest.php	ListBlockStartParserTest::testOrderedListStartingAtTwo	ported	crates/commonmark/tests/unit/extension/common_mark/parser/block/list_block_start_parser_test.rs::testOrderedListStartingAtTwo
+tests/unit/Extension/CommonMark/Parser/Block/ListBlockStartParserTest.php	ListBlockStartParserTest::testUnorderedListWithAsteriskMarker	ported	crates/commonmark/tests/unit/extension/common_mark/parser/block/list_block_start_parser_test.rs::testUnorderedListWithAsteriskMarker
+tests/unit/Extension/CommonMark/Parser/Block/ListBlockStartParserTest.php	ListBlockStartParserTest::testUnorderedListWithCustomMarker	ported	crates/commonmark/tests/unit/extension/common_mark/parser/block/list_block_start_parser_test.rs::testUnorderedListWithCustomMarker
+tests/unit/Extension/CommonMark/Parser/Block/ListBlockStartParserTest.php	ListBlockStartParserTest::testUnorderedListWithDashMarker	ported	crates/commonmark/tests/unit/extension/common_mark/parser/block/list_block_start_parser_test.rs::testUnorderedListWithDashMarker
+tests/unit/Extension/CommonMark/Parser/Block/ListBlockStartParserTest.php	ListBlockStartParserTest::testUnorderedListWithDisabledMarker	ported	crates/commonmark/tests/unit/extension/common_mark/parser/block/list_block_start_parser_test.rs::testUnorderedListWithDisabledMarker
+tests/unit/Extension/CommonMark/Parser/Block/ListBlockStartParserTest.php	ListBlockStartParserTest::testUnorderedListWithPlusMarker	ported	crates/commonmark/tests/unit/extension/common_mark/parser/block/list_block_start_parser_test.rs::testUnorderedListWithPlusMarker
+tests/unit/Extension/CommonMark/Parser/Inline/BacktickParserTest.php	BacktickParserTest::testParse	ported	crates/commonmark/tests/unit/extension/common_mark/parser/inline/backtick_parser_test.rs::testParse
+tests/unit/Extension/CommonMark/Parser/Inline/BacktickParserTest.php	BacktickParserTest::testParseAfterFullScan	ported	crates/commonmark/tests/unit/extension/common_mark/parser/inline/backtick_parser_test.rs::testParseAfterFullScan
+tests/unit/Extension/CommonMark/Parser/Inline/BacktickParserTest.php	BacktickParserTest::testParseOpenerPartwayThroughRun	ported	crates/commonmark/tests/unit/extension/common_mark/parser/inline/backtick_parser_test.rs::testParseOpenerPartwayThroughRun
+tests/unit/Extension/CommonMark/Parser/Inline/BacktickParserTest.php	BacktickParserTest::testParseWhenNotAtBacktick	ported	crates/commonmark/tests/unit/extension/common_mark/parser/inline/backtick_parser_test.rs::testParseWhenNotAtBacktick
 tests/unit/Extension/CommonMark/Renderer/Block/BlockQuoteRendererTest.php	BlockQuoteRendererTest::testRenderBlockQuote	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/block/block_quote_renderer_test.rs::testRenderBlockQuote
 tests/unit/Extension/CommonMark/Renderer/Block/BlockQuoteRendererTest.php	BlockQuoteRendererTest::testRenderEmptyBlockQuote	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/block/block_quote_renderer_test.rs::testRenderEmptyBlockQuote
 tests/unit/Extension/CommonMark/Renderer/Block/BlockQuoteRendererTest.php	BlockQuoteRendererTest::testRenderWithInvalidType	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/block/block_quote_renderer_test.rs::testRenderWithInvalidType
@@ -489,17 +489,17 @@ tests/unit/Parser/CursorTest.php	CursorTest::testMatchInPlaceWithPartiallyConsum
 tests/unit/Parser/CursorTest.php	CursorTest::testMatchTreatsTheCursorAsTheStartOfTheSubject	ported	crates/commonmark/tests/unit/parser/cursor_test.rs::testMatchTreatsTheCursorAsTheStartOfTheSubject
 tests/unit/Parser/CursorTest.php	CursorTest::testMultibyteRemainderWithPartiallyConsumedTab	ported	crates/commonmark/tests/unit/parser/cursor_test.rs::testMultibyteRemainderWithPartiallyConsumedTab
 tests/unit/Parser/CursorTest.php	CursorTest::testPeek	ported	crates/commonmark/tests/unit/parser/cursor_test.rs::testPeek
-tests/unit/Parser/Inline/InlineParserMatchTest.php	InlineParserMatchTest::testCannotMixCaseSensitivity	pending	
-tests/unit/Parser/Inline/InlineParserMatchTest.php	InlineParserMatchTest::testGetRegex	pending	
-tests/unit/Parser/InlineParserEngineTest.php	InlineParserEngineTest::testMultibyteDetectionRegressionFromIssue951	pending	
-tests/unit/Parser/InlineParserEngineTest.php	InlineParserEngineTest::testParseWithDefaultPriorityOrder	pending	
-tests/unit/Parser/InlineParserEngineTest.php	InlineParserEngineTest::testParseWithDifferentPriorityOrder	pending	
-tests/unit/Parser/InlineParserEngineTest.php	InlineParserEngineTest::testParseWithMultipleMatchesAtMultibyteOffsets	pending	
-tests/unit/Parser/InlineParserEngineTest.php	InlineParserEngineTest::testParseWithNoInlineParsers	pending	
-tests/unit/Parser/InlineParserEngineTest.php	InlineParserEngineTest::testRegexThatFailsPartWayThroughTheLineIsIgnored	pending	
-tests/unit/Parser/InlineParserEngineTest.php	InlineParserEngineTest::testRegexThatMatchesBeforeThePreviousMatchEnds	pending	
-tests/unit/Parser/InlineParserEngineTest.php	InlineParserEngineTest::testRegexThatMatchesTwiceAtOnePosition	pending	
-tests/unit/Parser/MarkdownParserTest.php	MarkdownParserTest::testParsingWithInvalidUTF8	pending	
+tests/unit/Parser/Inline/InlineParserMatchTest.php	InlineParserMatchTest::testCannotMixCaseSensitivity	ported	crates/commonmark/tests/unit/parser/inline/inline_parser_match_test.rs::testCannotMixCaseSensitivity
+tests/unit/Parser/Inline/InlineParserMatchTest.php	InlineParserMatchTest::testGetRegex	ported	crates/commonmark/tests/unit/parser/inline/inline_parser_match_test.rs::testGetRegex
+tests/unit/Parser/InlineParserEngineTest.php	InlineParserEngineTest::testMultibyteDetectionRegressionFromIssue951	ported	crates/commonmark/tests/unit/parser/inline_parser_engine_test.rs::testMultibyteDetectionRegressionFromIssue951
+tests/unit/Parser/InlineParserEngineTest.php	InlineParserEngineTest::testParseWithDefaultPriorityOrder	ported	crates/commonmark/tests/unit/parser/inline_parser_engine_test.rs::testParseWithDefaultPriorityOrder
+tests/unit/Parser/InlineParserEngineTest.php	InlineParserEngineTest::testParseWithDifferentPriorityOrder	ported	crates/commonmark/tests/unit/parser/inline_parser_engine_test.rs::testParseWithDifferentPriorityOrder
+tests/unit/Parser/InlineParserEngineTest.php	InlineParserEngineTest::testParseWithMultipleMatchesAtMultibyteOffsets	ported	crates/commonmark/tests/unit/parser/inline_parser_engine_test.rs::testParseWithMultipleMatchesAtMultibyteOffsets
+tests/unit/Parser/InlineParserEngineTest.php	InlineParserEngineTest::testParseWithNoInlineParsers	ported	crates/commonmark/tests/unit/parser/inline_parser_engine_test.rs::testParseWithNoInlineParsers
+tests/unit/Parser/InlineParserEngineTest.php	InlineParserEngineTest::testRegexThatFailsPartWayThroughTheLineIsIgnored	ported	crates/commonmark/tests/unit/parser/inline_parser_engine_test.rs::testRegexThatFailsPartWayThroughTheLineIsIgnored
+tests/unit/Parser/InlineParserEngineTest.php	InlineParserEngineTest::testRegexThatMatchesBeforeThePreviousMatchEnds	ported	crates/commonmark/tests/unit/parser/inline_parser_engine_test.rs::testRegexThatMatchesBeforeThePreviousMatchEnds
+tests/unit/Parser/InlineParserEngineTest.php	InlineParserEngineTest::testRegexThatMatchesTwiceAtOnePosition	ported	crates/commonmark/tests/unit/parser/inline_parser_engine_test.rs::testRegexThatMatchesTwiceAtOnePosition
+tests/unit/Parser/MarkdownParserTest.php	MarkdownParserTest::testParsingWithInvalidUTF8	ported	crates/commonmark/tests/unit/parser/markdown_parser_test.rs::testParsingWithInvalidUTF8
 tests/unit/Reference/ReferenceMapTest.php	ReferenceMapTest::testAddNewReference	ported	crates/commonmark/tests/unit/reference/reference_map_test.rs::testAddNewReference
 tests/unit/Reference/ReferenceMapTest.php	ReferenceMapTest::testCount	ported	crates/commonmark/tests/unit/reference/reference_map_test.rs::testCount
 tests/unit/Reference/ReferenceMapTest.php	ReferenceMapTest::testGetIterator	ported	crates/commonmark/tests/unit/reference/reference_map_test.rs::testGetIterator
