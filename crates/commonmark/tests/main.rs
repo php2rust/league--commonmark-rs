@@ -12,8 +12,18 @@
 
 mod support;
 
+mod config_messages_test;
+
 /// dflydev/dot-access-data tests.
 mod dflydev {
     mod data_test;
     mod util_test;
+}
+
+/// league/config tests.
+mod league_config {
+    mod configuration_test;
+    mod exception {
+        mod invalid_configuration_exception_test;
+    }
 }

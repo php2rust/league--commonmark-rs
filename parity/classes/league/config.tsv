@@ -1,0 +1,13 @@
+# league/config at 754b3604fb2984c71f4af4a9cbe7b57f346ec1f3: upstream file	classes	code lines	status	rust files
+src/Configuration.php	Configuration	133	ported	crates/commonmark/src/config.rs
+src/ConfigurationAwareInterface.php	ConfigurationAwareInterface	6	ported	crates/commonmark/src/config.rs
+src/ConfigurationBuilderInterface.php	ConfigurationBuilderInterface	5	ported	crates/commonmark/src/config.rs
+src/ConfigurationInterface.php	ConfigurationInterface	9	ported	crates/commonmark/src/config.rs
+src/ConfigurationProviderInterface.php	ConfigurationProviderInterface	6	ported	crates/commonmark/src/config.rs
+src/Exception/ConfigurationExceptionInterface.php	ConfigurationExceptionInterface	5	ported	crates/commonmark/src/config.rs
+src/Exception/InvalidConfigurationException.php	InvalidConfigurationException	20	ported	crates/commonmark/src/config.rs
+src/Exception/UnknownOptionException.php	UnknownOptionException	16	ported	crates/commonmark/src/config.rs
+src/Exception/ValidationException.php	ValidationException	16	ported	crates/commonmark/src/config.rs
+src/MutableConfigurationInterface.php	MutableConfigurationInterface	8	ported	crates/commonmark/src/config.rs
+src/ReadOnlyConfiguration.php	ReadOnlyConfiguration	18	ported	crates/commonmark/src/config.rs
+src/SchemaBuilderInterface.php	SchemaBuilderInterface	7	ported	crates/commonmark/src/config.rs

@@ -1,0 +1,7 @@
+# dflydev/dot-access-data at a23a2bf4f31d3518f3ecb38660c95715dfead60f: upstream file	classes	code lines	status	rust files
+src/Data.php	Data	148	ported	crates/commonmark/src/dot_access_data.rs
+src/DataInterface.php	DataInterface	19	ported	crates/commonmark/src/dot_access_data.rs
+src/Exception/DataException.php	DataException	5	ported	crates/commonmark/src/dot_access_data.rs
+src/Exception/InvalidPathException.php	InvalidPathException	5	ported	crates/commonmark/src/dot_access_data.rs
+src/Exception/MissingPathException.php	MissingPathException	16	ported	crates/commonmark/src/dot_access_data.rs
+src/Util.php	Util	30	ported	crates/commonmark/src/dot_access_data.rs

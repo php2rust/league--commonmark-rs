@@ -3,6 +3,7 @@
 //!
 //! Upstream: none
 
+pub mod config;
 pub mod dot_access_data;
 pub mod exception;
 pub mod extension;

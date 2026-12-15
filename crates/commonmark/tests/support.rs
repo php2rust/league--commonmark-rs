@@ -36,3 +36,17 @@ pub fn assert_error<T: Debug>(result: Result<T, Error>, class: &str, message: &s
         }
     }
 }
+
+/// A `DateTimeImmutable` instance, where a test only needs some object.
+#[derive(Debug)]
+pub struct DateTimeImmutable;
+
+impl php_value::PhpObject for DateTimeImmutable {
+    fn class(&self) -> &'static str {
+        "DateTimeImmutable"
+    }
+
+    fn properties(&self) -> PhpArray {
+        PhpArray::new()
+    }
+}

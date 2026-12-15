@@ -46,8 +46,14 @@ pub enum Error {
         /// The message.
         message: String,
     },
-    /// `League\Config\Exception\ValidationException`.
-    Validation(String),
+    /// `League\Config\Exception\ValidationException`: the first message
+    /// and all of them.
+    Validation {
+        /// The message.
+        message: String,
+        /// `getMessages()`.
+        messages: Vec<String>,
+    },
     /// An error PHP itself raises (`\Error`, `\TypeError`, ...): the class
     /// and the message.
     Php {
@@ -85,7 +91,7 @@ impl Error {
                 "League\\Config\\Exception\\InvalidConfigurationException"
             }
             Self::UnknownOption { .. } => "League\\Config\\Exception\\UnknownOptionException",
-            Self::Validation(_) => "League\\Config\\Exception\\ValidationException",
+            Self::Validation { .. } => "League\\Config\\Exception\\ValidationException",
             Self::Php { class, .. } => class,
         }
     }
@@ -103,9 +109,9 @@ impl Error {
             | Self::NoMatchingRenderer(m)
             | Self::Data(m)
             | Self::InvalidPath(m)
-            | Self::InvalidConfiguration(m)
-            | Self::Validation(m) => m,
+            | Self::InvalidConfiguration(m) => m,
             Self::MissingPath { message, .. }
+            | Self::Validation { message, .. }
             | Self::UnknownOption { message, .. }
             | Self::Php { message, .. } => message,
         }
@@ -130,15 +136,20 @@ impl Error {
             }
             "League\\Config\\Exception\\ConfigurationExceptionInterface" => matches!(
                 self,
-                Self::InvalidConfiguration(_) | Self::UnknownOption { .. } | Self::Validation(_)
-            ),
-            "InvalidArgumentException" => matches!(
-                self,
-                Self::InvalidArgument(_)
-                    | Self::InvalidConfiguration(_)
+                Self::InvalidConfiguration(_)
                     | Self::UnknownOption { .. }
-                    | Self::Validation(_)
+                    | Self::Validation { .. }
             ),
+            "InvalidArgumentException" => {
+                matches!(self, Self::InvalidArgument(_) | Self::UnknownOption { .. })
+            }
+            "League\\Config\\Exception\\InvalidConfigurationException"
+            | "UnexpectedValueException" => {
+                matches!(
+                    self,
+                    Self::InvalidConfiguration(_) | Self::Validation { .. }
+                )
+            }
             "LogicException" => matches!(self, Self::Logic(_) | Self::AlreadyInitialized(_)),
             "RuntimeException" => matches!(
                 self,
@@ -150,6 +161,8 @@ impl Error {
                     | Self::Data(_)
                     | Self::InvalidPath(_)
                     | Self::MissingPath { .. }
+                    | Self::InvalidConfiguration(_)
+                    | Self::Validation { .. }
             ),
             _ => false,
         }

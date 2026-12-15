@@ -1,0 +1,306 @@
+# league/commonmark at a5f8f142e6c17e01da2a1df5b4da00488cc77f47: upstream file	classes	code lines	status	rust files
+.phpstorm.meta.php	-	93	pending	
+src/CommonMarkConverter.php	CommonMarkConverter	18	pending	
+src/ConverterInterface.php	ConverterInterface	9	pending	
+src/Delimiter/Bracket.php	Bracket	51	pending	
+src/Delimiter/Delimiter.php	Delimiter	83	pending	
+src/Delimiter/DelimiterInterface.php	DelimiterInterface	20	pending	
+src/Delimiter/DelimiterParser.php	DelimiterParser	73	pending	
+src/Delimiter/DelimiterStack.php	DelimiterStack	249	pending	
+src/Delimiter/Processor/CacheableDelimiterProcessorInterface.php	CacheableDelimiterProcessorInterface	7	pending	
+src/Delimiter/Processor/DelimiterProcessorCollection.php	DelimiterProcessorCollection	52	pending	
+src/Delimiter/Processor/DelimiterProcessorCollectionInterface.php	DelimiterProcessorCollectionInterface	9	pending	
+src/Delimiter/Processor/DelimiterProcessorInterface.php	DelimiterProcessorInterface	12	pending	
+src/Delimiter/Processor/NonWrappingDelimiterProcessorInterface.php	NonWrappingDelimiterProcessorInterface	5	pending	
+src/Delimiter/Processor/StaggeredDelimiterProcessor.php	StaggeredDelimiterProcessor	57	pending	
+src/Environment/Environment.php	Environment	275	pending	
+src/Environment/EnvironmentAwareInterface.php	EnvironmentAwareInterface	6	pending	
+src/Environment/EnvironmentBuilderInterface.php	EnvironmentBuilderInterface	19	pending	
+src/Environment/EnvironmentInterface.php	EnvironmentInterface	20	pending	
+src/Event/AbstractEvent.php	AbstractEvent	15	pending	
+src/Event/DocumentParsedEvent.php	DocumentParsedEvent	15	pending	
+src/Event/DocumentPreParsedEvent.php	DocumentPreParsedEvent	26	pending	
+src/Event/DocumentPreRenderEvent.php	DocumentPreRenderEvent	21	pending	
+src/Event/DocumentRenderedEvent.php	DocumentRenderedEvent	19	pending	
+src/Event/ListenerData.php	ListenerData	20	pending	
+src/Exception/AlreadyInitializedException.php	AlreadyInitializedException	5	ported	crates/commonmark/src/exception.rs
+src/Exception/CommonMarkException.php	CommonMarkException	5	ported	crates/commonmark/src/exception.rs
+src/Exception/IOException.php	IOException	5	ported	crates/commonmark/src/exception.rs
+src/Exception/InvalidArgumentException.php	InvalidArgumentException	5	ported	crates/commonmark/src/exception.rs
+src/Exception/LogicException.php	LogicException	5	ported	crates/commonmark/src/exception.rs
+src/Exception/MissingDependencyException.php	MissingDependencyException	5	ported	crates/commonmark/src/exception.rs
+src/Exception/UnexpectedEncodingException.php	UnexpectedEncodingException	5	ported	crates/commonmark/src/exception.rs
+src/Extension/Attributes/AttributesExtension.php	AttributesExtension	27	pending	
+src/Extension/Attributes/Event/AttributesListener.php	AttributesListener	226	pending	
+src/Extension/Attributes/Node/Attributes.php	Attributes	32	pending	
+src/Extension/Attributes/Node/AttributesInline.php	AttributesInline	26	pending	
+src/Extension/Attributes/Parser/AttributesBlockContinueParser.php	AttributesBlockContinueParser	82	pending	
+src/Extension/Attributes/Parser/AttributesBlockStartParser.php	AttributesBlockStartParser	22	pending	
+src/Extension/Attributes/Parser/AttributesInlineParser.php	AttributesInlineParser	33	pending	
+src/Extension/Attributes/Util/AttributesHelper.php	AttributesHelper	130	pending	
+src/Extension/Autolink/AutolinkExtension.php	AutolinkExtension	24	pending	
+src/Extension/Autolink/EmailAutolinkParser.php	EmailAutolinkParser	27	pending	
+src/Extension/Autolink/UrlAutolinkParser.php	UrlAutolinkParser	95	pending	
+src/Extension/CommonMark/CommonMarkCoreExtension.php	CommonMarkCoreExtension	68	pending	
+src/Extension/CommonMark/Delimiter/Processor/EmphasisDelimiterProcessor.php	EmphasisDelimiterProcessor	77	pending	
+src/Extension/CommonMark/Node/Block/BlockQuote.php	BlockQuote	6	ported	crates/commonmark/src/extension/common_mark/node/block.rs
+src/Extension/CommonMark/Node/Block/FencedCode.php	FencedCode	63	ported	crates/commonmark/src/extension/common_mark/node/block.rs
+src/Extension/CommonMark/Node/Block/Heading.php	Heading	20	ported	crates/commonmark/src/extension/common_mark/node/block.rs
+src/Extension/CommonMark/Node/Block/HtmlBlock.php	HtmlBlock	37	ported	crates/commonmark/src/extension/common_mark/node/block/html_block.rs
+src/Extension/CommonMark/Node/Block/IndentedCode.php	IndentedCode	16	ported	crates/commonmark/src/extension/common_mark/node/block.rs
+src/Extension/CommonMark/Node/Block/ListBlock.php	ListBlock	30	ported	crates/commonmark/src/extension/common_mark/node/block.rs
+src/Extension/CommonMark/Node/Block/ListData.php	ListData	17	ported	crates/commonmark/src/extension/common_mark/node/block.rs
+src/Extension/CommonMark/Node/Block/ListItem.php	ListItem	16	ported	crates/commonmark/src/extension/common_mark/node/block.rs
+src/Extension/CommonMark/Node/Block/ThematicBreak.php	ThematicBreak	6	ported	crates/commonmark/src/extension/common_mark/node/block.rs
+src/Extension/CommonMark/Node/Inline/AbstractWebResource.php	AbstractWebResource	20	ported	crates/commonmark/src/extension/common_mark/node/inline.rs
+src/Extension/CommonMark/Node/Inline/Code.php	Code	6	ported	crates/commonmark/src/extension/common_mark/node/inline.rs
+src/Extension/CommonMark/Node/Inline/Emphasis.php	Emphasis	21	ported	crates/commonmark/src/extension/common_mark/node/inline.rs
+src/Extension/CommonMark/Node/Inline/HtmlInline.php	HtmlInline	7	ported	crates/commonmark/src/extension/common_mark/node/inline.rs
+src/Extension/CommonMark/Node/Inline/Image.php	Image	26	ported	crates/commonmark/src/extension/common_mark/node/inline.rs
+src/Extension/CommonMark/Node/Inline/Link.php	Link	26	ported	crates/commonmark/src/extension/common_mark/node/inline.rs
+src/Extension/CommonMark/Node/Inline/Strong.php	Strong	21	ported	crates/commonmark/src/extension/common_mark/node/inline.rs
+src/Extension/CommonMark/Parser/Block/BlockQuoteParser.php	BlockQuoteParser	38	pending	
+src/Extension/CommonMark/Parser/Block/BlockQuoteStartParser.php	BlockQuoteStartParser	22	pending	
+src/Extension/CommonMark/Parser/Block/FencedCodeParser.php	FencedCodeParser	54	pending	
+src/Extension/CommonMark/Parser/Block/FencedCodeStartParser.php	FencedCodeStartParser	22	pending	
+src/Extension/CommonMark/Parser/Block/HeadingParser.php	HeadingParser	31	pending	
+src/Extension/CommonMark/Parser/Block/HeadingStartParser.php	HeadingStartParser	55	pending	
+src/Extension/CommonMark/Parser/Block/HtmlBlockParser.php	HtmlBlockParser	49	pending	
+src/Extension/CommonMark/Parser/Block/HtmlBlockStartParser.php	HtmlBlockStartParser	38	pending	
+src/Extension/CommonMark/Parser/Block/IndentedCodeParser.php	IndentedCodeParser	47	pending	
+src/Extension/CommonMark/Parser/Block/IndentedCodeStartParser.php	IndentedCodeStartParser	24	pending	
+src/Extension/CommonMark/Parser/Block/ListBlockParser.php	ListBlockParser	62	pending	
+src/Extension/CommonMark/Parser/Block/ListBlockStartParser.php	ListBlockStartParser	102	pending	
+src/Extension/CommonMark/Parser/Block/ListItemParser.php	ListItemParser	53	pending	
+src/Extension/CommonMark/Parser/Block/ThematicBreakParser.php	ThematicBreakParser	23	pending	
+src/Extension/CommonMark/Parser/Block/ThematicBreakStartParser.php	ThematicBreakStartParser	25	pending	
+src/Extension/CommonMark/Parser/Inline/AutolinkParser.php	AutolinkParser	30	pending	
+src/Extension/CommonMark/Parser/Inline/BacktickParser.php	BacktickParser	71	pending	
+src/Extension/CommonMark/Parser/Inline/BangParser.php	BangParser	22	pending	
+src/Extension/CommonMark/Parser/Inline/CloseBracketParser.php	CloseBracketParser	145	pending	
+src/Extension/CommonMark/Parser/Inline/EntityParser.php	EntityParser	22	pending	
+src/Extension/CommonMark/Parser/Inline/EscapableParser.php	EscapableParser	33	pending	
+src/Extension/CommonMark/Parser/Inline/HtmlInlineParser.php	HtmlInlineParser	75	pending	
+src/Extension/CommonMark/Parser/Inline/OpenBracketParser.php	OpenBracketParser	21	pending	
+src/Extension/CommonMark/Renderer/Block/BlockQuoteRenderer.php	BlockQuoteRenderer	34	pending	
+src/Extension/CommonMark/Renderer/Block/FencedCodeRenderer.php	FencedCodeRenderer	42	pending	
+src/Extension/CommonMark/Renderer/Block/HeadingRenderer.php	HeadingRenderer	27	pending	
+src/Extension/CommonMark/Renderer/Block/HtmlBlockRenderer.php	HtmlBlockRenderer	32	pending	
+src/Extension/CommonMark/Renderer/Block/IndentedCodeRenderer.php	IndentedCodeRenderer	30	pending	
+src/Extension/CommonMark/Renderer/Block/ListBlockRenderer.php	ListBlockRenderer	44	pending	
+src/Extension/CommonMark/Renderer/Block/ListItemRenderer.php	ListItemRenderer	43	pending	
+src/Extension/CommonMark/Renderer/Block/ThematicBreakRenderer.php	ThematicBreakRenderer	25	pending	
+src/Extension/CommonMark/Renderer/Inline/CodeRenderer.php	CodeRenderer	26	pending	
+src/Extension/CommonMark/Renderer/Inline/EmphasisRenderer.php	EmphasisRenderer	25	pending	
+src/Extension/CommonMark/Renderer/Inline/HtmlInlineRenderer.php	HtmlInlineRenderer	32	pending	
+src/Extension/CommonMark/Renderer/Inline/ImageRenderer.php	ImageRenderer	62	pending	
+src/Extension/CommonMark/Renderer/Inline/LinkRenderer.php	LinkRenderer	47	pending	
+src/Extension/CommonMark/Renderer/Inline/StrongRenderer.php	StrongRenderer	25	pending	
+src/Extension/ConfigurableExtensionInterface.php	ConfigurableExtensionInterface	7	pending	
+src/Extension/DefaultAttributes/ApplyDefaultAttributesProcessor.php	ApplyDefaultAttributesProcessor	92	pending	
+src/Extension/DefaultAttributes/DefaultAttributesExtension.php	DefaultAttributesExtension	45	pending	
+src/Extension/DescriptionList/DescriptionListExtension.php	DescriptionListExtension	26	pending	
+src/Extension/DescriptionList/Event/ConsecutiveDescriptionListMerger.php	ConsecutiveDescriptionListMerger	23	pending	
+src/Extension/DescriptionList/Event/LooseDescriptionHandler.php	LooseDescriptionHandler	42	pending	
+src/Extension/DescriptionList/Node/Description.php	Description	21	pending	
+src/Extension/DescriptionList/Node/DescriptionList.php	DescriptionList	6	pending	
+src/Extension/DescriptionList/Node/DescriptionTerm.php	DescriptionTerm	6	pending	
+src/Extension/DescriptionList/Parser/DescriptionContinueParser.php	DescriptionContinueParser	57	pending	
+src/Extension/DescriptionList/Parser/DescriptionListContinueParser.php	DescriptionListContinueParser	34	pending	
+src/Extension/DescriptionList/Parser/DescriptionStartParser.php	DescriptionStartParser	43	pending	
+src/Extension/DescriptionList/Parser/DescriptionTermContinueParser.php	DescriptionTermContinueParser	33	pending	
+src/Extension/DescriptionList/Renderer/DescriptionListRenderer.php	DescriptionListRenderer	16	pending	
+src/Extension/DescriptionList/Renderer/DescriptionRenderer.php	DescriptionRenderer	15	pending	
+src/Extension/DescriptionList/Renderer/DescriptionTermRenderer.php	DescriptionTermRenderer	15	pending	
+src/Extension/DisallowedRawHtml/DisallowedRawHtmlExtension.php	DisallowedRawHtmlExtension	35	pending	
+src/Extension/DisallowedRawHtml/DisallowedRawHtmlRenderer.php	DisallowedRawHtmlRenderer	36	pending	
+src/Extension/Embed/Bridge/OscaroteroEmbedAdapter.php	OscaroteroEmbedAdapter	29	pending	
+src/Extension/Embed/DomainFilteringAdapter.php	DomainFilteringAdapter	34	pending	
+src/Extension/Embed/Embed.php	Embed	30	pending	
+src/Extension/Embed/EmbedAdapterInterface.php	EmbedAdapterInterface	6	pending	
+src/Extension/Embed/EmbedExtension.php	EmbedExtension	31	pending	
+src/Extension/Embed/EmbedParser.php	EmbedParser	40	pending	
+src/Extension/Embed/EmbedProcessor.php	EmbedProcessor	51	pending	
+src/Extension/Embed/EmbedRenderer.php	EmbedRenderer	13	pending	
+src/Extension/Embed/EmbedStartParser.php	EmbedStartParser	28	pending	
+src/Extension/ExtensionInterface.php	ExtensionInterface	7	pending	
+src/Extension/ExternalLink/ExternalLinkExtension.php	ExternalLinkExtension	31	pending	
+src/Extension/ExternalLink/ExternalLinkProcessor.php	ExternalLinkProcessor	90	pending	
+src/Extension/Footnote/Event/AnonymousFootnotesListener.php	AnonymousFootnotesListener	77	pending	
+src/Extension/Footnote/Event/FixOrphanedFootnotesAndRefsListener.php	FixOrphanedFootnotesAndRefsListener	59	pending	
+src/Extension/Footnote/Event/GatherFootnotesListener.php	GatherFootnotesListener	83	pending	
+src/Extension/Footnote/Event/NumberFootnotesListener.php	NumberFootnotesListener	44	pending	
+src/Extension/Footnote/FootnoteExtension.php	FootnoteExtension	55	pending	
+src/Extension/Footnote/Node/Footnote.php	Footnote	18	pending	
+src/Extension/Footnote/Node/FootnoteBackref.php	FootnoteBackref	18	pending	
+src/Extension/Footnote/Node/FootnoteContainer.php	FootnoteContainer	6	pending	
+src/Extension/Footnote/Node/FootnoteRef.php	FootnoteRef	31	pending	
+src/Extension/Footnote/Parser/AnonymousFootnoteRefParser.php	AnonymousFootnoteRefParser	42	pending	
+src/Extension/Footnote/Parser/FootnoteParser.php	FootnoteParser	42	pending	
+src/Extension/Footnote/Parser/FootnoteRefParser.php	FootnoteRefParser	36	pending	
+src/Extension/Footnote/Parser/FootnoteStartParser.php	FootnoteStartParser	25	pending	
+src/Extension/Footnote/Renderer/FootnoteBackrefRenderer.php	FootnoteBackrefRenderer	47	pending	
+src/Extension/Footnote/Renderer/FootnoteContainerRenderer.php	FootnoteContainerRenderer	38	pending	
+src/Extension/Footnote/Renderer/FootnoteRefRenderer.php	FootnoteRefRenderer	55	pending	
+src/Extension/Footnote/Renderer/FootnoteRenderer.php	FootnoteRenderer	43	pending	
+src/Extension/FrontMatter/Data/FrontMatterDataParserInterface.php	FrontMatterDataParserInterface	7	pending	
+src/Extension/FrontMatter/Data/LibYamlFrontMatterParser.php	LibYamlFrontMatterParser	25	pending	
+src/Extension/FrontMatter/Data/SymfonyYamlFrontMatterParser.php	SymfonyYamlFrontMatterParser	20	pending	
+src/Extension/FrontMatter/Exception/InvalidFrontMatterException.php	InvalidFrontMatterException	10	pending	
+src/Extension/FrontMatter/FrontMatterExtension.php	FrontMatterExtension	28	pending	
+src/Extension/FrontMatter/FrontMatterParser.php	FrontMatterParser	60	pending	
+src/Extension/FrontMatter/FrontMatterParserInterface.php	FrontMatterParserInterface	7	pending	
+src/Extension/FrontMatter/FrontMatterProviderInterface.php	FrontMatterProviderInterface	6	pending	
+src/Extension/FrontMatter/Input/MarkdownInputWithFrontMatter.php	MarkdownInputWithFrontMatter	17	pending	
+src/Extension/FrontMatter/Listener/FrontMatterPostRenderListener.php	FrontMatterPostRenderListener	19	pending	
+src/Extension/FrontMatter/Listener/FrontMatterPreParser.php	FrontMatterPreParser	19	pending	
+src/Extension/FrontMatter/Output/RenderedContentWithFrontMatter.php	RenderedContentWithFrontMatter	18	pending	
+src/Extension/GithubFlavoredMarkdownExtension.php	GithubFlavoredMarkdownExtension	19	pending	
+src/Extension/HeadingPermalink/HeadingPermalink.php	HeadingPermalink	16	pending	
+src/Extension/HeadingPermalink/HeadingPermalinkExtension.php	HeadingPermalinkExtension	31	pending	
+src/Extension/HeadingPermalink/HeadingPermalinkProcessor.php	HeadingPermalinkProcessor	73	pending	
+src/Extension/HeadingPermalink/HeadingPermalinkRenderer.php	HeadingPermalinkRenderer	58	pending	
+src/Extension/Highlight/HighlightExtension.php	HighlightExtension	12	pending	
+src/Extension/Highlight/Mark.php	Mark	21	pending	
+src/Extension/Highlight/MarkDelimiterProcessor.php	MarkDelimiterProcessor	45	pending	
+src/Extension/Highlight/MarkRenderer.php	MarkRenderer	23	pending	
+src/Extension/InlinesOnly/ChildRenderer.php	ChildRenderer	17	pending	
+src/Extension/InlinesOnly/InlinesOnlyExtension.php	InlinesOnlyExtension	53	pending	
+src/Extension/Mention/Generator/CallbackGenerator.php	CallbackGenerator	28	pending	
+src/Extension/Mention/Generator/MentionGeneratorInterface.php	MentionGeneratorInterface	8	pending	
+src/Extension/Mention/Generator/StringTemplateLinkGenerator.php	StringTemplateLinkGenerator	17	pending	
+src/Extension/Mention/Mention.php	Mention	58	pending	
+src/Extension/Mention/MentionExtension.php	MentionExtension	44	pending	
+src/Extension/Mention/MentionParser.php	MentionParser	53	pending	
+src/Extension/NormalizeHeadings/NormalizeHeadingsExtension.php	NormalizeHeadingsExtension	28	pending	
+src/Extension/NormalizeHeadings/NormalizeHeadingsProcessor.php	NormalizeHeadingsProcessor	45	pending	
+src/Extension/SmartPunct/DashParser.php	DashParser	40	pending	
+src/Extension/SmartPunct/EllipsesParser.php	EllipsesParser	19	pending	
+src/Extension/SmartPunct/EscapedEllipsesParser.php	EscapedEllipsesParser	21	pending	
+src/Extension/SmartPunct/Quote.php	Quote	12	pending	
+src/Extension/SmartPunct/QuoteParser.php	QuoteParser	53	pending	
+src/Extension/SmartPunct/QuoteProcessor.php	QuoteProcessor	46	pending	
+src/Extension/SmartPunct/ReplaceUnpairedQuotesListener.php	ReplaceUnpairedQuotesListener	24	pending	
+src/Extension/SmartPunct/SmartPunctExtension.php	SmartPunctExtension	44	pending	
+src/Extension/Strikethrough/Strikethrough.php	Strikethrough	21	pending	
+src/Extension/Strikethrough/StrikethroughDelimiterProcessor.php	StrikethroughDelimiterProcessor	45	pending	
+src/Extension/Strikethrough/StrikethroughExtension.php	StrikethroughExtension	12	pending	
+src/Extension/Strikethrough/StrikethroughRenderer.php	StrikethroughRenderer	23	pending	
+src/Extension/Table/Table.php	Table	6	pending	
+src/Extension/Table/TableCell.php	TableCell	35	pending	
+src/Extension/Table/TableCellRenderer.php	TableCellRenderer	44	pending	
+src/Extension/Table/TableExtension.php	TableExtension	43	pending	
+src/Extension/Table/TableParser.php	TableParser	123	pending	
+src/Extension/Table/TableRenderer.php	TableRenderer	26	pending	
+src/Extension/Table/TableRow.php	TableRow	6	pending	
+src/Extension/Table/TableRowRenderer.php	TableRowRenderer	25	pending	
+src/Extension/Table/TableSection.php	TableSection	26	pending	
+src/Extension/Table/TableSectionRenderer.php	TableSectionRenderer	32	pending	
+src/Extension/Table/TableStartParser.php	TableStartParser	112	pending	
+src/Extension/TableOfContents/Node/TableOfContents.php	TableOfContents	6	pending	
+src/Extension/TableOfContents/Node/TableOfContentsPlaceholder.php	TableOfContentsPlaceholder	6	pending	
+src/Extension/TableOfContents/Node/TableOfContentsReference.php	TableOfContentsReference	23	pending	
+src/Extension/TableOfContents/Normalizer/AsIsNormalizerStrategy.php	AsIsNormalizerStrategy	43	pending	
+src/Extension/TableOfContents/Normalizer/FlatNormalizerStrategy.php	FlatNormalizerStrategy	16	pending	
+src/Extension/TableOfContents/Normalizer/NormalizerStrategyInterface.php	NormalizerStrategyInterface	7	pending	
+src/Extension/TableOfContents/Normalizer/RelativeNormalizerStrategy.php	RelativeNormalizerStrategy	35	pending	
+src/Extension/TableOfContents/TableOfContentsBuilder.php	TableOfContentsBuilder	115	pending	
+src/Extension/TableOfContents/TableOfContentsExtension.php	TableOfContentsExtension	41	pending	
+src/Extension/TableOfContents/TableOfContentsGenerator.php	TableOfContentsGenerator	108	pending	
+src/Extension/TableOfContents/TableOfContentsGeneratorInterface.php	TableOfContentsGeneratorInterface	8	pending	
+src/Extension/TableOfContents/TableOfContentsPlaceholderParser.php	TableOfContentsPlaceholderParser	49	pending	
+src/Extension/TableOfContents/TableOfContentsPlaceholderRenderer.php	TableOfContentsPlaceholderRenderer	21	pending	
+src/Extension/TableOfContents/TableOfContentsReferenceRenderer.php	TableOfContentsReferenceRenderer	20	pending	
+src/Extension/TableOfContents/TableOfContentsRenderCache.php	TableOfContentsRenderCache	14	pending	
+src/Extension/TableOfContents/TableOfContentsRenderer.php	TableOfContentsRenderer	26	pending	
+src/Extension/TaskList/TaskListExtension.php	TaskListExtension	12	pending	
+src/Extension/TaskList/TaskListItemMarker.php	TaskListItemMarker	20	pending	
+src/Extension/TaskList/TaskListItemMarkerParser.php	TaskListItemMarkerParser	33	pending	
+src/Extension/TaskList/TaskListItemMarkerRenderer.php	TaskListItemMarkerRenderer	34	pending	
+src/GithubFlavoredMarkdownConverter.php	GithubFlavoredMarkdownConverter	20	pending	
+src/Input/MarkdownInput.php	MarkdownInput	53	pending	
+src/Input/MarkdownInputInterface.php	MarkdownInputInterface	8	pending	
+src/MarkdownConverter.php	MarkdownConverter	39	pending	
+src/MarkdownConverterInterface.php	MarkdownConverterInterface	8	pending	
+src/Node/Block/AbstractBlock.php	AbstractBlock	35	ported	crates/commonmark/src/node.rs
+src/Node/Block/Document.php	Document	31	ported	crates/commonmark/src/node/block.rs
+src/Node/Block/Paragraph.php	Paragraph	6	ported	crates/commonmark/src/node/block.rs
+src/Node/Block/TightBlockInterface.php	TightBlockInterface	7	ported	crates/commonmark/src/node.rs
+src/Node/Inline/AbstractInline.php	AbstractInline	6	ported	crates/commonmark/src/node.rs
+src/Node/Inline/AbstractStringContainer.php	AbstractStringContainer	23	ported	crates/commonmark/src/node/inline.rs
+src/Node/Inline/AdjacentTextMerger.php	AdjacentTextMerger	63	ported	crates/commonmark/src/node/adjacent_text_merger.rs
+src/Node/Inline/DelimitedInterface.php	DelimitedInterface	7	ported	crates/commonmark/src/extension/common_mark/node/inline.rs
+src/Node/Inline/Newline.php	Newline	17	ported	crates/commonmark/src/node/inline.rs
+src/Node/Inline/Text.php	Text	9	ported	crates/commonmark/src/node/inline.rs
+src/Node/Node.php	Node	172	ported	crates/commonmark/src/node.rs
+src/Node/NodeIterator.php	NodeIterator	30	ported	crates/commonmark/src/node/node_iterator.rs
+src/Node/NodeWalker.php	NodeWalker	45	ported	crates/commonmark/src/node/node_walker.rs
+src/Node/NodeWalkerEvent.php	NodeWalkerEvent	20	ported	crates/commonmark/src/node/node_walker.rs
+src/Node/Query.php	Query	89	ported	crates/commonmark/src/node/query.rs
+src/Node/Query/AndExpr.php	AndExpr	24	ported	crates/commonmark/src/node/query.rs
+src/Node/Query/ExpressionInterface.php	ExpressionInterface	7	ported	crates/commonmark/src/node/query.rs
+src/Node/Query/OrExpr.php	OrExpr	24	ported	crates/commonmark/src/node/query.rs
+src/Node/RawMarkupContainerInterface.php	RawMarkupContainerInterface	5	ported	crates/commonmark/src/node.rs
+src/Node/StringContainerHelper.php	StringContainerHelper	24	ported	crates/commonmark/src/node/string_container_helper.rs
+src/Node/StringContainerInterface.php	StringContainerInterface	7	ported	crates/commonmark/src/node.rs
+src/Normalizer/SlugNormalizer.php	SlugNormalizer	24	ported	crates/commonmark/src/normalizer/slug_normalizer.rs
+src/Normalizer/TextNormalizer.php	TextNormalizer	14	ported	crates/commonmark/src/normalizer/text_normalizer.rs
+src/Normalizer/TextNormalizerInterface.php	TextNormalizerInterface	6	ported	crates/commonmark/src/normalizer.rs
+src/Normalizer/UniqueSlugNormalizer.php	UniqueSlugNormalizer	34	ported	crates/commonmark/src/normalizer/unique_slug_normalizer.rs
+src/Normalizer/UniqueSlugNormalizerInterface.php	UniqueSlugNormalizerInterface	9	ported	crates/commonmark/src/normalizer.rs
+src/Output/RenderedContent.php	RenderedContent	25	pending	
+src/Output/RenderedContentInterface.php	RenderedContentInterface	8	pending	
+src/Parser/Block/AbstractBlockContinueParser.php	AbstractBlockContinueParser	24	pending	
+src/Parser/Block/BlockContinue.php	BlockContinue	34	pending	
+src/Parser/Block/BlockContinueParserInterface.php	BlockContinueParserInterface	14	pending	
+src/Parser/Block/BlockContinueParserWithInlinesInterface.php	BlockContinueParserWithInlinesInterface	7	pending	
+src/Parser/Block/BlockStart.php	BlockStart	55	pending	
+src/Parser/Block/BlockStartParserInterface.php	BlockStartParserInterface	8	pending	
+src/Parser/Block/DocumentBlockParser.php	DocumentBlockParser	49	pending	
+src/Parser/Block/ParagraphParser.php	ParagraphParser	55	pending	
+src/Parser/Block/SkipLinesStartingWithLettersParser.php	SkipLinesStartingWithLettersParser	16	pending	
+src/Parser/Cursor.php	Cursor	414	ported	crates/commonmark/src/parser/cursor.rs
+src/Parser/CursorState.php	CursorState	14	ported	crates/commonmark/src/parser/cursor.rs
+src/Parser/Inline/InlineParserInterface.php	InlineParserInterface	8	pending	
+src/Parser/Inline/InlineParserMatch.php	InlineParserMatch	48	pending	
+src/Parser/Inline/NewlineParser.php	NewlineParser	31	pending	
+src/Parser/InlineParserContext.php	InlineParserContext	58	pending	
+src/Parser/InlineParserEngine.php	InlineParserEngine	179	pending	
+src/Parser/InlineParserEngineInterface.php	InlineParserEngineInterface	7	pending	
+src/Parser/MarkdownParser.php	MarkdownParser	216	pending	
+src/Parser/MarkdownParserInterface.php	MarkdownParserInterface	8	pending	
+src/Parser/MarkdownParserState.php	MarkdownParserState	31	pending	
+src/Parser/MarkdownParserStateInterface.php	MarkdownParserStateInterface	9	pending	
+src/Parser/ParserLogicException.php	ParserLogicException	6	ported	crates/commonmark/src/exception.rs
+src/Reference/MemoryLimitedReferenceMap.php	MemoryLimitedReferenceMap	41	ported	crates/commonmark/src/reference.rs
+src/Reference/Reference.php	Reference	26	ported	crates/commonmark/src/reference.rs
+src/Reference/ReferenceInterface.php	ReferenceInterface	8	ported	crates/commonmark/src/reference.rs
+src/Reference/ReferenceMap.php	ReferenceMap	43	ported	crates/commonmark/src/reference.rs
+src/Reference/ReferenceMapInterface.php	ReferenceMapInterface	8	ported	crates/commonmark/src/reference.rs
+src/Reference/ReferenceParser.php	ReferenceParser	210	ported	crates/commonmark/src/reference/reference_parser.rs
+src/Reference/ReferenceableInterface.php	ReferenceableInterface	6	ported	crates/commonmark/src/reference.rs
+src/Renderer/Block/DocumentRenderer.php	DocumentRenderer	26	pending	
+src/Renderer/Block/ParagraphRenderer.php	ParagraphRenderer	39	pending	
+src/Renderer/ChildNodeRendererInterface.php	ChildNodeRendererInterface	9	pending	
+src/Renderer/DocumentRendererInterface.php	DocumentRendererInterface	8	pending	
+src/Renderer/HtmlDecorator.php	HtmlDecorator	22	pending	
+src/Renderer/HtmlRenderer.php	HtmlRenderer	58	pending	
+src/Renderer/Inline/NewlineRenderer.php	NewlineRenderer	34	pending	
+src/Renderer/Inline/TextRenderer.php	TextRenderer	24	pending	
+src/Renderer/MarkdownRendererInterface.php	MarkdownRendererInterface	8	pending	
+src/Renderer/NoMatchingRendererException.php	NoMatchingRendererException	6	ported	crates/commonmark/src/exception.rs
+src/Renderer/NodeRendererInterface.php	NodeRendererInterface	8	pending	
+src/Util/ArrayCollection.php	ArrayCollection	61	ported	crates/commonmark/src/util/array_collection.rs
+src/Util/Html5EntityDecoder.php	Html5EntityDecoder	34	ported	crates/commonmark/src/util/html5_entity_decoder.rs
+src/Util/HtmlElement.php	HtmlElement	84	ported	crates/commonmark/src/util/html_element.rs
+src/Util/HtmlFilter.php	HtmlFilter	22	ported	crates/commonmark/src/util/html_filter.rs
+src/Util/LinkParserHelper.php	LinkParserHelper	106	ported	crates/commonmark/src/util/link_parser_helper.rs
+src/Util/PrioritizedList.php	PrioritizedList	27	ported	crates/commonmark/src/util/prioritized_list.rs
+src/Util/RegexHelper.php	RegexHelper	135	ported	crates/commonmark/src/util/regex_helper.rs
+src/Util/SpecReader.php	SpecReader	40	pending	
+src/Util/UrlEncoder.php	UrlEncoder	35	ported	crates/commonmark/src/util/url_encoder.rs
+src/Util/Xml.php	Xml	9	ported	crates/commonmark/src/util/xml.rs
+src/Xml/FallbackNodeXmlRenderer.php	FallbackNodeXmlRenderer	46	pending	
+src/Xml/MarkdownToXmlConverter.php	MarkdownToXmlConverter	27	pending	
+src/Xml/XmlNodeRendererInterface.php	XmlNodeRendererInterface	8	pending	
+src/Xml/XmlRenderer.php	XmlRenderer	100	pending	

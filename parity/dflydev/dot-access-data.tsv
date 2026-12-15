@@ -1,19 +1,19 @@
 # dflydev/dot-access-data at a23a2bf4f31d3518f3ecb38660c95715dfead60f: upstream test	method	status	rust test
-tests/DataTest.php	DataTest::testAppend	pending	
-tests/DataTest.php	DataTest::testExport	pending	
-tests/DataTest.php	DataTest::testGet	pending	
-tests/DataTest.php	DataTest::testGetData	pending	
-tests/DataTest.php	DataTest::testGetDataOnNonArrayValue	pending	
-tests/DataTest.php	DataTest::testGetWhenValueDoesNotExist	pending	
-tests/DataTest.php	DataTest::testHas	pending	
-tests/DataTest.php	DataTest::testImport	pending	
-tests/DataTest.php	DataTest::testImportData	pending	
-tests/DataTest.php	DataTest::testOffsetExists	pending	
-tests/DataTest.php	DataTest::testOffsetGet	pending	
-tests/DataTest.php	DataTest::testOffsetSet	pending	
-tests/DataTest.php	DataTest::testOffsetUnset	pending	
-tests/DataTest.php	DataTest::testRemove	pending	
-tests/DataTest.php	DataTest::testSet	pending	
-tests/DataTest.php	DataTest::testSetClobberStringInPath	pending	
-tests/UtilTest.php	UtilTest::testIsAssoc	pending	
-tests/UtilTest.php	UtilTest::testMergeAssocArray	pending	
+tests/DataTest.php	DataTest::testAppend	ported	crates/commonmark/tests/dflydev/data_test.rs::testAppend
+tests/DataTest.php	DataTest::testExport	ported	crates/commonmark/tests/dflydev/data_test.rs::testExport
+tests/DataTest.php	DataTest::testGet	ported	crates/commonmark/tests/dflydev/data_test.rs::testGet
+tests/DataTest.php	DataTest::testGetData	ported	crates/commonmark/tests/dflydev/data_test.rs::testGetData
+tests/DataTest.php	DataTest::testGetDataOnNonArrayValue	ported	crates/commonmark/tests/dflydev/data_test.rs::testGetDataOnNonArrayValue
+tests/DataTest.php	DataTest::testGetWhenValueDoesNotExist	ported	crates/commonmark/tests/dflydev/data_test.rs::testGetWhenValueDoesNotExist
+tests/DataTest.php	DataTest::testHas	ported	crates/commonmark/tests/dflydev/data_test.rs::testHas
+tests/DataTest.php	DataTest::testImport	ported	crates/commonmark/tests/dflydev/data_test.rs::testImport
+tests/DataTest.php	DataTest::testImportData	ported	crates/commonmark/tests/dflydev/data_test.rs::testImportData
+tests/DataTest.php	DataTest::testOffsetExists	ported	crates/commonmark/tests/dflydev/data_test.rs::testOffsetExists
+tests/DataTest.php	DataTest::testOffsetGet	ported	crates/commonmark/tests/dflydev/data_test.rs::testOffsetGet
+tests/DataTest.php	DataTest::testOffsetSet	ported	crates/commonmark/tests/dflydev/data_test.rs::testOffsetSet
+tests/DataTest.php	DataTest::testOffsetUnset	ported	crates/commonmark/tests/dflydev/data_test.rs::testOffsetUnset
+tests/DataTest.php	DataTest::testRemove	ported	crates/commonmark/tests/dflydev/data_test.rs::testRemove
+tests/DataTest.php	DataTest::testSet	ported	crates/commonmark/tests/dflydev/data_test.rs::testSet
+tests/DataTest.php	DataTest::testSetClobberStringInPath	ported	crates/commonmark/tests/dflydev/data_test.rs::testSetClobberStringInPath
+tests/UtilTest.php	UtilTest::testIsAssoc	ported	crates/commonmark/tests/dflydev/util_test.rs::testIsAssoc
+tests/UtilTest.php	UtilTest::testMergeAssocArray	ported	crates/commonmark/tests/dflydev/util_test.rs::testMergeAssocArray

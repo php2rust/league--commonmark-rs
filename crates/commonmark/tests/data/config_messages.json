@@ -1,0 +1,1299 @@
+[
+    {
+        "schema": "int",
+        "value": "int",
+        "result": 42
+    },
+    {
+        "schema": "int",
+        "value": "negative",
+        "result": -3
+    },
+    {
+        "schema": "int",
+        "value": "string",
+        "messages": [
+            "The item 'opt' expects to be int, 'not an...' given."
+        ]
+    },
+    {
+        "schema": "int",
+        "value": "long_string",
+        "messages": [
+            "The item 'opt' expects to be int, 'a rather...' given."
+        ]
+    },
+    {
+        "schema": "int",
+        "value": "bool",
+        "messages": [
+            "The item 'opt' expects to be int, true given."
+        ]
+    },
+    {
+        "schema": "int",
+        "value": "false",
+        "messages": [
+            "The item 'opt' expects to be int, false given."
+        ]
+    },
+    {
+        "schema": "int",
+        "value": "null",
+        "messages": [
+            "The item 'opt' expects to be int, null given."
+        ]
+    },
+    {
+        "schema": "int",
+        "value": "float",
+        "messages": [
+            "The item 'opt' expects to be int, 1.5 given."
+        ]
+    },
+    {
+        "schema": "int",
+        "value": "list",
+        "messages": [
+            "The item 'opt' expects to be int, array given."
+        ]
+    },
+    {
+        "schema": "int",
+        "value": "list_with_int",
+        "messages": [
+            "The item 'opt' expects to be int, array given."
+        ]
+    },
+    {
+        "schema": "int",
+        "value": "map",
+        "messages": [
+            "The item 'opt' expects to be int, array given."
+        ]
+    },
+    {
+        "schema": "int",
+        "value": "structure_ok",
+        "messages": [
+            "The item 'opt' expects to be int, array given."
+        ]
+    },
+    {
+        "schema": "int",
+        "value": "structure_typo",
+        "messages": [
+            "The item 'opt' expects to be int, array given."
+        ]
+    },
+    {
+        "schema": "int",
+        "value": "structure_bad",
+        "messages": [
+            "The item 'opt' expects to be int, array given."
+        ]
+    },
+    {
+        "schema": "int",
+        "value": "structure_far",
+        "messages": [
+            "The item 'opt' expects to be int, array given."
+        ]
+    },
+    {
+        "schema": "int",
+        "value": "(unset)",
+        "result": null
+    },
+    {
+        "schema": "int_required",
+        "value": "int",
+        "result": 42
+    },
+    {
+        "schema": "int_required",
+        "value": "negative",
+        "result": -3
+    },
+    {
+        "schema": "int_required",
+        "value": "string",
+        "messages": [
+            "The item 'opt' expects to be int, 'not an...' given."
+        ]
+    },
+    {
+        "schema": "int_required",
+        "value": "long_string",
+        "messages": [
+            "The item 'opt' expects to be int, 'a rather...' given."
+        ]
+    },
+    {
+        "schema": "int_required",
+        "value": "bool",
+        "messages": [
+            "The item 'opt' expects to be int, true given."
+        ]
+    },
+    {
+        "schema": "int_required",
+        "value": "false",
+        "messages": [
+            "The item 'opt' expects to be int, false given."
+        ]
+    },
+    {
+        "schema": "int_required",
+        "value": "null",
+        "messages": [
+            "The item 'opt' expects to be int, null given."
+        ]
+    },
+    {
+        "schema": "int_required",
+        "value": "float",
+        "messages": [
+            "The item 'opt' expects to be int, 1.5 given."
+        ]
+    },
+    {
+        "schema": "int_required",
+        "value": "list",
+        "messages": [
+            "The item 'opt' expects to be int, array given."
+        ]
+    },
+    {
+        "schema": "int_required",
+        "value": "list_with_int",
+        "messages": [
+            "The item 'opt' expects to be int, array given."
+        ]
+    },
+    {
+        "schema": "int_required",
+        "value": "map",
+        "messages": [
+            "The item 'opt' expects to be int, array given."
+        ]
+    },
+    {
+        "schema": "int_required",
+        "value": "structure_ok",
+        "messages": [
+            "The item 'opt' expects to be int, array given."
+        ]
+    },
+    {
+        "schema": "int_required",
+        "value": "structure_typo",
+        "messages": [
+            "The item 'opt' expects to be int, array given."
+        ]
+    },
+    {
+        "schema": "int_required",
+        "value": "structure_bad",
+        "messages": [
+            "The item 'opt' expects to be int, array given."
+        ]
+    },
+    {
+        "schema": "int_required",
+        "value": "structure_far",
+        "messages": [
+            "The item 'opt' expects to be int, array given."
+        ]
+    },
+    {
+        "schema": "int_required",
+        "value": "(unset)",
+        "messages": [
+            "The mandatory item 'opt' is missing."
+        ]
+    },
+    {
+        "schema": "int_min0",
+        "value": "int",
+        "result": 42
+    },
+    {
+        "schema": "int_min0",
+        "value": "negative",
+        "messages": [
+            "The item 'opt' expects to be in range 0.., -3 given."
+        ]
+    },
+    {
+        "schema": "int_min0",
+        "value": "string",
+        "messages": [
+            "The item 'opt' expects to be int, 'not an...' given."
+        ]
+    },
+    {
+        "schema": "int_min0",
+        "value": "long_string",
+        "messages": [
+            "The item 'opt' expects to be int, 'a rather...' given."
+        ]
+    },
+    {
+        "schema": "int_min0",
+        "value": "bool",
+        "messages": [
+            "The item 'opt' expects to be int, true given."
+        ]
+    },
+    {
+        "schema": "int_min0",
+        "value": "false",
+        "messages": [
+            "The item 'opt' expects to be int, false given."
+        ]
+    },
+    {
+        "schema": "int_min0",
+        "value": "null",
+        "messages": [
+            "The item 'opt' expects to be int, null given."
+        ]
+    },
+    {
+        "schema": "int_min0",
+        "value": "float",
+        "messages": [
+            "The item 'opt' expects to be int, 1.5 given."
+        ]
+    },
+    {
+        "schema": "int_min0",
+        "value": "list",
+        "messages": [
+            "The item 'opt' expects to be int, array given."
+        ]
+    },
+    {
+        "schema": "int_min0",
+        "value": "list_with_int",
+        "messages": [
+            "The item 'opt' expects to be int, array given."
+        ]
+    },
+    {
+        "schema": "int_min0",
+        "value": "map",
+        "messages": [
+            "The item 'opt' expects to be int, array given."
+        ]
+    },
+    {
+        "schema": "int_min0",
+        "value": "structure_ok",
+        "messages": [
+            "The item 'opt' expects to be int, array given."
+        ]
+    },
+    {
+        "schema": "int_min0",
+        "value": "structure_typo",
+        "messages": [
+            "The item 'opt' expects to be int, array given."
+        ]
+    },
+    {
+        "schema": "int_min0",
+        "value": "structure_bad",
+        "messages": [
+            "The item 'opt' expects to be int, array given."
+        ]
+    },
+    {
+        "schema": "int_min0",
+        "value": "structure_far",
+        "messages": [
+            "The item 'opt' expects to be int, array given."
+        ]
+    },
+    {
+        "schema": "int_min0",
+        "value": "(unset)",
+        "result": 16
+    },
+    {
+        "schema": "string",
+        "value": "int",
+        "messages": [
+            "The item 'opt' expects to be string, 42 given."
+        ]
+    },
+    {
+        "schema": "string",
+        "value": "negative",
+        "messages": [
+            "The item 'opt' expects to be string, -3 given."
+        ]
+    },
+    {
+        "schema": "string",
+        "value": "string",
+        "result": "not an integer value"
+    },
+    {
+        "schema": "string",
+        "value": "long_string",
+        "result": "a rather long string value, longer than fifteen"
+    },
+    {
+        "schema": "string",
+        "value": "bool",
+        "messages": [
+            "The item 'opt' expects to be string, true given."
+        ]
+    },
+    {
+        "schema": "string",
+        "value": "false",
+        "messages": [
+            "The item 'opt' expects to be string, false given."
+        ]
+    },
+    {
+        "schema": "string",
+        "value": "null",
+        "messages": [
+            "The item 'opt' expects to be string, null given."
+        ]
+    },
+    {
+        "schema": "string",
+        "value": "float",
+        "messages": [
+            "The item 'opt' expects to be string, 1.5 given."
+        ]
+    },
+    {
+        "schema": "string",
+        "value": "list",
+        "messages": [
+            "The item 'opt' expects to be string, array given."
+        ]
+    },
+    {
+        "schema": "string",
+        "value": "list_with_int",
+        "messages": [
+            "The item 'opt' expects to be string, array given."
+        ]
+    },
+    {
+        "schema": "string",
+        "value": "map",
+        "messages": [
+            "The item 'opt' expects to be string, array given."
+        ]
+    },
+    {
+        "schema": "string",
+        "value": "structure_ok",
+        "messages": [
+            "The item 'opt' expects to be string, array given."
+        ]
+    },
+    {
+        "schema": "string",
+        "value": "structure_typo",
+        "messages": [
+            "The item 'opt' expects to be string, array given."
+        ]
+    },
+    {
+        "schema": "string",
+        "value": "structure_bad",
+        "messages": [
+            "The item 'opt' expects to be string, array given."
+        ]
+    },
+    {
+        "schema": "string",
+        "value": "structure_far",
+        "messages": [
+            "The item 'opt' expects to be string, array given."
+        ]
+    },
+    {
+        "schema": "string",
+        "value": "(unset)",
+        "result": null
+    },
+    {
+        "schema": "bool",
+        "value": "int",
+        "messages": [
+            "The item 'opt' expects to be bool, 42 given."
+        ]
+    },
+    {
+        "schema": "bool",
+        "value": "negative",
+        "messages": [
+            "The item 'opt' expects to be bool, -3 given."
+        ]
+    },
+    {
+        "schema": "bool",
+        "value": "string",
+        "messages": [
+            "The item 'opt' expects to be bool, 'not an...' given."
+        ]
+    },
+    {
+        "schema": "bool",
+        "value": "long_string",
+        "messages": [
+            "The item 'opt' expects to be bool, 'a rather...' given."
+        ]
+    },
+    {
+        "schema": "bool",
+        "value": "bool",
+        "result": true
+    },
+    {
+        "schema": "bool",
+        "value": "false",
+        "result": false
+    },
+    {
+        "schema": "bool",
+        "value": "null",
+        "messages": [
+            "The item 'opt' expects to be bool, null given."
+        ]
+    },
+    {
+        "schema": "bool",
+        "value": "float",
+        "messages": [
+            "The item 'opt' expects to be bool, 1.5 given."
+        ]
+    },
+    {
+        "schema": "bool",
+        "value": "list",
+        "messages": [
+            "The item 'opt' expects to be bool, array given."
+        ]
+    },
+    {
+        "schema": "bool",
+        "value": "list_with_int",
+        "messages": [
+            "The item 'opt' expects to be bool, array given."
+        ]
+    },
+    {
+        "schema": "bool",
+        "value": "map",
+        "messages": [
+            "The item 'opt' expects to be bool, array given."
+        ]
+    },
+    {
+        "schema": "bool",
+        "value": "structure_ok",
+        "messages": [
+            "The item 'opt' expects to be bool, array given."
+        ]
+    },
+    {
+        "schema": "bool",
+        "value": "structure_typo",
+        "messages": [
+            "The item 'opt' expects to be bool, array given."
+        ]
+    },
+    {
+        "schema": "bool",
+        "value": "structure_bad",
+        "messages": [
+            "The item 'opt' expects to be bool, array given."
+        ]
+    },
+    {
+        "schema": "bool",
+        "value": "structure_far",
+        "messages": [
+            "The item 'opt' expects to be bool, array given."
+        ]
+    },
+    {
+        "schema": "bool",
+        "value": "(unset)",
+        "result": true
+    },
+    {
+        "schema": "type_int",
+        "value": "int",
+        "result": 42
+    },
+    {
+        "schema": "type_int",
+        "value": "negative",
+        "result": -3
+    },
+    {
+        "schema": "type_int",
+        "value": "string",
+        "messages": [
+            "The item 'opt' expects to be int, 'not an...' given."
+        ]
+    },
+    {
+        "schema": "type_int",
+        "value": "long_string",
+        "messages": [
+            "The item 'opt' expects to be int, 'a rather...' given."
+        ]
+    },
+    {
+        "schema": "type_int",
+        "value": "bool",
+        "messages": [
+            "The item 'opt' expects to be int, true given."
+        ]
+    },
+    {
+        "schema": "type_int",
+        "value": "false",
+        "messages": [
+            "The item 'opt' expects to be int, false given."
+        ]
+    },
+    {
+        "schema": "type_int",
+        "value": "null",
+        "messages": [
+            "The item 'opt' expects to be int, null given."
+        ]
+    },
+    {
+        "schema": "type_int",
+        "value": "float",
+        "messages": [
+            "The item 'opt' expects to be int, 1.5 given."
+        ]
+    },
+    {
+        "schema": "type_int",
+        "value": "list",
+        "messages": [
+            "The item 'opt' expects to be int, array given."
+        ]
+    },
+    {
+        "schema": "type_int",
+        "value": "list_with_int",
+        "messages": [
+            "The item 'opt' expects to be int, array given."
+        ]
+    },
+    {
+        "schema": "type_int",
+        "value": "map",
+        "messages": [
+            "The item 'opt' expects to be int, array given."
+        ]
+    },
+    {
+        "schema": "type_int",
+        "value": "structure_ok",
+        "messages": [
+            "The item 'opt' expects to be int, array given."
+        ]
+    },
+    {
+        "schema": "type_int",
+        "value": "structure_typo",
+        "messages": [
+            "The item 'opt' expects to be int, array given."
+        ]
+    },
+    {
+        "schema": "type_int",
+        "value": "structure_bad",
+        "messages": [
+            "The item 'opt' expects to be int, array given."
+        ]
+    },
+    {
+        "schema": "type_int",
+        "value": "structure_far",
+        "messages": [
+            "The item 'opt' expects to be int, array given."
+        ]
+    },
+    {
+        "schema": "type_int",
+        "value": "(unset)",
+        "result": 9223372036854775807
+    },
+    {
+        "schema": "union",
+        "value": "int",
+        "messages": [
+            "The item 'opt' expects to be string or string[] or bool, 42 given."
+        ]
+    },
+    {
+        "schema": "union",
+        "value": "negative",
+        "messages": [
+            "The item 'opt' expects to be string or string[] or bool, -3 given."
+        ]
+    },
+    {
+        "schema": "union",
+        "value": "string",
+        "result": "not an integer value"
+    },
+    {
+        "schema": "union",
+        "value": "long_string",
+        "result": "a rather long string value, longer than fifteen"
+    },
+    {
+        "schema": "union",
+        "value": "bool",
+        "result": true
+    },
+    {
+        "schema": "union",
+        "value": "false",
+        "result": false
+    },
+    {
+        "schema": "union",
+        "value": "null",
+        "result": []
+    },
+    {
+        "schema": "union",
+        "value": "float",
+        "messages": [
+            "The item 'opt' expects to be string or string[] or bool, 1.5 given."
+        ]
+    },
+    {
+        "schema": "union",
+        "value": "list",
+        "result": [
+            "a",
+            "b"
+        ]
+    },
+    {
+        "schema": "union",
+        "value": "list_with_int",
+        "messages": [
+            "The item 'opt' expects to be string or string[] or bool, array given."
+        ]
+    },
+    {
+        "schema": "union",
+        "value": "map",
+        "result": {
+            "a": "x"
+        }
+    },
+    {
+        "schema": "union",
+        "value": "structure_ok",
+        "result": {
+            "soft_break": "<br>"
+        }
+    },
+    {
+        "schema": "union",
+        "value": "structure_typo",
+        "result": {
+            "soft_brake": "<br>"
+        }
+    },
+    {
+        "schema": "union",
+        "value": "structure_bad",
+        "messages": [
+            "The item 'opt' expects to be string or string[] or bool, array given."
+        ]
+    },
+    {
+        "schema": "union",
+        "value": "structure_far",
+        "messages": [
+            "The item 'opt' expects to be string or string[] or bool, array given."
+        ]
+    },
+    {
+        "schema": "union",
+        "value": "(unset)",
+        "result": []
+    },
+    {
+        "schema": "list_of_string",
+        "value": "int",
+        "messages": [
+            "The item 'opt' expects to be list, 42 given."
+        ]
+    },
+    {
+        "schema": "list_of_string",
+        "value": "negative",
+        "messages": [
+            "The item 'opt' expects to be list, -3 given."
+        ]
+    },
+    {
+        "schema": "list_of_string",
+        "value": "string",
+        "messages": [
+            "The item 'opt' expects to be list, 'not an...' given."
+        ]
+    },
+    {
+        "schema": "list_of_string",
+        "value": "long_string",
+        "messages": [
+            "The item 'opt' expects to be list, 'a rather...' given."
+        ]
+    },
+    {
+        "schema": "list_of_string",
+        "value": "bool",
+        "messages": [
+            "The item 'opt' expects to be list, true given."
+        ]
+    },
+    {
+        "schema": "list_of_string",
+        "value": "false",
+        "messages": [
+            "The item 'opt' expects to be list, false given."
+        ]
+    },
+    {
+        "schema": "list_of_string",
+        "value": "null",
+        "result": []
+    },
+    {
+        "schema": "list_of_string",
+        "value": "float",
+        "messages": [
+            "The item 'opt' expects to be list, 1.5 given."
+        ]
+    },
+    {
+        "schema": "list_of_string",
+        "value": "list",
+        "result": [
+            "a",
+            "b"
+        ]
+    },
+    {
+        "schema": "list_of_string",
+        "value": "list_with_int",
+        "messages": [
+            "The item 'opt › 1' expects to be string, 3 given."
+        ]
+    },
+    {
+        "schema": "list_of_string",
+        "value": "map",
+        "messages": [
+            "The item 'opt' expects to be list, array given."
+        ]
+    },
+    {
+        "schema": "list_of_string",
+        "value": "structure_ok",
+        "messages": [
+            "The item 'opt' expects to be list, array given."
+        ]
+    },
+    {
+        "schema": "list_of_string",
+        "value": "structure_typo",
+        "messages": [
+            "The item 'opt' expects to be list, array given."
+        ]
+    },
+    {
+        "schema": "list_of_string",
+        "value": "structure_bad",
+        "messages": [
+            "The item 'opt' expects to be list, array given."
+        ]
+    },
+    {
+        "schema": "list_of_string",
+        "value": "structure_far",
+        "messages": [
+            "The item 'opt' expects to be list, array given."
+        ]
+    },
+    {
+        "schema": "list_of_string",
+        "value": "(unset)",
+        "result": []
+    },
+    {
+        "schema": "array_of_string",
+        "value": "int",
+        "messages": [
+            "The item 'opt' expects to be array, 42 given."
+        ]
+    },
+    {
+        "schema": "array_of_string",
+        "value": "negative",
+        "messages": [
+            "The item 'opt' expects to be array, -3 given."
+        ]
+    },
+    {
+        "schema": "array_of_string",
+        "value": "string",
+        "messages": [
+            "The item 'opt' expects to be array, 'not an...' given."
+        ]
+    },
+    {
+        "schema": "array_of_string",
+        "value": "long_string",
+        "messages": [
+            "The item 'opt' expects to be array, 'a rather...' given."
+        ]
+    },
+    {
+        "schema": "array_of_string",
+        "value": "bool",
+        "messages": [
+            "The item 'opt' expects to be array, true given."
+        ]
+    },
+    {
+        "schema": "array_of_string",
+        "value": "false",
+        "messages": [
+            "The item 'opt' expects to be array, false given."
+        ]
+    },
+    {
+        "schema": "array_of_string",
+        "value": "null",
+        "result": []
+    },
+    {
+        "schema": "array_of_string",
+        "value": "float",
+        "messages": [
+            "The item 'opt' expects to be array, 1.5 given."
+        ]
+    },
+    {
+        "schema": "array_of_string",
+        "value": "list",
+        "result": [
+            "a",
+            "b"
+        ]
+    },
+    {
+        "schema": "array_of_string",
+        "value": "list_with_int",
+        "messages": [
+            "The item 'opt › 1' expects to be string, 3 given."
+        ]
+    },
+    {
+        "schema": "array_of_string",
+        "value": "map",
+        "result": {
+            "a": "x"
+        }
+    },
+    {
+        "schema": "array_of_string",
+        "value": "structure_ok",
+        "result": {
+            "soft_break": "<br>"
+        }
+    },
+    {
+        "schema": "array_of_string",
+        "value": "structure_typo",
+        "result": {
+            "soft_brake": "<br>"
+        }
+    },
+    {
+        "schema": "array_of_string",
+        "value": "structure_bad",
+        "messages": [
+            "The item 'opt › soft_break' expects to be string, 3 given."
+        ]
+    },
+    {
+        "schema": "array_of_string",
+        "value": "structure_far",
+        "messages": [
+            "The item 'opt › zzzzzzzz' expects to be string, 1 given."
+        ]
+    },
+    {
+        "schema": "array_of_string",
+        "value": "(unset)",
+        "result": []
+    },
+    {
+        "schema": "any_of",
+        "value": "int",
+        "messages": [
+            "The item 'opt' expects to be 'strip'|'allow'|'escape', 42 given."
+        ]
+    },
+    {
+        "schema": "any_of",
+        "value": "negative",
+        "messages": [
+            "The item 'opt' expects to be 'strip'|'allow'|'escape', -3 given."
+        ]
+    },
+    {
+        "schema": "any_of",
+        "value": "string",
+        "messages": [
+            "The item 'opt' expects to be 'strip'|'allow'|'escape', 'not an...' given."
+        ]
+    },
+    {
+        "schema": "any_of",
+        "value": "long_string",
+        "messages": [
+            "The item 'opt' expects to be 'strip'|'allow'|'escape', 'a rather...' given."
+        ]
+    },
+    {
+        "schema": "any_of",
+        "value": "bool",
+        "messages": [
+            "The item 'opt' expects to be 'strip'|'allow'|'escape', true given."
+        ]
+    },
+    {
+        "schema": "any_of",
+        "value": "false",
+        "messages": [
+            "The item 'opt' expects to be 'strip'|'allow'|'escape', false given."
+        ]
+    },
+    {
+        "schema": "any_of",
+        "value": "null",
+        "messages": [
+            "The item 'opt' expects to be 'strip'|'allow'|'escape', null given."
+        ]
+    },
+    {
+        "schema": "any_of",
+        "value": "float",
+        "messages": [
+            "The item 'opt' expects to be 'strip'|'allow'|'escape', 1.5 given."
+        ]
+    },
+    {
+        "schema": "any_of",
+        "value": "list",
+        "messages": [
+            "The item 'opt' expects to be 'strip'|'allow'|'escape', array given."
+        ]
+    },
+    {
+        "schema": "any_of",
+        "value": "list_with_int",
+        "messages": [
+            "The item 'opt' expects to be 'strip'|'allow'|'escape', array given."
+        ]
+    },
+    {
+        "schema": "any_of",
+        "value": "map",
+        "messages": [
+            "The item 'opt' expects to be 'strip'|'allow'|'escape', array given."
+        ]
+    },
+    {
+        "schema": "any_of",
+        "value": "structure_ok",
+        "messages": [
+            "The item 'opt' expects to be 'strip'|'allow'|'escape', array given."
+        ]
+    },
+    {
+        "schema": "any_of",
+        "value": "structure_typo",
+        "messages": [
+            "The item 'opt' expects to be 'strip'|'allow'|'escape', array given."
+        ]
+    },
+    {
+        "schema": "any_of",
+        "value": "structure_bad",
+        "messages": [
+            "The item 'opt' expects to be 'strip'|'allow'|'escape', array given."
+        ]
+    },
+    {
+        "schema": "any_of",
+        "value": "structure_far",
+        "messages": [
+            "The item 'opt' expects to be 'strip'|'allow'|'escape', array given."
+        ]
+    },
+    {
+        "schema": "any_of",
+        "value": "(unset)",
+        "result": "allow"
+    },
+    {
+        "schema": "any_of_bool",
+        "value": "int",
+        "messages": [
+            "The item 'opt' expects to be false|'per_environment'|'per_document', 42 given."
+        ]
+    },
+    {
+        "schema": "any_of_bool",
+        "value": "negative",
+        "messages": [
+            "The item 'opt' expects to be false|'per_environment'|'per_document', -3 given."
+        ]
+    },
+    {
+        "schema": "any_of_bool",
+        "value": "string",
+        "messages": [
+            "The item 'opt' expects to be false|'per_environment'|'per_document', 'not an...' given."
+        ]
+    },
+    {
+        "schema": "any_of_bool",
+        "value": "long_string",
+        "messages": [
+            "The item 'opt' expects to be false|'per_environment'|'per_document', 'a rather...' given."
+        ]
+    },
+    {
+        "schema": "any_of_bool",
+        "value": "bool",
+        "messages": [
+            "The item 'opt' expects to be false|'per_environment'|'per_document', true given."
+        ]
+    },
+    {
+        "schema": "any_of_bool",
+        "value": "false",
+        "result": false
+    },
+    {
+        "schema": "any_of_bool",
+        "value": "null",
+        "messages": [
+            "The item 'opt' expects to be false|'per_environment'|'per_document', null given."
+        ]
+    },
+    {
+        "schema": "any_of_bool",
+        "value": "float",
+        "messages": [
+            "The item 'opt' expects to be false|'per_environment'|'per_document', 1.5 given."
+        ]
+    },
+    {
+        "schema": "any_of_bool",
+        "value": "list",
+        "messages": [
+            "The item 'opt' expects to be false|'per_environment'|'per_document', array given."
+        ]
+    },
+    {
+        "schema": "any_of_bool",
+        "value": "list_with_int",
+        "messages": [
+            "The item 'opt' expects to be false|'per_environment'|'per_document', array given."
+        ]
+    },
+    {
+        "schema": "any_of_bool",
+        "value": "map",
+        "messages": [
+            "The item 'opt' expects to be false|'per_environment'|'per_document', array given."
+        ]
+    },
+    {
+        "schema": "any_of_bool",
+        "value": "structure_ok",
+        "messages": [
+            "The item 'opt' expects to be false|'per_environment'|'per_document', array given."
+        ]
+    },
+    {
+        "schema": "any_of_bool",
+        "value": "structure_typo",
+        "messages": [
+            "The item 'opt' expects to be false|'per_environment'|'per_document', array given."
+        ]
+    },
+    {
+        "schema": "any_of_bool",
+        "value": "structure_bad",
+        "messages": [
+            "The item 'opt' expects to be false|'per_environment'|'per_document', array given."
+        ]
+    },
+    {
+        "schema": "any_of_bool",
+        "value": "structure_far",
+        "messages": [
+            "The item 'opt' expects to be false|'per_environment'|'per_document', array given."
+        ]
+    },
+    {
+        "schema": "any_of_bool",
+        "value": "(unset)",
+        "result": null
+    },
+    {
+        "schema": "structure",
+        "value": "int",
+        "messages": [
+            "The item 'opt' expects to be array, 42 given."
+        ]
+    },
+    {
+        "schema": "structure",
+        "value": "negative",
+        "messages": [
+            "The item 'opt' expects to be array, -3 given."
+        ]
+    },
+    {
+        "schema": "structure",
+        "value": "string",
+        "messages": [
+            "The item 'opt' expects to be array, 'not an...' given."
+        ]
+    },
+    {
+        "schema": "structure",
+        "value": "long_string",
+        "messages": [
+            "The item 'opt' expects to be array, 'a rather...' given."
+        ]
+    },
+    {
+        "schema": "structure",
+        "value": "bool",
+        "messages": [
+            "The item 'opt' expects to be array, true given."
+        ]
+    },
+    {
+        "schema": "structure",
+        "value": "false",
+        "messages": [
+            "The item 'opt' expects to be array, false given."
+        ]
+    },
+    {
+        "schema": "structure",
+        "value": "null",
+        "result": {
+            "block_separator": "\n",
+            "inner_separator": "\n",
+            "soft_break": "\n"
+        }
+    },
+    {
+        "schema": "structure",
+        "value": "float",
+        "messages": [
+            "The item 'opt' expects to be array, 1.5 given."
+        ]
+    },
+    {
+        "schema": "structure",
+        "value": "list",
+        "messages": [
+            "Unexpected item 'opt › 0'.",
+            "Unexpected item 'opt › 1'."
+        ]
+    },
+    {
+        "schema": "structure",
+        "value": "list_with_int",
+        "messages": [
+            "Unexpected item 'opt › 0'.",
+            "Unexpected item 'opt › 1'."
+        ]
+    },
+    {
+        "schema": "structure",
+        "value": "map",
+        "messages": [
+            "Unexpected item 'opt › a'."
+        ]
+    },
+    {
+        "schema": "structure",
+        "value": "structure_ok",
+        "result": {
+            "soft_break": "<br>",
+            "block_separator": "\n",
+            "inner_separator": "\n"
+        }
+    },
+    {
+        "schema": "structure",
+        "value": "structure_typo",
+        "messages": [
+            "Unexpected item 'opt › soft_brake', did you mean 'soft_break'?"
+        ]
+    },
+    {
+        "schema": "structure",
+        "value": "structure_bad",
+        "messages": [
+            "The item 'opt › soft_break' expects to be string, 3 given."
+        ]
+    },
+    {
+        "schema": "structure",
+        "value": "structure_far",
+        "messages": [
+            "Unexpected item 'opt › zzzzzzzz'."
+        ]
+    },
+    {
+        "schema": "structure",
+        "value": "(unset)",
+        "result": {
+            "block_separator": "\n",
+            "inner_separator": "\n",
+            "soft_break": "\n"
+        }
+    }
+]

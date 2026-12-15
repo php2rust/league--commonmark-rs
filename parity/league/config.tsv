@@ -1,14 +1,14 @@
 # league/config at 754b3604fb2984c71f4af4a9cbe7b57f346ec1f3: upstream test	method	status	rust test
-tests/ConfigurationTest.php	ConfigurationTest::testAddSchema	pending	
-tests/ConfigurationTest.php	ConfigurationTest::testExists	pending	
-tests/ConfigurationTest.php	ConfigurationTest::testGet	pending	
-tests/ConfigurationTest.php	ConfigurationTest::testGetNonExistentPath	pending	
-tests/ConfigurationTest.php	ConfigurationTest::testGetWhenSchemaValidationFails	pending	
-tests/ConfigurationTest.php	ConfigurationTest::testMerge	pending	
-tests/ConfigurationTest.php	ConfigurationTest::testReader	pending	
-tests/ConfigurationTest.php	ConfigurationTest::testSet	pending	
-tests/ConfigurationTest.php	ConfigurationTest::testSetInvalidType	pending	
-tests/ConfigurationTest.php	ConfigurationTest::testSetNested	pending	
-tests/ConfigurationTest.php	ConfigurationTest::testSetNestedWhenOptionNotNested	pending	
-tests/ConfigurationTest.php	ConfigurationTest::testSetUndefinedKeyDoesNotThrowException	pending	
-tests/Exception/InvalidConfigurationExceptionTest.php	InvalidConfigurationExceptionTest::testForConfigOption	pending	
+tests/ConfigurationTest.php	ConfigurationTest::testAddSchema	ported	crates/commonmark/tests/league_config/configuration_test.rs::testAddSchema
+tests/ConfigurationTest.php	ConfigurationTest::testExists	ported	crates/commonmark/tests/league_config/configuration_test.rs::testExists
+tests/ConfigurationTest.php	ConfigurationTest::testGet	ported	crates/commonmark/tests/league_config/configuration_test.rs::testGet
+tests/ConfigurationTest.php	ConfigurationTest::testGetNonExistentPath	ported	crates/commonmark/tests/league_config/configuration_test.rs::testGetNonExistentPath
+tests/ConfigurationTest.php	ConfigurationTest::testGetWhenSchemaValidationFails	ported	crates/commonmark/tests/league_config/configuration_test.rs::testGetWhenSchemaValidationFails
+tests/ConfigurationTest.php	ConfigurationTest::testMerge	ported	crates/commonmark/tests/league_config/configuration_test.rs::testMerge
+tests/ConfigurationTest.php	ConfigurationTest::testReader	ported	crates/commonmark/tests/league_config/configuration_test.rs::testReader
+tests/ConfigurationTest.php	ConfigurationTest::testSet	ported	crates/commonmark/tests/league_config/configuration_test.rs::testSet
+tests/ConfigurationTest.php	ConfigurationTest::testSetInvalidType	ported	crates/commonmark/tests/league_config/configuration_test.rs::testSetInvalidType
+tests/ConfigurationTest.php	ConfigurationTest::testSetNested	ported	crates/commonmark/tests/league_config/configuration_test.rs::testSetNested
+tests/ConfigurationTest.php	ConfigurationTest::testSetNestedWhenOptionNotNested	ported	crates/commonmark/tests/league_config/configuration_test.rs::testSetNestedWhenOptionNotNested
+tests/ConfigurationTest.php	ConfigurationTest::testSetUndefinedKeyDoesNotThrowException	ported	crates/commonmark/tests/league_config/configuration_test.rs::testSetUndefinedKeyDoesNotThrowException
+tests/Exception/InvalidConfigurationExceptionTest.php	InvalidConfigurationExceptionTest::testForConfigOption	ported	crates/commonmark/tests/league_config/exception/invalid_configuration_exception_test.rs::testForConfigOption
