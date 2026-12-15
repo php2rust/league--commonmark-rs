@@ -527,43 +527,43 @@ tests/unit/Renderer/Inline/NewlineRendererTest.php	NewlineRendererTest::testRend
 tests/unit/Renderer/Inline/NewlineRendererTest.php	NewlineRendererTest::testRenderWithInvalidType	pending	
 tests/unit/Renderer/Inline/TextRendererTest.php	TextRendererTest::testRender	pending	
 tests/unit/Renderer/Inline/TextRendererTest.php	TextRendererTest::testRenderWithInvalidType	pending	
-tests/unit/Util/ArrayCollectionTest.php	ArrayCollectionTest::testConstructorAndToArray	pending	
-tests/unit/Util/ArrayCollectionTest.php	ArrayCollectionTest::testFirst	pending	
-tests/unit/Util/ArrayCollectionTest.php	ArrayCollectionTest::testGetIterator	pending	
-tests/unit/Util/ArrayCollectionTest.php	ArrayCollectionTest::testLast	pending	
-tests/unit/Util/ArrayCollectionTest.php	ArrayCollectionTest::testOffsetExists	pending	
-tests/unit/Util/ArrayCollectionTest.php	ArrayCollectionTest::testOffsetGet	pending	
-tests/unit/Util/ArrayCollectionTest.php	ArrayCollectionTest::testOffsetSet	pending	
-tests/unit/Util/ArrayCollectionTest.php	ArrayCollectionTest::testOffsetUnset	pending	
-tests/unit/Util/ArrayCollectionTest.php	ArrayCollectionTest::testOffsetUnsetWithNulls	pending	
-tests/unit/Util/ArrayCollectionTest.php	ArrayCollectionTest::testSlice	pending	
-tests/unit/Util/ArrayCollectionTest.php	ArrayCollectionTest::testToArray	pending	
-tests/unit/Util/Html5EntityDecoderTest.php	Html5EntityDecoderTest::testAllHtml5EntityReferences	pending	
-tests/unit/Util/Html5EntityDecoderTest.php	Html5EntityDecoderTest::testEntityToChar	pending	
-tests/unit/Util/Html5EntityDecoderTest.php	Html5EntityDecoderTest::testNumericReferences	pending	
-tests/unit/Util/HtmlElementTest.php	HtmlElementTest::testAttributesWithArrayValues	pending	
-tests/unit/Util/HtmlElementTest.php	HtmlElementTest::testAttributesWithBooleanTrueValues	pending	
-tests/unit/Util/HtmlElementTest.php	HtmlElementTest::testConstructorOneArgument	pending	
-tests/unit/Util/HtmlElementTest.php	HtmlElementTest::testConstructorThreeArguments	pending	
-tests/unit/Util/HtmlElementTest.php	HtmlElementTest::testConstructorTwoArguments	pending	
-tests/unit/Util/HtmlElementTest.php	HtmlElementTest::testGetSetAttributeWithStringAndArrayValues	pending	
-tests/unit/Util/HtmlElementTest.php	HtmlElementTest::testGetSetExistingAttribute	pending	
-tests/unit/Util/HtmlElementTest.php	HtmlElementTest::testGetSetNonExistingAttribute	pending	
-tests/unit/Util/HtmlElementTest.php	HtmlElementTest::testNonSelfClosingElement	pending	
-tests/unit/Util/HtmlElementTest.php	HtmlElementTest::testNullContentConstructor	pending	
-tests/unit/Util/HtmlElementTest.php	HtmlElementTest::testNullContentSetter	pending	
-tests/unit/Util/HtmlElementTest.php	HtmlElementTest::testRegressionWith0NotBeingRendered	pending	
-tests/unit/Util/HtmlElementTest.php	HtmlElementTest::testSelfClosingElement	pending	
-tests/unit/Util/HtmlElementTest.php	HtmlElementTest::testToString	pending	
-tests/unit/Util/HtmlElementTest.php	HtmlElementTest::testToStringWithUnescapedAttribute	pending	
-tests/unit/Util/HtmlFilterTest.php	HtmlFilterTest::testFilterAllow	pending	
-tests/unit/Util/HtmlFilterTest.php	HtmlFilterTest::testFilterEscape	pending	
-tests/unit/Util/HtmlFilterTest.php	HtmlFilterTest::testFilterStrip	pending	
-tests/unit/Util/HtmlFilterTest.php	HtmlFilterTest::testInvalidFilter	pending	
-tests/unit/Util/LinkParserHelperTest.php	LinkParserHelperTest::testParseLinkDestination	pending	
-tests/unit/Util/LinkParserHelperTest.php	LinkParserHelperTest::testParseLinkLabel	pending	
-tests/unit/Util/PrioritizedListTest.php	PrioritizedListTest::testAddDifferentPriorities	pending	
-tests/unit/Util/PrioritizedListTest.php	PrioritizedListTest::testAddSamePriorities	pending	
+tests/unit/Util/ArrayCollectionTest.php	ArrayCollectionTest::testConstructorAndToArray	ported	crates/commonmark/tests/unit/util/array_collection_test.rs::testConstructorAndToArray
+tests/unit/Util/ArrayCollectionTest.php	ArrayCollectionTest::testFirst	ported	crates/commonmark/tests/unit/util/array_collection_test.rs::testFirst
+tests/unit/Util/ArrayCollectionTest.php	ArrayCollectionTest::testGetIterator	ported	crates/commonmark/tests/unit/util/array_collection_test.rs::testGetIterator
+tests/unit/Util/ArrayCollectionTest.php	ArrayCollectionTest::testLast	ported	crates/commonmark/tests/unit/util/array_collection_test.rs::testLast
+tests/unit/Util/ArrayCollectionTest.php	ArrayCollectionTest::testOffsetExists	ported	crates/commonmark/tests/unit/util/array_collection_test.rs::testOffsetExists
+tests/unit/Util/ArrayCollectionTest.php	ArrayCollectionTest::testOffsetGet	ported	crates/commonmark/tests/unit/util/array_collection_test.rs::testOffsetGet
+tests/unit/Util/ArrayCollectionTest.php	ArrayCollectionTest::testOffsetSet	ported	crates/commonmark/tests/unit/util/array_collection_test.rs::testOffsetSet
+tests/unit/Util/ArrayCollectionTest.php	ArrayCollectionTest::testOffsetUnset	ported	crates/commonmark/tests/unit/util/array_collection_test.rs::testOffsetUnset
+tests/unit/Util/ArrayCollectionTest.php	ArrayCollectionTest::testOffsetUnsetWithNulls	ported	crates/commonmark/tests/unit/util/array_collection_test.rs::testOffsetUnsetWithNulls
+tests/unit/Util/ArrayCollectionTest.php	ArrayCollectionTest::testSlice	ported	crates/commonmark/tests/unit/util/array_collection_test.rs::testSlice
+tests/unit/Util/ArrayCollectionTest.php	ArrayCollectionTest::testToArray	ported	crates/commonmark/tests/unit/util/array_collection_test.rs::testToArray
+tests/unit/Util/Html5EntityDecoderTest.php	Html5EntityDecoderTest::testAllHtml5EntityReferences	ported	crates/commonmark/tests/unit/util/html5_entity_decoder_test.rs::testAllHtml5EntityReferences
+tests/unit/Util/Html5EntityDecoderTest.php	Html5EntityDecoderTest::testEntityToChar	ported	crates/commonmark/tests/unit/util/html5_entity_decoder_test.rs::testEntityToChar
+tests/unit/Util/Html5EntityDecoderTest.php	Html5EntityDecoderTest::testNumericReferences	ported	crates/commonmark/tests/unit/util/html5_entity_decoder_test.rs::testNumericReferences
+tests/unit/Util/HtmlElementTest.php	HtmlElementTest::testAttributesWithArrayValues	ported	crates/commonmark/tests/unit/util/html_element_test.rs::testAttributesWithArrayValues
+tests/unit/Util/HtmlElementTest.php	HtmlElementTest::testAttributesWithBooleanTrueValues	ported	crates/commonmark/tests/unit/util/html_element_test.rs::testAttributesWithBooleanTrueValues
+tests/unit/Util/HtmlElementTest.php	HtmlElementTest::testConstructorOneArgument	ported	crates/commonmark/tests/unit/util/html_element_test.rs::testConstructorOneArgument
+tests/unit/Util/HtmlElementTest.php	HtmlElementTest::testConstructorThreeArguments	ported	crates/commonmark/tests/unit/util/html_element_test.rs::testConstructorThreeArguments
+tests/unit/Util/HtmlElementTest.php	HtmlElementTest::testConstructorTwoArguments	ported	crates/commonmark/tests/unit/util/html_element_test.rs::testConstructorTwoArguments
+tests/unit/Util/HtmlElementTest.php	HtmlElementTest::testGetSetAttributeWithStringAndArrayValues	ported	crates/commonmark/tests/unit/util/html_element_test.rs::testGetSetAttributeWithStringAndArrayValues
+tests/unit/Util/HtmlElementTest.php	HtmlElementTest::testGetSetExistingAttribute	ported	crates/commonmark/tests/unit/util/html_element_test.rs::testGetSetExistingAttribute
+tests/unit/Util/HtmlElementTest.php	HtmlElementTest::testGetSetNonExistingAttribute	ported	crates/commonmark/tests/unit/util/html_element_test.rs::testGetSetNonExistingAttribute
+tests/unit/Util/HtmlElementTest.php	HtmlElementTest::testNonSelfClosingElement	ported	crates/commonmark/tests/unit/util/html_element_test.rs::testNonSelfClosingElement
+tests/unit/Util/HtmlElementTest.php	HtmlElementTest::testNullContentConstructor	ported	crates/commonmark/tests/unit/util/html_element_test.rs::testNullContentConstructor
+tests/unit/Util/HtmlElementTest.php	HtmlElementTest::testNullContentSetter	ported	crates/commonmark/tests/unit/util/html_element_test.rs::testNullContentSetter
+tests/unit/Util/HtmlElementTest.php	HtmlElementTest::testRegressionWith0NotBeingRendered	ported	crates/commonmark/tests/unit/util/html_element_test.rs::testRegressionWith0NotBeingRendered
+tests/unit/Util/HtmlElementTest.php	HtmlElementTest::testSelfClosingElement	ported	crates/commonmark/tests/unit/util/html_element_test.rs::testSelfClosingElement
+tests/unit/Util/HtmlElementTest.php	HtmlElementTest::testToString	ported	crates/commonmark/tests/unit/util/html_element_test.rs::testToString
+tests/unit/Util/HtmlElementTest.php	HtmlElementTest::testToStringWithUnescapedAttribute	ported	crates/commonmark/tests/unit/util/html_element_test.rs::testToStringWithUnescapedAttribute
+tests/unit/Util/HtmlFilterTest.php	HtmlFilterTest::testFilterAllow	ported	crates/commonmark/tests/unit/util/html_filter_test.rs::testFilterAllow
+tests/unit/Util/HtmlFilterTest.php	HtmlFilterTest::testFilterEscape	ported	crates/commonmark/tests/unit/util/html_filter_test.rs::testFilterEscape
+tests/unit/Util/HtmlFilterTest.php	HtmlFilterTest::testFilterStrip	ported	crates/commonmark/tests/unit/util/html_filter_test.rs::testFilterStrip
+tests/unit/Util/HtmlFilterTest.php	HtmlFilterTest::testInvalidFilter	ported	crates/commonmark/tests/unit/util/html_filter_test.rs::testInvalidFilter
+tests/unit/Util/LinkParserHelperTest.php	LinkParserHelperTest::testParseLinkDestination	ported	crates/commonmark/tests/unit/util/link_parser_helper_test.rs::testParseLinkDestination
+tests/unit/Util/LinkParserHelperTest.php	LinkParserHelperTest::testParseLinkLabel	ported	crates/commonmark/tests/unit/util/link_parser_helper_test.rs::testParseLinkLabel
+tests/unit/Util/PrioritizedListTest.php	PrioritizedListTest::testAddDifferentPriorities	ported	crates/commonmark/tests/unit/util/prioritized_list_test.rs::testAddDifferentPriorities
+tests/unit/Util/PrioritizedListTest.php	PrioritizedListTest::testAddSamePriorities	ported	crates/commonmark/tests/unit/util/prioritized_list_test.rs::testAddSamePriorities
 tests/unit/Util/RegexHelperTest.php	RegexHelperTest::testAnchoredConstantsKeepTheirHistoricalValues	ported	crates/commonmark/tests/unit/util/regex_helper_test.rs::testAnchoredConstantsKeepTheirHistoricalValues
 tests/unit/Util/RegexHelperTest.php	RegexHelperTest::testAttribute	ported	crates/commonmark/tests/unit/util/regex_helper_test.rs::testAttribute
 tests/unit/Util/RegexHelperTest.php	RegexHelperTest::testAttributeName	ported	crates/commonmark/tests/unit/util/regex_helper_test.rs::testAttributeName
@@ -602,9 +602,9 @@ tests/unit/Util/RegexHelperTest.php	RegexHelperTest::testUnescape	ported	crates/
 tests/unit/Util/RegexHelperTest.php	RegexHelperTest::testUnquotedValue	ported	crates/commonmark/tests/unit/util/regex_helper_test.rs::testUnquotedValue
 tests/unit/Util/RegexHelperTest.php	RegexHelperTest::testValidHtmlBlockCloseRegex	ported	crates/commonmark/tests/unit/util/regex_helper_test.rs::testValidHtmlBlockCloseRegex
 tests/unit/Util/RegexHelperTest.php	RegexHelperTest::testValidHtmlBlockOpenRegex	ported	crates/commonmark/tests/unit/util/regex_helper_test.rs::testValidHtmlBlockOpenRegex
-tests/unit/Util/UrlEncoderTest.php	UrlEncoderTest::testInvalidUnicodeProducesAnException	pending	
-tests/unit/Util/UrlEncoderTest.php	UrlEncoderTest::testUnescapeAndEncode	pending	
-tests/unit/Util/XmlTest.php	XmlTest::testEscape	pending	
+tests/unit/Util/UrlEncoderTest.php	UrlEncoderTest::testInvalidUnicodeProducesAnException	ported	crates/commonmark/tests/unit/util/url_encoder_test.rs::testInvalidUnicodeProducesAnException
+tests/unit/Util/UrlEncoderTest.php	UrlEncoderTest::testUnescapeAndEncode	ported	crates/commonmark/tests/unit/util/url_encoder_test.rs::testUnescapeAndEncode
+tests/unit/Util/XmlTest.php	XmlTest::testEscape	ported	crates/commonmark/tests/unit/util/xml_test.rs::testEscape
 tests/unit/Xml/FallbackNodeXmlRendererTest.php	FallbackNodeXmlRendererTest::testIt	pending	
 tests/unit/Xml/MarkdownToXmlConverterTest.php	MarkdownToXmlConverterTest::testConvert	pending	
 tests/unit/Xml/MarkdownToXmlConverterTest.php	MarkdownToXmlConverterTest::testDeeplyNestedDocumentDoesNotExplodeOutputSize	pending	

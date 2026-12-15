@@ -4,8 +4,11 @@
 //! Upstream: league/commonmark src/Util/UrlEncoder.php
 
 use std::fmt::Write as _;
+use std::str;
 
 use php_value::url::rawurlencode;
+
+use crate::exception::{Error, Result};
 
 /// Whether an ASCII byte is kept as-is (`ENCODE_CACHE` holds it, not a
 /// `%XX` escape).
@@ -64,4 +67,15 @@ pub fn unescape_and_encode(uri: &str) -> String {
     }
 
     result
+}
+
+/// `UrlEncoder::unescapeAndEncode($uri)` for bytes.
+///
+/// # Errors
+///
+/// `UnexpectedEncodingException` when the bytes are not UTF-8.
+pub fn unescape_and_encode_bytes(uri: &[u8]) -> Result<String> {
+    str::from_utf8(uri).map(unescape_and_encode).map_err(|_| {
+        Error::UnexpectedEncoding("Unexpected encoding - UTF-8 or ASCII was expected".to_owned())
+    })
 }

@@ -51,6 +51,14 @@ mod unit {
         mod cursor_test;
     }
     mod util {
+        mod array_collection_test;
+        mod html5_entity_decoder_test;
+        mod html_element_test;
+        mod html_filter_test;
+        mod link_parser_helper_test;
+        mod prioritized_list_test;
         mod regex_helper_test;
+        mod url_encoder_test;
+        mod xml_test;
     }
 }
