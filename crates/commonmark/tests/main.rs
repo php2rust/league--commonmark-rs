@@ -47,6 +47,30 @@ mod functional {
 
 /// league/commonmark unit tests.
 mod unit {
+    mod extension {
+        mod common_mark {
+            mod renderer {
+                mod block {
+                    mod block_quote_renderer_test;
+                    mod fenced_code_renderer_test;
+                    mod heading_renderer_test;
+                    mod html_block_renderer_test;
+                    mod indented_code_renderer_test;
+                    mod list_block_renderer_test;
+                    mod list_item_renderer_test;
+                    mod thematic_break_renderer_test;
+                }
+                mod inline {
+                    mod code_renderer_test;
+                    mod emphasis_renderer_test;
+                    mod html_inline_renderer_test;
+                    mod image_renderer_test;
+                    mod link_renderer_test;
+                    mod strong_renderer_test;
+                }
+            }
+        }
+    }
     mod event {
         mod abstract_event_test;
         mod document_parsed_event_test;
@@ -70,6 +94,19 @@ mod unit {
     }
     mod output {
         mod rendered_content_test;
+    }
+    mod renderer {
+        mod block {
+            mod document_renderer_test;
+            mod html_decorator_test;
+            mod paragraph_renderer_test;
+        }
+        pub mod fake_child_node_renderer;
+        mod html_renderer_test;
+        mod inline {
+            mod newline_renderer_test;
+            mod text_renderer_test;
+        }
     }
     mod reference {
         mod reference_map_test;

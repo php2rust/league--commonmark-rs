@@ -232,51 +232,51 @@ tests/unit/Extension/CommonMark/Parser/Inline/BacktickParserTest.php	BacktickPar
 tests/unit/Extension/CommonMark/Parser/Inline/BacktickParserTest.php	BacktickParserTest::testParseAfterFullScan	pending	
 tests/unit/Extension/CommonMark/Parser/Inline/BacktickParserTest.php	BacktickParserTest::testParseOpenerPartwayThroughRun	pending	
 tests/unit/Extension/CommonMark/Parser/Inline/BacktickParserTest.php	BacktickParserTest::testParseWhenNotAtBacktick	pending	
-tests/unit/Extension/CommonMark/Renderer/Block/BlockQuoteRendererTest.php	BlockQuoteRendererTest::testRenderBlockQuote	pending	
-tests/unit/Extension/CommonMark/Renderer/Block/BlockQuoteRendererTest.php	BlockQuoteRendererTest::testRenderEmptyBlockQuote	pending	
-tests/unit/Extension/CommonMark/Renderer/Block/BlockQuoteRendererTest.php	BlockQuoteRendererTest::testRenderWithInvalidType	pending	
-tests/unit/Extension/CommonMark/Renderer/Block/FencedCodeRendererTest.php	FencedCodeRendererTest::testRenderWithInvalidType	pending	
-tests/unit/Extension/CommonMark/Renderer/Block/FencedCodeRendererTest.php	FencedCodeRendererTest::testRenderWithLanguageSpecified	pending	
-tests/unit/Extension/CommonMark/Renderer/Block/FencedCodeRendererTest.php	FencedCodeRendererTest::testRenderWithoutLanguageSpecified	pending	
-tests/unit/Extension/CommonMark/Renderer/Block/HeadingRendererTest.php	HeadingRendererTest::testRender	pending	
-tests/unit/Extension/CommonMark/Renderer/Block/HeadingRendererTest.php	HeadingRendererTest::testRenderWithInvalidType	pending	
-tests/unit/Extension/CommonMark/Renderer/Block/HtmlBlockRendererTest.php	HtmlBlockRendererTest::testRender	pending	
-tests/unit/Extension/CommonMark/Renderer/Block/HtmlBlockRendererTest.php	HtmlBlockRendererTest::testRenderAllowHtml	pending	
-tests/unit/Extension/CommonMark/Renderer/Block/HtmlBlockRendererTest.php	HtmlBlockRendererTest::testRenderEscapeHtml	pending	
-tests/unit/Extension/CommonMark/Renderer/Block/HtmlBlockRendererTest.php	HtmlBlockRendererTest::testRenderStripHtml	pending	
-tests/unit/Extension/CommonMark/Renderer/Block/HtmlBlockRendererTest.php	HtmlBlockRendererTest::testRenderWithInvalidType	pending	
-tests/unit/Extension/CommonMark/Renderer/Block/IndentedCodeRendererTest.php	IndentedCodeRendererTest::testRender	pending	
-tests/unit/Extension/CommonMark/Renderer/Block/IndentedCodeRendererTest.php	IndentedCodeRendererTest::testRenderWithInvalidType	pending	
-tests/unit/Extension/CommonMark/Renderer/Block/ListBlockRendererTest.php	ListBlockRendererTest::testRenderOrderedList	pending	
-tests/unit/Extension/CommonMark/Renderer/Block/ListBlockRendererTest.php	ListBlockRendererTest::testRenderUnorderedList	pending	
-tests/unit/Extension/CommonMark/Renderer/Block/ListBlockRendererTest.php	ListBlockRendererTest::testRenderWithInvalidType	pending	
-tests/unit/Extension/CommonMark/Renderer/Block/ListItemRendererTest.php	ListItemRendererTest::testRenderUnorderedList	pending	
-tests/unit/Extension/CommonMark/Renderer/Block/ListItemRendererTest.php	ListItemRendererTest::testRenderWithInvalidType	pending	
-tests/unit/Extension/CommonMark/Renderer/Block/ThematicBreakRendererTest.php	ThematicBreakRendererTest::testRender	pending	
-tests/unit/Extension/CommonMark/Renderer/Block/ThematicBreakRendererTest.php	ThematicBreakRendererTest::testRenderWithInvalidType	pending	
-tests/unit/Extension/CommonMark/Renderer/Inline/CodeRendererTest.php	CodeRendererTest::testRender	pending	
-tests/unit/Extension/CommonMark/Renderer/Inline/CodeRendererTest.php	CodeRendererTest::testRenderWithInvalidType	pending	
-tests/unit/Extension/CommonMark/Renderer/Inline/EmphasisRendererTest.php	EmphasisRendererTest::testRender	pending	
-tests/unit/Extension/CommonMark/Renderer/Inline/EmphasisRendererTest.php	EmphasisRendererTest::testRenderWithInvalidType	pending	
-tests/unit/Extension/CommonMark/Renderer/Inline/HtmlInlineRendererTest.php	HtmlInlineRendererTest::testRender	pending	
-tests/unit/Extension/CommonMark/Renderer/Inline/HtmlInlineRendererTest.php	HtmlInlineRendererTest::testRenderAllowHtml	pending	
-tests/unit/Extension/CommonMark/Renderer/Inline/HtmlInlineRendererTest.php	HtmlInlineRendererTest::testRenderEscapeHtml	pending	
-tests/unit/Extension/CommonMark/Renderer/Inline/HtmlInlineRendererTest.php	HtmlInlineRendererTest::testRenderStripHtml	pending	
-tests/unit/Extension/CommonMark/Renderer/Inline/HtmlInlineRendererTest.php	HtmlInlineRendererTest::testRenderWithInvalidType	pending	
-tests/unit/Extension/CommonMark/Renderer/Inline/ImageRendererTest.php	ImageRendererTest::testRenderAllowUnsafeLink	pending	
-tests/unit/Extension/CommonMark/Renderer/Inline/ImageRendererTest.php	ImageRendererTest::testRenderDisallowUnsafeLink	pending	
-tests/unit/Extension/CommonMark/Renderer/Inline/ImageRendererTest.php	ImageRendererTest::testRenderWithInlineChildrenForAltText	pending	
-tests/unit/Extension/CommonMark/Renderer/Inline/ImageRendererTest.php	ImageRendererTest::testRenderWithInvalidType	pending	
-tests/unit/Extension/CommonMark/Renderer/Inline/ImageRendererTest.php	ImageRendererTest::testRenderWithTitle	pending	
-tests/unit/Extension/CommonMark/Renderer/Inline/ImageRendererTest.php	ImageRendererTest::testRenderWithoutTitle	pending	
-tests/unit/Extension/CommonMark/Renderer/Inline/LinkRendererTest.php	LinkRendererTest::testRenderAllowUnsafeLink	pending	
-tests/unit/Extension/CommonMark/Renderer/Inline/LinkRendererTest.php	LinkRendererTest::testRenderDisallowUnsafeLink	pending	
-tests/unit/Extension/CommonMark/Renderer/Inline/LinkRendererTest.php	LinkRendererTest::testRenderWithExternalTarget	pending	
-tests/unit/Extension/CommonMark/Renderer/Inline/LinkRendererTest.php	LinkRendererTest::testRenderWithInvalidType	pending	
-tests/unit/Extension/CommonMark/Renderer/Inline/LinkRendererTest.php	LinkRendererTest::testRenderWithTitle	pending	
-tests/unit/Extension/CommonMark/Renderer/Inline/LinkRendererTest.php	LinkRendererTest::testRenderWithoutTitle	pending	
-tests/unit/Extension/CommonMark/Renderer/Inline/StrongRendererTest.php	StrongRendererTest::testRender	pending	
-tests/unit/Extension/CommonMark/Renderer/Inline/StrongRendererTest.php	StrongRendererTest::testRenderWithInvalidType	pending	
+tests/unit/Extension/CommonMark/Renderer/Block/BlockQuoteRendererTest.php	BlockQuoteRendererTest::testRenderBlockQuote	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/block/block_quote_renderer_test.rs::testRenderBlockQuote
+tests/unit/Extension/CommonMark/Renderer/Block/BlockQuoteRendererTest.php	BlockQuoteRendererTest::testRenderEmptyBlockQuote	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/block/block_quote_renderer_test.rs::testRenderEmptyBlockQuote
+tests/unit/Extension/CommonMark/Renderer/Block/BlockQuoteRendererTest.php	BlockQuoteRendererTest::testRenderWithInvalidType	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/block/block_quote_renderer_test.rs::testRenderWithInvalidType
+tests/unit/Extension/CommonMark/Renderer/Block/FencedCodeRendererTest.php	FencedCodeRendererTest::testRenderWithInvalidType	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/block/fenced_code_renderer_test.rs::testRenderWithInvalidType
+tests/unit/Extension/CommonMark/Renderer/Block/FencedCodeRendererTest.php	FencedCodeRendererTest::testRenderWithLanguageSpecified	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/block/fenced_code_renderer_test.rs::testRenderWithLanguageSpecified
+tests/unit/Extension/CommonMark/Renderer/Block/FencedCodeRendererTest.php	FencedCodeRendererTest::testRenderWithoutLanguageSpecified	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/block/fenced_code_renderer_test.rs::testRenderWithoutLanguageSpecified
+tests/unit/Extension/CommonMark/Renderer/Block/HeadingRendererTest.php	HeadingRendererTest::testRender	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/block/heading_renderer_test.rs::testRender
+tests/unit/Extension/CommonMark/Renderer/Block/HeadingRendererTest.php	HeadingRendererTest::testRenderWithInvalidType	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/block/heading_renderer_test.rs::testRenderWithInvalidType
+tests/unit/Extension/CommonMark/Renderer/Block/HtmlBlockRendererTest.php	HtmlBlockRendererTest::testRender	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/block/html_block_renderer_test.rs::testRender
+tests/unit/Extension/CommonMark/Renderer/Block/HtmlBlockRendererTest.php	HtmlBlockRendererTest::testRenderAllowHtml	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/block/html_block_renderer_test.rs::testRenderAllowHtml
+tests/unit/Extension/CommonMark/Renderer/Block/HtmlBlockRendererTest.php	HtmlBlockRendererTest::testRenderEscapeHtml	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/block/html_block_renderer_test.rs::testRenderEscapeHtml
+tests/unit/Extension/CommonMark/Renderer/Block/HtmlBlockRendererTest.php	HtmlBlockRendererTest::testRenderStripHtml	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/block/html_block_renderer_test.rs::testRenderStripHtml
+tests/unit/Extension/CommonMark/Renderer/Block/HtmlBlockRendererTest.php	HtmlBlockRendererTest::testRenderWithInvalidType	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/block/html_block_renderer_test.rs::testRenderWithInvalidType
+tests/unit/Extension/CommonMark/Renderer/Block/IndentedCodeRendererTest.php	IndentedCodeRendererTest::testRender	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/block/indented_code_renderer_test.rs::testRender
+tests/unit/Extension/CommonMark/Renderer/Block/IndentedCodeRendererTest.php	IndentedCodeRendererTest::testRenderWithInvalidType	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/block/indented_code_renderer_test.rs::testRenderWithInvalidType
+tests/unit/Extension/CommonMark/Renderer/Block/ListBlockRendererTest.php	ListBlockRendererTest::testRenderOrderedList	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/block/list_block_renderer_test.rs::testRenderOrderedList
+tests/unit/Extension/CommonMark/Renderer/Block/ListBlockRendererTest.php	ListBlockRendererTest::testRenderUnorderedList	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/block/list_block_renderer_test.rs::testRenderUnorderedList
+tests/unit/Extension/CommonMark/Renderer/Block/ListBlockRendererTest.php	ListBlockRendererTest::testRenderWithInvalidType	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/block/list_block_renderer_test.rs::testRenderWithInvalidType
+tests/unit/Extension/CommonMark/Renderer/Block/ListItemRendererTest.php	ListItemRendererTest::testRenderUnorderedList	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/block/list_item_renderer_test.rs::testRenderUnorderedList
+tests/unit/Extension/CommonMark/Renderer/Block/ListItemRendererTest.php	ListItemRendererTest::testRenderWithInvalidType	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/block/list_item_renderer_test.rs::testRenderWithInvalidType
+tests/unit/Extension/CommonMark/Renderer/Block/ThematicBreakRendererTest.php	ThematicBreakRendererTest::testRender	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/block/thematic_break_renderer_test.rs::testRender
+tests/unit/Extension/CommonMark/Renderer/Block/ThematicBreakRendererTest.php	ThematicBreakRendererTest::testRenderWithInvalidType	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/block/thematic_break_renderer_test.rs::testRenderWithInvalidType
+tests/unit/Extension/CommonMark/Renderer/Inline/CodeRendererTest.php	CodeRendererTest::testRender	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/inline/code_renderer_test.rs::testRender
+tests/unit/Extension/CommonMark/Renderer/Inline/CodeRendererTest.php	CodeRendererTest::testRenderWithInvalidType	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/inline/code_renderer_test.rs::testRenderWithInvalidType
+tests/unit/Extension/CommonMark/Renderer/Inline/EmphasisRendererTest.php	EmphasisRendererTest::testRender	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/inline/emphasis_renderer_test.rs::testRender
+tests/unit/Extension/CommonMark/Renderer/Inline/EmphasisRendererTest.php	EmphasisRendererTest::testRenderWithInvalidType	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/inline/emphasis_renderer_test.rs::testRenderWithInvalidType
+tests/unit/Extension/CommonMark/Renderer/Inline/HtmlInlineRendererTest.php	HtmlInlineRendererTest::testRender	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/inline/html_inline_renderer_test.rs::testRender
+tests/unit/Extension/CommonMark/Renderer/Inline/HtmlInlineRendererTest.php	HtmlInlineRendererTest::testRenderAllowHtml	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/inline/html_inline_renderer_test.rs::testRenderAllowHtml
+tests/unit/Extension/CommonMark/Renderer/Inline/HtmlInlineRendererTest.php	HtmlInlineRendererTest::testRenderEscapeHtml	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/inline/html_inline_renderer_test.rs::testRenderEscapeHtml
+tests/unit/Extension/CommonMark/Renderer/Inline/HtmlInlineRendererTest.php	HtmlInlineRendererTest::testRenderStripHtml	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/inline/html_inline_renderer_test.rs::testRenderStripHtml
+tests/unit/Extension/CommonMark/Renderer/Inline/HtmlInlineRendererTest.php	HtmlInlineRendererTest::testRenderWithInvalidType	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/inline/html_inline_renderer_test.rs::testRenderWithInvalidType
+tests/unit/Extension/CommonMark/Renderer/Inline/ImageRendererTest.php	ImageRendererTest::testRenderAllowUnsafeLink	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/inline/image_renderer_test.rs::testRenderAllowUnsafeLink
+tests/unit/Extension/CommonMark/Renderer/Inline/ImageRendererTest.php	ImageRendererTest::testRenderDisallowUnsafeLink	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/inline/image_renderer_test.rs::testRenderDisallowUnsafeLink
+tests/unit/Extension/CommonMark/Renderer/Inline/ImageRendererTest.php	ImageRendererTest::testRenderWithInlineChildrenForAltText	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/inline/image_renderer_test.rs::testRenderWithInlineChildrenForAltText
+tests/unit/Extension/CommonMark/Renderer/Inline/ImageRendererTest.php	ImageRendererTest::testRenderWithInvalidType	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/inline/image_renderer_test.rs::testRenderWithInvalidType
+tests/unit/Extension/CommonMark/Renderer/Inline/ImageRendererTest.php	ImageRendererTest::testRenderWithTitle	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/inline/image_renderer_test.rs::testRenderWithTitle
+tests/unit/Extension/CommonMark/Renderer/Inline/ImageRendererTest.php	ImageRendererTest::testRenderWithoutTitle	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/inline/image_renderer_test.rs::testRenderWithoutTitle
+tests/unit/Extension/CommonMark/Renderer/Inline/LinkRendererTest.php	LinkRendererTest::testRenderAllowUnsafeLink	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/inline/link_renderer_test.rs::testRenderAllowUnsafeLink
+tests/unit/Extension/CommonMark/Renderer/Inline/LinkRendererTest.php	LinkRendererTest::testRenderDisallowUnsafeLink	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/inline/link_renderer_test.rs::testRenderDisallowUnsafeLink
+tests/unit/Extension/CommonMark/Renderer/Inline/LinkRendererTest.php	LinkRendererTest::testRenderWithExternalTarget	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/inline/link_renderer_test.rs::testRenderWithExternalTarget
+tests/unit/Extension/CommonMark/Renderer/Inline/LinkRendererTest.php	LinkRendererTest::testRenderWithInvalidType	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/inline/link_renderer_test.rs::testRenderWithInvalidType
+tests/unit/Extension/CommonMark/Renderer/Inline/LinkRendererTest.php	LinkRendererTest::testRenderWithTitle	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/inline/link_renderer_test.rs::testRenderWithTitle
+tests/unit/Extension/CommonMark/Renderer/Inline/LinkRendererTest.php	LinkRendererTest::testRenderWithoutTitle	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/inline/link_renderer_test.rs::testRenderWithoutTitle
+tests/unit/Extension/CommonMark/Renderer/Inline/StrongRendererTest.php	StrongRendererTest::testRender	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/inline/strong_renderer_test.rs::testRender
+tests/unit/Extension/CommonMark/Renderer/Inline/StrongRendererTest.php	StrongRendererTest::testRenderWithInvalidType	ported	crates/commonmark/tests/unit/extension/common_mark/renderer/inline/strong_renderer_test.rs::testRenderWithInvalidType
 tests/unit/Extension/DescriptionList/Node/DescriptionTest.php	DescriptionTest::testTightnessConstructorGetterAndSetter	pending	
 tests/unit/Extension/DescriptionList/Renderer/DescriptionListRendererTest.php	DescriptionListRendererTest::testRender	pending	
 tests/unit/Extension/DescriptionList/Renderer/DescriptionListRendererTest.php	DescriptionListRendererTest::testRenderWithInvalidType	pending	
@@ -511,22 +511,22 @@ tests/unit/Reference/ReferenceParserTest.php	ReferenceParserTest::testParenthesi
 tests/unit/Reference/ReferenceParserTest.php	ReferenceParserTest::testTextAfterDestinationOnSameLineIsNotADefinition	ported	crates/commonmark/tests/unit/reference/reference_parser_test.rs::testTextAfterDestinationOnSameLineIsNotADefinition
 tests/unit/Reference/ReferenceParserTest.php	ReferenceParserTest::testTitleFollowedByOtherTextIsNotUsed	ported	crates/commonmark/tests/unit/reference/reference_parser_test.rs::testTitleFollowedByOtherTextIsNotUsed
 tests/unit/Reference/ReferenceParserTest.php	ReferenceParserTest::testUnclosedTitleIsNotUsed	ported	crates/commonmark/tests/unit/reference/reference_parser_test.rs::testUnclosedTitleIsNotUsed
-tests/unit/Renderer/Block/DocumentRendererTest.php	DocumentRendererTest::testRenderDocument	pending	
-tests/unit/Renderer/Block/DocumentRendererTest.php	DocumentRendererTest::testRenderEmptyDocument	pending	
-tests/unit/Renderer/Block/DocumentRendererTest.php	DocumentRendererTest::testRenderWithInvalidType	pending	
-tests/unit/Renderer/Block/HtmlDecoratorTest.php	HtmlDecoratorTest::testRender	pending	
-tests/unit/Renderer/Block/ParagraphRendererTest.php	ParagraphRendererTest::testRender	pending	
-tests/unit/Renderer/Block/ParagraphRendererTest.php	ParagraphRendererTest::testRenderWithInvalidType	pending	
-tests/unit/Renderer/HtmlRendererTest.php	HtmlRendererTest::testRenderDocumentCallsDocumentRenderer	pending	
-tests/unit/Renderer/HtmlRendererTest.php	HtmlRendererTest::testRenderNodesFallsBackWhenFirstRendererReturnsNull	pending	
-tests/unit/Renderer/HtmlRendererTest.php	HtmlRendererTest::testRenderNodesWithBlocks	pending	
-tests/unit/Renderer/HtmlRendererTest.php	HtmlRendererTest::testRenderNodesWithInlines	pending	
-tests/unit/Renderer/HtmlRendererTest.php	HtmlRendererTest::testRenderNodesWithMissingRenderer	pending	
-tests/unit/Renderer/Inline/NewlineRendererTest.php	NewlineRendererTest::testRenderHardbreak	pending	
-tests/unit/Renderer/Inline/NewlineRendererTest.php	NewlineRendererTest::testRenderSoftbreak	pending	
-tests/unit/Renderer/Inline/NewlineRendererTest.php	NewlineRendererTest::testRenderWithInvalidType	pending	
-tests/unit/Renderer/Inline/TextRendererTest.php	TextRendererTest::testRender	pending	
-tests/unit/Renderer/Inline/TextRendererTest.php	TextRendererTest::testRenderWithInvalidType	pending	
+tests/unit/Renderer/Block/DocumentRendererTest.php	DocumentRendererTest::testRenderDocument	ported	crates/commonmark/tests/unit/renderer/block/document_renderer_test.rs::testRenderDocument
+tests/unit/Renderer/Block/DocumentRendererTest.php	DocumentRendererTest::testRenderEmptyDocument	ported	crates/commonmark/tests/unit/renderer/block/document_renderer_test.rs::testRenderEmptyDocument
+tests/unit/Renderer/Block/DocumentRendererTest.php	DocumentRendererTest::testRenderWithInvalidType	ported	crates/commonmark/tests/unit/renderer/block/document_renderer_test.rs::testRenderWithInvalidType
+tests/unit/Renderer/Block/HtmlDecoratorTest.php	HtmlDecoratorTest::testRender	ported	crates/commonmark/tests/unit/renderer/block/html_decorator_test.rs::testRender
+tests/unit/Renderer/Block/ParagraphRendererTest.php	ParagraphRendererTest::testRender	ported	crates/commonmark/tests/unit/renderer/block/paragraph_renderer_test.rs::testRender
+tests/unit/Renderer/Block/ParagraphRendererTest.php	ParagraphRendererTest::testRenderWithInvalidType	ported	crates/commonmark/tests/unit/renderer/block/paragraph_renderer_test.rs::testRenderWithInvalidType
+tests/unit/Renderer/HtmlRendererTest.php	HtmlRendererTest::testRenderDocumentCallsDocumentRenderer	ported	crates/commonmark/tests/unit/renderer/html_renderer_test.rs::testRenderDocumentCallsDocumentRenderer
+tests/unit/Renderer/HtmlRendererTest.php	HtmlRendererTest::testRenderNodesFallsBackWhenFirstRendererReturnsNull	ported	crates/commonmark/tests/unit/renderer/html_renderer_test.rs::testRenderNodesFallsBackWhenFirstRendererReturnsNull
+tests/unit/Renderer/HtmlRendererTest.php	HtmlRendererTest::testRenderNodesWithBlocks	ported	crates/commonmark/tests/unit/renderer/html_renderer_test.rs::testRenderNodesWithBlocks
+tests/unit/Renderer/HtmlRendererTest.php	HtmlRendererTest::testRenderNodesWithInlines	ported	crates/commonmark/tests/unit/renderer/html_renderer_test.rs::testRenderNodesWithInlines
+tests/unit/Renderer/HtmlRendererTest.php	HtmlRendererTest::testRenderNodesWithMissingRenderer	ported	crates/commonmark/tests/unit/renderer/html_renderer_test.rs::testRenderNodesWithMissingRenderer
+tests/unit/Renderer/Inline/NewlineRendererTest.php	NewlineRendererTest::testRenderHardbreak	ported	crates/commonmark/tests/unit/renderer/inline/newline_renderer_test.rs::testRenderHardbreak
+tests/unit/Renderer/Inline/NewlineRendererTest.php	NewlineRendererTest::testRenderSoftbreak	ported	crates/commonmark/tests/unit/renderer/inline/newline_renderer_test.rs::testRenderSoftbreak
+tests/unit/Renderer/Inline/NewlineRendererTest.php	NewlineRendererTest::testRenderWithInvalidType	ported	crates/commonmark/tests/unit/renderer/inline/newline_renderer_test.rs::testRenderWithInvalidType
+tests/unit/Renderer/Inline/TextRendererTest.php	TextRendererTest::testRender	ported	crates/commonmark/tests/unit/renderer/inline/text_renderer_test.rs::testRender
+tests/unit/Renderer/Inline/TextRendererTest.php	TextRendererTest::testRenderWithInvalidType	ported	crates/commonmark/tests/unit/renderer/inline/text_renderer_test.rs::testRenderWithInvalidType
 tests/unit/Util/ArrayCollectionTest.php	ArrayCollectionTest::testConstructorAndToArray	ported	crates/commonmark/tests/unit/util/array_collection_test.rs::testConstructorAndToArray
 tests/unit/Util/ArrayCollectionTest.php	ArrayCollectionTest::testFirst	ported	crates/commonmark/tests/unit/util/array_collection_test.rs::testFirst
 tests/unit/Util/ArrayCollectionTest.php	ArrayCollectionTest::testGetIterator	ported	crates/commonmark/tests/unit/util/array_collection_test.rs::testGetIterator
