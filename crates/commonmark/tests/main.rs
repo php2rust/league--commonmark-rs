@@ -47,6 +47,8 @@ mod functional {
 
 /// league/commonmark unit tests.
 mod unit {
+    mod common_mark_converter_test;
+    mod markdown_converter_test;
     mod extension {
         mod common_mark {
             mod node {
@@ -94,12 +96,17 @@ mod unit {
             }
         }
     }
+    mod environment {
+        mod environment_test;
+        mod fakes;
+    }
     mod event {
         mod abstract_event_test;
         mod document_parsed_event_test;
         mod document_pre_parsed_event_test;
         mod document_pre_render_event_test;
         mod document_rendered_event_test;
+        pub mod fake_event;
         mod support;
     }
     mod delimiter {

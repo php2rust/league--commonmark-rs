@@ -123,11 +123,11 @@ tests/functional/SafeLinksTest.php	SafeLinksTest::testDefaultConfig	ported	crate
 tests/functional/SafeLinksTest.php	SafeLinksTest::testObfuscatedUnsafeSchemesInAttributes	pending	
 tests/functional/SafeLinksTest.php	SafeLinksTest::testSafeConfig	ported	crates/commonmark/tests/functional/safe_links_test.rs::testSafeConfig
 tests/functional/SpecTest.php	SpecTest::testSpecExample	ported	crates/commonmark/tests/functional/spec_test.rs::testSpecExample
-tests/unit/CommonMarkConverterTest.php	CommonMarkConverterTest::testConstructorWithConfig	pending	
-tests/unit/CommonMarkConverterTest.php	CommonMarkConverterTest::testConvertingInvalidUTF8	pending	
-tests/unit/CommonMarkConverterTest.php	CommonMarkConverterTest::testEmptyConstructor	pending	
-tests/unit/CommonMarkConverterTest.php	CommonMarkConverterTest::testGetEnvironmentReturnsMainEnvironmentClass	pending	
-tests/unit/CommonMarkConverterTest.php	CommonMarkConverterTest::testInvokeReturnsSameOutputAsConvert	pending	
+tests/unit/CommonMarkConverterTest.php	CommonMarkConverterTest::testConstructorWithConfig	ported	crates/commonmark/tests/unit/common_mark_converter_test.rs::testConstructorWithConfig
+tests/unit/CommonMarkConverterTest.php	CommonMarkConverterTest::testConvertingInvalidUTF8	ported	crates/commonmark/tests/unit/common_mark_converter_test.rs::testConvertingInvalidUTF8
+tests/unit/CommonMarkConverterTest.php	CommonMarkConverterTest::testEmptyConstructor	ported	crates/commonmark/tests/unit/common_mark_converter_test.rs::testEmptyConstructor
+tests/unit/CommonMarkConverterTest.php	CommonMarkConverterTest::testGetEnvironmentReturnsMainEnvironmentClass	ported	crates/commonmark/tests/unit/common_mark_converter_test.rs::testGetEnvironmentReturnsMainEnvironmentClass
+tests/unit/CommonMarkConverterTest.php	CommonMarkConverterTest::testInvokeReturnsSameOutputAsConvert	ported	crates/commonmark/tests/unit/common_mark_converter_test.rs::testInvokeReturnsSameOutputAsConvert
 tests/unit/Delimiter/DelimiterProcessorCollectionTest.php	DelimiterProcessorCollectionTest::testAddNewProcessor	ported	crates/commonmark/tests/unit/delimiter/delimiter_processor_collection_test.rs::testAddNewProcessor
 tests/unit/Delimiter/DelimiterProcessorCollectionTest.php	DelimiterProcessorCollectionTest::testAddProcessorForCharacterAlreadyRegistered	ported	crates/commonmark/tests/unit/delimiter/delimiter_processor_collection_test.rs::testAddProcessorForCharacterAlreadyRegistered
 tests/unit/Delimiter/DelimiterStackTest.php	DelimiterStackTest::testAddBracket	ported	crates/commonmark/tests/unit/delimiter/delimiter_stack_test.rs::testAddBracket
@@ -146,48 +146,48 @@ tests/unit/Delimiter/DelimiterTest.php	DelimiterTest::testSetActive	ported	crate
 tests/unit/Delimiter/DelimiterTest.php	DelimiterTest::testSetLength	ported	crates/commonmark/tests/unit/delimiter/delimiter_test.rs::testSetLength
 tests/unit/Delimiter/DelimiterTest.php	DelimiterTest::testSetNext	ported	crates/commonmark/tests/unit/delimiter/delimiter_test.rs::testSetNext
 tests/unit/Delimiter/DelimiterTest.php	DelimiterTest::testSetPrevious	ported	crates/commonmark/tests/unit/delimiter/delimiter_test.rs::testSetPrevious
-tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testAddBlockStartParserAndGetter	pending	
-tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testAddBlockStartParserFailsAfterInitialization	pending	
-tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testAddDelimiterProcessor	pending	
-tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testAddDelimiterProcessorFailsAfterInitialization	pending	
-tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testAddEventListenerFailsAfterInitialization	pending	
-tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testAddExtensionAndGetter	pending	
-tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testAddExtensionFailsAfterInitialization	pending	
-tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testAddGetExtensions	pending	
-tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testAddInlineParserFailsAfterInitialization	pending	
-tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testAddRenderer	pending	
-tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testAddRendererFailsAfterInitialization	pending	
-tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testBlockParserPrioritization	pending	
-tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testConstructor	pending	
-tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testCreateCommonMarkEnvironment	pending	
+tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testAddBlockStartParserAndGetter	ported	crates/commonmark/tests/unit/environment/environment_test.rs::testAddBlockStartParserAndGetter
+tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testAddBlockStartParserFailsAfterInitialization	ported	crates/commonmark/tests/unit/environment/environment_test.rs::testAddBlockStartParserFailsAfterInitialization
+tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testAddDelimiterProcessor	ported	crates/commonmark/tests/unit/environment/environment_test.rs::testAddDelimiterProcessor
+tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testAddDelimiterProcessorFailsAfterInitialization	ported	crates/commonmark/tests/unit/environment/environment_test.rs::testAddDelimiterProcessorFailsAfterInitialization
+tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testAddEventListenerFailsAfterInitialization	ported	crates/commonmark/tests/unit/environment/environment_test.rs::testAddEventListenerFailsAfterInitialization
+tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testAddExtensionAndGetter	ported	crates/commonmark/tests/unit/environment/environment_test.rs::testAddExtensionAndGetter
+tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testAddExtensionFailsAfterInitialization	ported	crates/commonmark/tests/unit/environment/environment_test.rs::testAddExtensionFailsAfterInitialization
+tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testAddGetExtensions	ported	crates/commonmark/tests/unit/environment/environment_test.rs::testAddGetExtensions
+tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testAddInlineParserFailsAfterInitialization	ported	crates/commonmark/tests/unit/environment/environment_test.rs::testAddInlineParserFailsAfterInitialization
+tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testAddRenderer	ported	crates/commonmark/tests/unit/environment/environment_test.rs::testAddRenderer
+tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testAddRendererFailsAfterInitialization	ported	crates/commonmark/tests/unit/environment/environment_test.rs::testAddRendererFailsAfterInitialization
+tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testBlockParserPrioritization	ported	crates/commonmark/tests/unit/environment/environment_test.rs::testBlockParserPrioritization
+tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testConstructor	ported	crates/commonmark/tests/unit/environment/environment_test.rs::testConstructor
+tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testCreateCommonMarkEnvironment	ported	crates/commonmark/tests/unit/environment/environment_test.rs::testCreateCommonMarkEnvironment
 tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testCreateGFMEnvironment	pending	
-tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testCustomSlugNormalizer	pending	
-tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testCustomUniqueSlugNormalizerHistoryIsClearedPerDocument	pending	
-tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testCustomUniqueSlugNormalizerHistoryIsNotClearedPerEnvironment	pending	
-tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testCustomUniqueSlugNormalizerIsNotWrapped	pending	
-tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testDispatchDelegatesToProvidedDispatcher	pending	
-tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testEventDispatching	pending	
-tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testGetConfiguration	pending	
-tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testGetDefaultSlugNormalizer	pending	
-tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testGetInlineParsersWithPrioritization	pending	
-tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testGetRendererForSubClass	pending	
-tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testGetRendererForUnknownClass	pending	
-tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testInjectableBlockStartParsersGetInjected	pending	
-tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testInjectableDelimiterProcessorsGetInjected	pending	
-tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testInjectableEventListenersGetInjected	pending	
-tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testInjectableInlineParsersGetInjected	pending	
-tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testInjectableRenderersGetInjected	pending	
-tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testMergeConfig	pending	
-tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testMergeConfigAfterInit	pending	
-tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testRendererPrioritization	pending	
-tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testReservedSlugsAreIgnoredWhenCustomUniqueNormalizerIsProvided	pending	
-tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testReservedSlugsAreIgnoredWhenUniquenessIsDisabled	pending	
-tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testReservedSlugsPerEnvironment	pending	
-tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testSkipLinesParserIncludedByDefault	pending	
-tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testUniqueSlugNormalizerDisabled	pending	
-tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testUniqueSlugNormalizerPerDocument	pending	
-tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testUniqueSlugNormalizerPerEnvironment	pending	
-tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testUniqueSlugNormalizerWithReservedSlugs	pending	
+tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testCustomSlugNormalizer	ported	crates/commonmark/tests/unit/environment/environment_test.rs::testCustomSlugNormalizer
+tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testCustomUniqueSlugNormalizerHistoryIsClearedPerDocument	ported	crates/commonmark/tests/unit/environment/environment_test.rs::testCustomUniqueSlugNormalizerHistoryIsClearedPerDocument
+tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testCustomUniqueSlugNormalizerHistoryIsNotClearedPerEnvironment	ported	crates/commonmark/tests/unit/environment/environment_test.rs::testCustomUniqueSlugNormalizerHistoryIsNotClearedPerEnvironment
+tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testCustomUniqueSlugNormalizerIsNotWrapped	ported	crates/commonmark/tests/unit/environment/environment_test.rs::testCustomUniqueSlugNormalizerIsNotWrapped
+tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testDispatchDelegatesToProvidedDispatcher	ported	crates/commonmark/tests/unit/environment/environment_test.rs::testDispatchDelegatesToProvidedDispatcher
+tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testEventDispatching	ported	crates/commonmark/tests/unit/environment/environment_test.rs::testEventDispatching
+tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testGetConfiguration	ported	crates/commonmark/tests/unit/environment/environment_test.rs::testGetConfiguration
+tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testGetDefaultSlugNormalizer	ported	crates/commonmark/tests/unit/environment/environment_test.rs::testGetDefaultSlugNormalizer
+tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testGetInlineParsersWithPrioritization	ported	crates/commonmark/tests/unit/environment/environment_test.rs::testGetInlineParsersWithPrioritization
+tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testGetRendererForSubClass	ported	crates/commonmark/tests/unit/environment/environment_test.rs::testGetRendererForSubClass
+tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testGetRendererForUnknownClass	ported	crates/commonmark/tests/unit/environment/environment_test.rs::testGetRendererForUnknownClass
+tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testInjectableBlockStartParsersGetInjected	ported	crates/commonmark/tests/unit/environment/environment_test.rs::testInjectableBlockStartParsersGetInjected
+tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testInjectableDelimiterProcessorsGetInjected	ported	crates/commonmark/tests/unit/environment/environment_test.rs::testInjectableDelimiterProcessorsGetInjected
+tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testInjectableEventListenersGetInjected	ported	crates/commonmark/tests/unit/environment/environment_test.rs::testInjectableEventListenersGetInjected
+tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testInjectableInlineParsersGetInjected	ported	crates/commonmark/tests/unit/environment/environment_test.rs::testInjectableInlineParsersGetInjected
+tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testInjectableRenderersGetInjected	ported	crates/commonmark/tests/unit/environment/environment_test.rs::testInjectableRenderersGetInjected
+tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testMergeConfig	ported	crates/commonmark/tests/unit/environment/environment_test.rs::testMergeConfig
+tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testMergeConfigAfterInit	ported	crates/commonmark/tests/unit/environment/environment_test.rs::testMergeConfigAfterInit
+tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testRendererPrioritization	ported	crates/commonmark/tests/unit/environment/environment_test.rs::testRendererPrioritization
+tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testReservedSlugsAreIgnoredWhenCustomUniqueNormalizerIsProvided	ported	crates/commonmark/tests/unit/environment/environment_test.rs::testReservedSlugsAreIgnoredWhenCustomUniqueNormalizerIsProvided
+tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testReservedSlugsAreIgnoredWhenUniquenessIsDisabled	ported	crates/commonmark/tests/unit/environment/environment_test.rs::testReservedSlugsAreIgnoredWhenUniquenessIsDisabled
+tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testReservedSlugsPerEnvironment	ported	crates/commonmark/tests/unit/environment/environment_test.rs::testReservedSlugsPerEnvironment
+tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testSkipLinesParserIncludedByDefault	ported	crates/commonmark/tests/unit/environment/environment_test.rs::testSkipLinesParserIncludedByDefault
+tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testUniqueSlugNormalizerDisabled	ported	crates/commonmark/tests/unit/environment/environment_test.rs::testUniqueSlugNormalizerDisabled
+tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testUniqueSlugNormalizerPerDocument	ported	crates/commonmark/tests/unit/environment/environment_test.rs::testUniqueSlugNormalizerPerDocument
+tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testUniqueSlugNormalizerPerEnvironment	ported	crates/commonmark/tests/unit/environment/environment_test.rs::testUniqueSlugNormalizerPerEnvironment
+tests/unit/Environment/EnvironmentTest.php	EnvironmentTest::testUniqueSlugNormalizerWithReservedSlugs	ported	crates/commonmark/tests/unit/environment/environment_test.rs::testUniqueSlugNormalizerWithReservedSlugs
 tests/unit/Event/AbstractEventTest.php	AbstractEventTest::testStopPropagation	ported	crates/commonmark/tests/unit/event/abstract_event_test.rs::testStopPropagation
 tests/unit/Event/DocumentParsedEventTest.php	DocumentParsedEventTest::testEventDispatchedAtCorrectTime	ported	crates/commonmark/tests/unit/event/document_parsed_event_test.rs::testEventDispatchedAtCorrectTime
 tests/unit/Event/DocumentParsedEventTest.php	DocumentParsedEventTest::testGetDocument	ported	crates/commonmark/tests/unit/event/document_parsed_event_test.rs::testGetDocument
@@ -398,8 +398,8 @@ tests/unit/Input/MarkdownInputTest.php	MarkdownInputTest::testGetLineCount	porte
 tests/unit/Input/MarkdownInputTest.php	MarkdownInputTest::testGetLines	ported	crates/commonmark/tests/unit/input/markdown_input_test.rs::testGetLines
 tests/unit/Input/MarkdownInputTest.php	MarkdownInputTest::testInvalidContent	ported	crates/commonmark/tests/unit/input/markdown_input_test.rs::testInvalidContent
 tests/unit/Input/MarkdownInputTest.php	MarkdownInputTest::testLineOffset	ported	crates/commonmark/tests/unit/input/markdown_input_test.rs::testLineOffset
-tests/unit/MarkdownConverterTest.php	MarkdownConverterTest::testConstructorAndGetEnvironment	pending	
-tests/unit/MarkdownConverterTest.php	MarkdownConverterTest::testInvokeReturnsSameOutputAsConvert	pending	
+tests/unit/MarkdownConverterTest.php	MarkdownConverterTest::testConstructorAndGetEnvironment	ported	crates/commonmark/tests/unit/markdown_converter_test.rs::testConstructorAndGetEnvironment
+tests/unit/MarkdownConverterTest.php	MarkdownConverterTest::testInvokeReturnsSameOutputAsConvert	ported	crates/commonmark/tests/unit/markdown_converter_test.rs::testInvokeReturnsSameOutputAsConvert
 tests/unit/Node/Block/AbstractBlockTest.php	AbstractBlockTest::testGetSetEndLine	ported	crates/commonmark/tests/unit/node/block/abstract_block_test.rs::testGetSetEndLine
 tests/unit/Node/Block/AbstractBlockTest.php	AbstractBlockTest::testGetStartLine	ported	crates/commonmark/tests/unit/node/block/abstract_block_test.rs::testGetStartLine
 tests/unit/Node/Block/AbstractBlockTest.php	AbstractBlockTest::testSetParent	ported	crates/commonmark/tests/unit/node/block/abstract_block_test.rs::testSetParent
