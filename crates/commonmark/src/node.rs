@@ -82,6 +82,14 @@ pub trait NodeValue: AsAnyNode + fmt::Debug {
 
     /// `setTight()` of a `TightBlockInterface`; other nodes ignore it.
     fn set_tight(&mut self, _tight: bool) {}
+
+    /// The properties that `ReflectionClass::getProperties()` lists, in
+    /// its order, less those that `Node`, `AbstractBlock` and
+    /// `AbstractInline` declare (what `FallbackNodeXmlRenderer` reads).
+    /// A property that is `null` is left out.
+    fn properties(&self) -> Vec<(&'static str, Value)> {
+        Vec::new()
+    }
 }
 
 /// The `Any` view and the deep copy of a [`NodeValue`] (implemented for

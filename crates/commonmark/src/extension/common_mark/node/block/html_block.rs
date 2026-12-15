@@ -2,6 +2,8 @@
 //!
 //! Upstream: league/commonmark src/Extension/CommonMark/Node/Block/HtmlBlock.php
 
+use php_value::Value;
+
 use crate::node::{ABSTRACT_BLOCK, NodeValue, RAW_MARKUP_CONTAINER_INTERFACE};
 
 /// `League\CommonMark\Extension\CommonMark\Node\Block\HtmlBlock`.
@@ -42,6 +44,13 @@ impl HtmlBlock {
 }
 
 impl NodeValue for HtmlBlock {
+    fn properties(&self) -> Vec<(&'static str, Value)> {
+        vec![
+            ("type", Value::from(self.r#type)),
+            ("literal", Value::from(self.literal.as_str())),
+        ]
+    }
+
     fn class_chain(&self) -> &'static [&'static str] {
         &[HTML_BLOCK, ABSTRACT_BLOCK]
     }

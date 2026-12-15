@@ -20,5 +20,6 @@ pub mod reference;
 pub mod renderer;
 mod share;
 pub mod util;
+pub mod xml;
 
 pub use self::share::share;

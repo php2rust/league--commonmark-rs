@@ -177,7 +177,7 @@ src/Extension/NormalizeHeadings/NormalizeHeadingsProcessor.php	NormalizeHeadings
 src/Extension/SmartPunct/DashParser.php	DashParser	40	pending	
 src/Extension/SmartPunct/EllipsesParser.php	EllipsesParser	19	pending	
 src/Extension/SmartPunct/EscapedEllipsesParser.php	EscapedEllipsesParser	21	pending	
-src/Extension/SmartPunct/Quote.php	Quote	12	pending	
+src/Extension/SmartPunct/Quote.php	Quote	12	ported	crates/commonmark/src/extension/smart_punct.rs
 src/Extension/SmartPunct/QuoteParser.php	QuoteParser	53	pending	
 src/Extension/SmartPunct/QuoteProcessor.php	QuoteProcessor	46	pending	
 src/Extension/SmartPunct/ReplaceUnpairedQuotesListener.php	ReplaceUnpairedQuotesListener	24	pending	
@@ -300,7 +300,7 @@ src/Util/RegexHelper.php	RegexHelper	135	ported	crates/commonmark/src/util/regex
 src/Util/SpecReader.php	SpecReader	40	ported	crates/commonmark/src/util/spec_reader.rs
 src/Util/UrlEncoder.php	UrlEncoder	35	ported	crates/commonmark/src/util/url_encoder.rs
 src/Util/Xml.php	Xml	9	ported	crates/commonmark/src/util/xml.rs
-src/Xml/FallbackNodeXmlRenderer.php	FallbackNodeXmlRenderer	46	pending	
-src/Xml/MarkdownToXmlConverter.php	MarkdownToXmlConverter	27	pending	
+src/Xml/FallbackNodeXmlRenderer.php	FallbackNodeXmlRenderer	46	ported	crates/commonmark/src/xml.rs
+src/Xml/MarkdownToXmlConverter.php	MarkdownToXmlConverter	27	ported	crates/commonmark/src/xml.rs
 src/Xml/XmlNodeRendererInterface.php	XmlNodeRendererInterface	8	ported	crates/commonmark/src/renderer.rs
-src/Xml/XmlRenderer.php	XmlRenderer	100	pending	
+src/Xml/XmlRenderer.php	XmlRenderer	100	ported	crates/commonmark/src/xml.rs

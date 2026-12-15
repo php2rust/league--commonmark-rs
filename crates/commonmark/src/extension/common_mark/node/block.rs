@@ -4,6 +4,8 @@
 
 pub mod html_block;
 
+use php_value::Value;
+
 pub use self::html_block::HtmlBlock;
 use crate::node::{
     ABSTRACT_BLOCK, Node, NodeValue, STRING_CONTAINER_INTERFACE, TIGHT_BLOCK_INTERFACE,
@@ -78,6 +80,20 @@ impl FencedCode {
 }
 
 impl NodeValue for FencedCode {
+    fn properties(&self) -> Vec<(&'static str, Value)> {
+        let mut properties = Vec::new();
+        if let Some(info) = &self.info {
+            properties.push(("info", Value::from(info.as_str())));
+        }
+        properties.extend([
+            ("literal", Value::from(self.literal.as_str())),
+            ("length", Value::from(self.length)),
+            ("char", Value::from(self.char.as_str())),
+            ("offset", Value::from(self.offset)),
+        ]);
+        properties
+    }
+
     fn class_chain(&self) -> &'static [&'static str] {
         &[FENCED_CODE, ABSTRACT_BLOCK]
     }
@@ -110,6 +126,10 @@ impl Heading {
 }
 
 impl NodeValue for Heading {
+    fn properties(&self) -> Vec<(&'static str, Value)> {
+        vec![("level", Value::from(self.level))]
+    }
+
     fn class_chain(&self) -> &'static [&'static str] {
         &[HEADING, ABSTRACT_BLOCK]
     }
@@ -123,6 +143,10 @@ pub struct IndentedCode {
 }
 
 impl NodeValue for IndentedCode {
+    fn properties(&self) -> Vec<(&'static str, Value)> {
+        vec![("literal", Value::from(self.literal.as_str()))]
+    }
+
     fn class_chain(&self) -> &'static [&'static str] {
         &[INDENTED_CODE, ABSTRACT_BLOCK]
     }
@@ -195,6 +219,10 @@ impl ListBlock {
 }
 
 impl NodeValue for ListBlock {
+    fn properties(&self) -> Vec<(&'static str, Value)> {
+        vec![("tight", Value::Bool(self.tight))]
+    }
+
     fn class_chain(&self) -> &'static [&'static str] {
         &[LIST_BLOCK, ABSTRACT_BLOCK]
     }

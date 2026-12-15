@@ -4,6 +4,8 @@
 
 use std::fmt;
 
+use php_value::Value;
+
 use super::{ABSTRACT_BLOCK, Node, NodeValue};
 use crate::parser::Cursor;
 use crate::reference::{SharedReferenceMap, shared_reference_map};
@@ -73,6 +75,13 @@ pub struct Paragraph {
 }
 
 impl NodeValue for Paragraph {
+    fn properties(&self) -> Vec<(&'static str, Value)> {
+        vec![(
+            "onlyContainsLinkReferenceDefinitions",
+            Value::Bool(self.only_contains_link_reference_definitions),
+        )]
+    }
+
     fn class_chain(&self) -> &'static [&'static str] {
         &[PARAGRAPH, ABSTRACT_BLOCK]
     }

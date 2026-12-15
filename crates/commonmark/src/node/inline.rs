@@ -2,6 +2,8 @@
 //!
 //! Upstream: league/commonmark src/Node/Inline/AbstractStringContainer.php src/Node/Inline/Text.php src/Node/Inline/Newline.php
 
+use php_value::Value;
+
 use super::{ABSTRACT_INLINE, Node, NodeValue, STRING_CONTAINER_INTERFACE};
 
 /// `League\CommonMark\Node\Inline\AbstractStringContainer`.
@@ -43,6 +45,10 @@ impl Text {
 }
 
 impl NodeValue for Text {
+    fn properties(&self) -> Vec<(&'static str, Value)> {
+        vec![("literal", Value::from(self.literal.as_str()))]
+    }
+
     fn class_chain(&self) -> &'static [&'static str] {
         &[TEXT, ABSTRACT_STRING_CONTAINER, ABSTRACT_INLINE]
     }
@@ -84,6 +90,10 @@ impl Newline {
 }
 
 impl NodeValue for Newline {
+    fn properties(&self) -> Vec<(&'static str, Value)> {
+        vec![("type", Value::from(self.get_type()))]
+    }
+
     fn class_chain(&self) -> &'static [&'static str] {
         &[NEWLINE, ABSTRACT_INLINE]
     }

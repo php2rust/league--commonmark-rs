@@ -2,6 +2,8 @@
 //!
 //! Upstream: league/commonmark src/Extension/CommonMark/Node/Inline/AbstractWebResource.php src/Extension/CommonMark/Node/Inline/Code.php src/Extension/CommonMark/Node/Inline/Emphasis.php src/Extension/CommonMark/Node/Inline/HtmlInline.php src/Extension/CommonMark/Node/Inline/Image.php src/Extension/CommonMark/Node/Inline/Link.php src/Extension/CommonMark/Node/Inline/Strong.php src/Node/Inline/DelimitedInterface.php
 
+use php_value::Value;
+
 use crate::exception::Result;
 use crate::node::inline::{ABSTRACT_STRING_CONTAINER, Text};
 use crate::node::{
@@ -52,6 +54,10 @@ impl Code {
 }
 
 impl NodeValue for Code {
+    fn properties(&self) -> Vec<(&'static str, Value)> {
+        vec![("literal", Value::from(self.literal.as_str()))]
+    }
+
     fn class_chain(&self) -> &'static [&'static str] {
         &[CODE, ABSTRACT_STRING_CONTAINER, ABSTRACT_INLINE]
     }
@@ -86,6 +92,10 @@ impl HtmlInline {
 }
 
 impl NodeValue for HtmlInline {
+    fn properties(&self) -> Vec<(&'static str, Value)> {
+        vec![("literal", Value::from(self.literal.as_str()))]
+    }
+
     fn class_chain(&self) -> &'static [&'static str] {
         &[HTML_INLINE, ABSTRACT_STRING_CONTAINER, ABSTRACT_INLINE]
     }
@@ -129,6 +139,10 @@ impl Delimited for Emphasis {
 }
 
 impl NodeValue for Emphasis {
+    fn properties(&self) -> Vec<(&'static str, Value)> {
+        vec![("delimiter", Value::from(self.delimiter.as_str()))]
+    }
+
     fn class_chain(&self) -> &'static [&'static str] {
         &[EMPHASIS, ABSTRACT_INLINE]
     }
@@ -164,6 +178,10 @@ impl Delimited for Strong {
 }
 
 impl NodeValue for Strong {
+    fn properties(&self) -> Vec<(&'static str, Value)> {
+        vec![("delimiter", Value::from(self.delimiter.as_str()))]
+    }
+
     fn class_chain(&self) -> &'static [&'static str] {
         &[STRONG, ABSTRACT_INLINE]
     }
@@ -232,6 +250,15 @@ impl Link {
 }
 
 impl NodeValue for Link {
+    fn properties(&self) -> Vec<(&'static str, Value)> {
+        let mut properties = Vec::new();
+        if let Some(title) = &self.title {
+            properties.push(("title", Value::from(title.as_str())));
+        }
+        properties.push(("url", Value::from(self.url.as_str())));
+        properties
+    }
+
     fn class_chain(&self) -> &'static [&'static str] {
         if self.image {
             &[IMAGE, ABSTRACT_WEB_RESOURCE, ABSTRACT_INLINE]
