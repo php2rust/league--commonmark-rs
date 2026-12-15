@@ -167,7 +167,7 @@ impl ListBlockStartParser {
             ..ListData::default()
         };
         let marker_length;
-        if preg::is_match(&self.list_marker_regex(), &rest)? {
+        if preg::is_match(&self.list_marker_regex()?, &rest)? {
             TYPE_BULLET.clone_into(&mut data.r#type);
             data.delimiter = None;
             data.bullet_char = rest.get(..1).map(str::to_owned);
@@ -235,17 +235,17 @@ impl ListBlockStartParser {
         marker_length + spaces_after_marker
     }
 
-    fn list_marker_regex(&self) -> String {
+    fn list_marker_regex(&self) -> Result<String> {
         if let Some(regex) = self.list_marker_regex.borrow().as_ref() {
-            return regex.clone();
+            return Ok(regex.clone());
         }
 
         // No configuration given - use the defaults
-        let regex = self.config.borrow().as_ref().map_or_else(
-            || "/^[*+-]/".to_owned(),
-            |config| {
-                let markers: Vec<u8> = match config.get("commonmark/unordered_list_markers") {
-                    Ok(Value::Array(markers)) => markers
+        let regex = match self.config.borrow().as_ref() {
+            None => "/^[*+-]/".to_owned(),
+            Some(config) => {
+                let markers: Vec<u8> = match config.get("commonmark/unordered_list_markers")? {
+                    Value::Array(markers) => markers
                         .iter()
                         .filter_map(|(_, marker)| ops::to_string(marker).ok())
                         .flat_map(|marker| marker.as_bytes().to_vec())
@@ -254,10 +254,10 @@ impl ListBlockStartParser {
                 };
                 let quoted = php2rust_regex::preg_quote(&markers, Some(b'/'));
                 format!("/^[{}]/", String::from_utf8_lossy(&quoted))
-            },
-        );
+            }
+        };
         *self.list_marker_regex.borrow_mut() = Some(regex.clone());
-        regex
+        Ok(regex)
     }
 }
 

@@ -173,6 +173,17 @@ impl InlineParserEngine {
                 regex.push('u');
             }
             let slot = i64::try_from(parser_index * 2).unwrap_or(i64::MAX);
+
+            // \K can report a match that starts before the previous one
+            // ended, so such regexes are collected the old way
+            if regex.contains("\\K") {
+                for (key, set) in self.collect_with_match_all(&regex, contents, is_multibyte, slot)
+                {
+                    ret.entry(key).or_default().push(set);
+                }
+                continue;
+            }
+
             // The regex failed part-way through the line (or did not
             // compile), so ignore this parser entirely
             let Ok(all) = preg::match_all(&regex, contents) else {
@@ -186,9 +197,7 @@ impl InlineParserEngine {
                     continue;
                 };
                 let offset = if is_multibyte {
-                    last_char_offset += contents
-                        .get(last_byte_offset..start)
-                        .map_or(0, |s| s.chars().count());
+                    last_char_offset += char_count_between(contents, last_byte_offset, start);
                     last_byte_offset = start;
                     last_char_offset
                 } else {
@@ -199,25 +208,74 @@ impl InlineParserEngine {
                     key += 1;
                 }
                 last_key = key;
-
-                // Trailing groups that did not take part are left out, as
-                // PCRE leaves them out; others are ''.
-                let used = groups
-                    .iter()
-                    .rposition(Option::is_some)
-                    .map_or(0, |i| i + 1);
-                let set: Vec<String> = groups[..used]
-                    .iter()
-                    .map(|g| {
-                        g.and_then(|(s, e)| contents.get(s..e))
-                            .unwrap_or("")
-                            .to_owned()
-                    })
-                    .collect();
-                ret.insert(key, vec![set]);
+                ret.insert(key, vec![match_set(&groups, contents)]);
             }
         }
 
         ret
     }
+
+    /// `collectWithMatchAll()`: the match sets of a regex with `\K`, keyed
+    /// like the others; several sets may share a key.
+    fn collect_with_match_all(
+        &self,
+        regex: &str,
+        contents: &str,
+        is_multibyte: bool,
+        slot: i64,
+    ) -> Vec<(i64, Vec<String>)> {
+        let Ok(all) = preg::match_all(regex, contents) else {
+            return Vec::new();
+        };
+        let mut found = Vec::new();
+        let mut last_byte_offset = 0;
+        let mut last_char_offset = 0;
+        for groups in all {
+            let Some((start, _)) = groups.first().copied().flatten() else {
+                continue;
+            };
+            let offset = if is_multibyte {
+                last_char_offset += char_count_between(contents, last_byte_offset, start);
+                last_byte_offset = start;
+                last_char_offset
+            } else {
+                start
+            };
+            let key = i64::try_from(offset).unwrap_or(i64::MAX) * self.slot_count + slot;
+            found.push((key, match_set(&groups, contents)));
+        }
+        found
+    }
+}
+
+/// `mb_strlen(substr($contents, $from, $to - $from))`, with `substr()`'s
+/// reading of a negative length (a match that `\K` moved back).
+fn char_count_between(contents: &str, from: usize, to: usize) -> usize {
+    let end = if to >= from {
+        to
+    } else {
+        // A negative length leaves that many bytes off the end
+        contents.len().saturating_sub(from - to).max(from)
+    };
+    contents
+        .as_bytes()
+        .get(from..end)
+        .map_or(0, |bytes| String::from_utf8_lossy(bytes).chars().count())
+}
+
+/// The texts of a match's groups. Trailing groups that did not take part
+/// are left out, as PCRE leaves them out; others are ''.
+fn match_set(groups: &[Option<(usize, usize)>], contents: &str) -> Vec<String> {
+    let used = groups
+        .iter()
+        .rposition(Option::is_some)
+        .map_or(0, |i| i + 1);
+    groups[..used]
+        .iter()
+        .map(|g| {
+            g.and_then(|(s, e)| contents.get(s..e))
+                .unwrap_or("")
+                .to_owned()
+        })
+        .collect()
 }

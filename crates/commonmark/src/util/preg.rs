@@ -136,29 +136,7 @@ pub fn split_whitespace(subject: &str) -> Vec<String> {
 /// `null` result).
 pub fn match_all(pattern: &str, subject: &str) -> Result<Vec<Groups>> {
     with_pattern(pattern, |p| {
-        let mut found = Vec::new();
-        let mut pos = 0;
-        while pos <= subject.len() {
-            let Some(groups) = p
-                .captures_from(subject.as_bytes(), pos)
-                .map_err(|e| match_error(&e))?
-            else {
-                break;
-            };
-            let Some((start, end)) = groups.first().copied().flatten() else {
-                break;
-            };
-            pos = if end == start {
-                // An empty match: go on after the next character.
-                subject[end..]
-                    .chars()
-                    .next()
-                    .map_or(end + 1, |c| end + c.len_utf8())
-            } else {
-                end
-            };
-            found.push(groups);
-        }
-        Ok(found)
+        p.captures_all(subject.as_bytes())
+            .map_err(|e| match_error(&e))
     })
 }
