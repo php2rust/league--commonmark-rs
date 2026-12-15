@@ -393,11 +393,11 @@ tests/unit/GithubFlavoredMarkdownConverterTest.php	GithubFlavoredMarkdownConvert
 tests/unit/GithubFlavoredMarkdownConverterTest.php	GithubFlavoredMarkdownConverterTest::testConvertingInvalidUTF8	pending	
 tests/unit/GithubFlavoredMarkdownConverterTest.php	GithubFlavoredMarkdownConverterTest::testEmptyConstructor	pending	
 tests/unit/GithubFlavoredMarkdownConverterTest.php	GithubFlavoredMarkdownConverterTest::testGetEnvironmentReturnsMainEnvironmentClass	pending	
-tests/unit/Input/MarkdownInputTest.php	MarkdownInputTest::testConstructorAndGetter	pending	
-tests/unit/Input/MarkdownInputTest.php	MarkdownInputTest::testGetLineCount	pending	
-tests/unit/Input/MarkdownInputTest.php	MarkdownInputTest::testGetLines	pending	
-tests/unit/Input/MarkdownInputTest.php	MarkdownInputTest::testInvalidContent	pending	
-tests/unit/Input/MarkdownInputTest.php	MarkdownInputTest::testLineOffset	pending	
+tests/unit/Input/MarkdownInputTest.php	MarkdownInputTest::testConstructorAndGetter	ported	crates/commonmark/tests/unit/input/markdown_input_test.rs::testConstructorAndGetter
+tests/unit/Input/MarkdownInputTest.php	MarkdownInputTest::testGetLineCount	ported	crates/commonmark/tests/unit/input/markdown_input_test.rs::testGetLineCount
+tests/unit/Input/MarkdownInputTest.php	MarkdownInputTest::testGetLines	ported	crates/commonmark/tests/unit/input/markdown_input_test.rs::testGetLines
+tests/unit/Input/MarkdownInputTest.php	MarkdownInputTest::testInvalidContent	ported	crates/commonmark/tests/unit/input/markdown_input_test.rs::testInvalidContent
+tests/unit/Input/MarkdownInputTest.php	MarkdownInputTest::testLineOffset	ported	crates/commonmark/tests/unit/input/markdown_input_test.rs::testLineOffset
 tests/unit/MarkdownConverterTest.php	MarkdownConverterTest::testConstructorAndGetEnvironment	pending	
 tests/unit/MarkdownConverterTest.php	MarkdownConverterTest::testInvokeReturnsSameOutputAsConvert	pending	
 tests/unit/Node/Block/AbstractBlockTest.php	AbstractBlockTest::testGetSetEndLine	ported	crates/commonmark/tests/unit/node/block/abstract_block_test.rs::testGetSetEndLine
@@ -447,19 +447,19 @@ tests/unit/Node/QueryTest.php	QueryTest::testOrWhereUsingExpressionInterface	por
 tests/unit/Node/QueryTest.php	QueryTest::testType	ported	crates/commonmark/tests/unit/node/query_test.rs::testType
 tests/unit/Node/QueryTest.php	QueryTest::testWhereClausesUsingExpressionInterface	ported	crates/commonmark/tests/unit/node/query_test.rs::testWhereClausesUsingExpressionInterface
 tests/unit/Node/QueryTest.php	QueryTest::testWhereUsingExpressionInterface	ported	crates/commonmark/tests/unit/node/query_test.rs::testWhereUsingExpressionInterface
-tests/unit/Normalizer/SlugNormalizerTest.php	SlugNormalizerTest::testNormalize	pending	
-tests/unit/Normalizer/SlugNormalizerTest.php	SlugNormalizerTest::testNormalizeWithMaxLength	pending	
-tests/unit/Normalizer/SlugNormalizerTest.php	SlugNormalizerTest::testNormalizerWithDefaultMaxLength	pending	
-tests/unit/Normalizer/TextNormalizerTest.php	TextNormalizerTest::testNormalize	pending	
-tests/unit/Normalizer/UniqueSlugNormalizerTest.php	UniqueSlugNormalizerTest::testClearHistoryForgetsPreviouslyUsedSuffixes	pending	
-tests/unit/Normalizer/UniqueSlugNormalizerTest.php	UniqueSlugNormalizerTest::testNormalize	pending	
-tests/unit/Normalizer/UniqueSlugNormalizerTest.php	UniqueSlugNormalizerTest::testNormalizeEmptySlugs	pending	
-tests/unit/Normalizer/UniqueSlugNormalizerTest.php	UniqueSlugNormalizerTest::testNormalizeWhenSuffixIsTakenAfterSuffixingHasBegun	pending	
-tests/unit/Normalizer/UniqueSlugNormalizerTest.php	UniqueSlugNormalizerTest::testNormalizeWhenSuffixWasAlreadyTakenByAnotherSlug	pending	
-tests/unit/Normalizer/UniqueSlugNormalizerTest.php	UniqueSlugNormalizerTest::testReservedSlugWithSuffixIsSkippedOver	pending	
-tests/unit/Normalizer/UniqueSlugNormalizerTest.php	UniqueSlugNormalizerTest::testReservedSlugsAreTreatedAsAlreadyUsed	pending	
-tests/unit/Normalizer/UniqueSlugNormalizerTest.php	UniqueSlugNormalizerTest::testReservedSlugsSurviveClearHistory	pending	
-tests/unit/Output/RenderedContentTest.php	RenderedContentTest::testEverything	pending	
+tests/unit/Normalizer/SlugNormalizerTest.php	SlugNormalizerTest::testNormalize	ported	crates/commonmark/tests/unit/normalizer/slug_normalizer_test.rs::testNormalize
+tests/unit/Normalizer/SlugNormalizerTest.php	SlugNormalizerTest::testNormalizeWithMaxLength	ported	crates/commonmark/tests/unit/normalizer/slug_normalizer_test.rs::testNormalizeWithMaxLength
+tests/unit/Normalizer/SlugNormalizerTest.php	SlugNormalizerTest::testNormalizerWithDefaultMaxLength	ported	crates/commonmark/tests/unit/normalizer/slug_normalizer_test.rs::testNormalizerWithDefaultMaxLength
+tests/unit/Normalizer/TextNormalizerTest.php	TextNormalizerTest::testNormalize	ported	crates/commonmark/tests/unit/normalizer/text_normalizer_test.rs::testNormalize
+tests/unit/Normalizer/UniqueSlugNormalizerTest.php	UniqueSlugNormalizerTest::testClearHistoryForgetsPreviouslyUsedSuffixes	ported	crates/commonmark/tests/unit/normalizer/unique_slug_normalizer_test.rs::testClearHistoryForgetsPreviouslyUsedSuffixes
+tests/unit/Normalizer/UniqueSlugNormalizerTest.php	UniqueSlugNormalizerTest::testNormalize	ported	crates/commonmark/tests/unit/normalizer/unique_slug_normalizer_test.rs::testNormalize
+tests/unit/Normalizer/UniqueSlugNormalizerTest.php	UniqueSlugNormalizerTest::testNormalizeEmptySlugs	ported	crates/commonmark/tests/unit/normalizer/unique_slug_normalizer_test.rs::testNormalizeEmptySlugs
+tests/unit/Normalizer/UniqueSlugNormalizerTest.php	UniqueSlugNormalizerTest::testNormalizeWhenSuffixIsTakenAfterSuffixingHasBegun	ported	crates/commonmark/tests/unit/normalizer/unique_slug_normalizer_test.rs::testNormalizeWhenSuffixIsTakenAfterSuffixingHasBegun
+tests/unit/Normalizer/UniqueSlugNormalizerTest.php	UniqueSlugNormalizerTest::testNormalizeWhenSuffixWasAlreadyTakenByAnotherSlug	ported	crates/commonmark/tests/unit/normalizer/unique_slug_normalizer_test.rs::testNormalizeWhenSuffixWasAlreadyTakenByAnotherSlug
+tests/unit/Normalizer/UniqueSlugNormalizerTest.php	UniqueSlugNormalizerTest::testReservedSlugWithSuffixIsSkippedOver	ported	crates/commonmark/tests/unit/normalizer/unique_slug_normalizer_test.rs::testReservedSlugWithSuffixIsSkippedOver
+tests/unit/Normalizer/UniqueSlugNormalizerTest.php	UniqueSlugNormalizerTest::testReservedSlugsAreTreatedAsAlreadyUsed	ported	crates/commonmark/tests/unit/normalizer/unique_slug_normalizer_test.rs::testReservedSlugsAreTreatedAsAlreadyUsed
+tests/unit/Normalizer/UniqueSlugNormalizerTest.php	UniqueSlugNormalizerTest::testReservedSlugsSurviveClearHistory	ported	crates/commonmark/tests/unit/normalizer/unique_slug_normalizer_test.rs::testReservedSlugsSurviveClearHistory
+tests/unit/Output/RenderedContentTest.php	RenderedContentTest::testEverything	ported	crates/commonmark/tests/unit/output/rendered_content_test.rs::testEverything
 tests/unit/Parser/CursorTest.php	CursorTest::testAdvance	ported	crates/commonmark/tests/unit/parser/cursor_test.rs::testAdvance
 tests/unit/Parser/CursorTest.php	CursorTest::testAdvanceBy	ported	crates/commonmark/tests/unit/parser/cursor_test.rs::testAdvanceBy
 tests/unit/Parser/CursorTest.php	CursorTest::testAdvanceByColumnOffset	ported	crates/commonmark/tests/unit/parser/cursor_test.rs::testAdvanceByColumnOffset

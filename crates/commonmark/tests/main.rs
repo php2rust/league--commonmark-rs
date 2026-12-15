@@ -47,6 +47,17 @@ mod functional {
 
 /// league/commonmark unit tests.
 mod unit {
+    mod input {
+        mod markdown_input_test;
+    }
+    mod normalizer {
+        mod slug_normalizer_test;
+        mod text_normalizer_test;
+        mod unique_slug_normalizer_test;
+    }
+    mod output {
+        mod rendered_content_test;
+    }
     mod node {
         mod block {
             mod abstract_block_test;
