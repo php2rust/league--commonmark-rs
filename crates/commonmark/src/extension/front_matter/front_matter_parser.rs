@@ -93,6 +93,26 @@ impl FrontMatterParser {
     }
 }
 
+impl FrontMatterParser {
+    /// `preg_match_all('/\R/', $content)`, counted without the regex:
+    /// on a large front matter the regex hits the backtracking limit of
+    /// php2rust-regex, which PCRE does not.
+    fn count_newlines(content: &[u8]) -> usize {
+        let mut count = 0;
+        let mut offset = 0;
+        while offset < content.len() {
+            match Self::newline_length_at(content, offset) {
+                0 => offset += 1,
+                length => {
+                    count += 1;
+                    offset += length;
+                }
+            }
+        }
+        count
+    }
+}
+
 /// `strpos($haystack, $needle, $offset)`.
 fn find(haystack: &[u8], needle: &[u8], offset: usize) -> Option<usize> {
     haystack
@@ -133,8 +153,10 @@ impl FrontMatterParserInterface for FrontMatterParser {
         // matter by counting the number of newlines
         // Don't forget to add 1 because we stripped one out when trimming
         // the trailing delims
-        let newlines = preg::match_all("/\\R/", &format!("{front_matter}{trailing_newlines}"))?;
-        let line_offset = i64::try_from(newlines.len()).unwrap_or(i64::MAX) + 1;
+        let newlines = Self::count_newlines(
+            format!("{front_matter}{trailing_newlines}").as_bytes(),
+        );
+        let line_offset = i64::try_from(newlines).unwrap_or(i64::MAX) + 1;
 
         MarkdownInputWithFrontMatter::new(&cursor.get_remainder(), line_offset, data)
     }
