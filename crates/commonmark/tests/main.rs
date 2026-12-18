@@ -53,6 +53,11 @@ mod functional {
             mod mention_extension_test;
             mod mention_parser_test;
         }
+        mod smart_punct {
+            mod smart_punct_functional_test;
+            mod smart_punct_with_other_parsers_test;
+            mod smart_punct_xml_test;
+        }
         mod table;
     }
     mod cmark_regression_test;
@@ -110,6 +115,12 @@ mod unit {
                 mod string_template_link_generator_test;
             }
             mod mention_test;
+        }
+        mod smart_punct {
+            mod dash_parser_test;
+            mod quote_processor_test;
+            mod replace_unpaired_quotes_listener_test;
+            mod smart_punct_extension_test;
         }
         mod table {
             mod table_cell_renderer_test;

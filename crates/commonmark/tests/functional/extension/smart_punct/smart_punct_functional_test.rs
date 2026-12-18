@@ -1,0 +1,146 @@
+//! Upstream: league/commonmark tests/functional/Extension/SmartPunct/SmartPunctFunctionalTest.php
+
+use commonmark::converter::MarkdownConverter;
+use commonmark::environment::Environment;
+use commonmark::extension::common_mark::CommonMarkCoreExtension;
+use commonmark::extension::smart_punct::SmartPunctExtension;
+use commonmark::share;
+use commonmark::util::spec_reader;
+use php_value::PhpArray;
+
+use crate::support::{convert, data_path};
+
+/// `setUp()`.
+fn converter() -> MarkdownConverter {
+    let environment = Environment::new(&PhpArray::new()).unwrap();
+    environment
+        .add_extension(share(CommonMarkCoreExtension))
+        .unwrap();
+    environment
+        .add_extension(share(SmartPunctExtension))
+        .unwrap();
+    MarkdownConverter::new(environment)
+}
+
+/// The examples `dataProvider()` adds after the spec file's.
+const EXTRA: &[(&str, &str, &str)] = &[
+    (
+        "Existing formatted quotes should be preserved (issue #1030)",
+        "In the middle to late ’90s, it was chaos. \"We couldn't get out of that rut.\"",
+        "<p>In the middle to late ’90s, it was chaos. “We couldn’t get out of that rut.”</p>\n",
+    ),
+    (
+        "already-formatted quotes are kept as-is",
+        "\"Plain quotes\", “normal quotes”, and ”backwards quotes“",
+        "<p>“Plain quotes”, “normal quotes”, and ”backwards quotes“</p>\n",
+    ),
+    (
+        "unpaired double quote that can only close",
+        "a\" b",
+        "<p>a” b</p>\n",
+    ),
+    (
+        "unpaired double quote after a digit",
+        "a 12\" ruler",
+        "<p>a 12” ruler</p>\n",
+    ),
+    (
+        "unpaired double quote closing after emphasis",
+        "*a*\"",
+        "<p><em>a</em>”</p>\n",
+    ),
+    (
+        "unpaired double quote that can only open",
+        "a \"b",
+        "<p>a “b</p>\n",
+    ),
+    (
+        "emphasis removes a quote opener between its delimiters",
+        "*'90s*'",
+        "<p><em>’90s</em>’</p>\n",
+    ),
+    (
+        "quote pair at the start of link text",
+        "['a'](u)",
+        "<p><a href=\"u\">‘a’</a></p>\n",
+    ),
+    ("escaped first hyphen of a dash", "\\---", "<p>-–</p>\n"),
+    (
+        "escaped first hyphen of a longer dash",
+        "a\\-----b",
+        "<p>a-––b</p>\n",
+    ),
+    (
+        "escaped first period of an ellipsis",
+        "\\....",
+        "<p>.…</p>\n",
+    ),
+    (
+        "escaped first period of a longer run",
+        "\\......",
+        "<p>.…..</p>\n",
+    ),
+    (
+        "escaped first period of a run of two ellipses",
+        "\\.......",
+        "<p>.……</p>\n",
+    ),
+    (
+        "escaped period after an escaped backslash",
+        "\\\\\\....",
+        "<p>\\.…</p>\n",
+    ),
+    (
+        "unescaped periods after an escaped backslash",
+        "\\\\......",
+        "<p>\\……</p>\n",
+    ),
+    (
+        "escaped first period of a spaced ellipsis",
+        "\\. . . .",
+        "<p>. …</p>\n",
+    ),
+    (
+        "escaped dash and ellipsis characters that leave nothing to convert",
+        "\\-- \\... \\. . .",
+        "<p>-- ... . . .</p>\n",
+    ),
+    (
+        "extra periods and hyphens around unescaped ellipses and dashes",
+        "..... . . . . a----b",
+        "<p>….… . . a––b</p>\n",
+    ),
+];
+
+/// `testSpecExample()` over commonmark.js 0.31.1 `test/smart_punct.txt`
+/// and the examples added to it.
+#[test]
+fn testSpecExample() {
+    let converter = converter();
+    let mut examples: Vec<(String, String, String)> =
+        spec_reader::read_file(&data_path("spec/commonmark.js-smart_punct.txt"))
+            .unwrap()
+            .into_iter()
+            .map(|(name, example)| (name, example.input, example.output))
+            .collect();
+    assert_eq!(examples.len(), 15);
+    examples.extend(EXTRA.iter().map(|(name, input, output)| {
+        (
+            (*name).to_owned(),
+            (*input).to_owned(),
+            (*output).to_owned(),
+        )
+    }));
+
+    let failures: Vec<String> = examples
+        .iter()
+        .filter_map(|(name, input, output)| {
+            let actual_result = convert(&converter, input);
+            (&actual_result != output).then(|| {
+                format!("{name}\n=== markdown ===\n{input}\n=== expected ===\n{output}\n=== got ===\n{actual_result}")
+            })
+        })
+        .collect();
+
+    assert_eq!(failures, Vec::<String>::new());
+}
