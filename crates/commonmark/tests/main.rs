@@ -47,6 +47,9 @@ mod functional {
             mod strikethrough_xml_test;
         }
         mod table;
+        mod task_list {
+            mod task_list_xml_test;
+        }
     }
     mod cmark_regression_test;
     mod common_mark_js_regression_test;
@@ -86,6 +89,11 @@ mod unit {
             mod table_row_renderer_test;
             mod table_section_renderer_test;
             mod table_section_test;
+        }
+        mod task_list {
+            mod task_list_extension_test;
+            mod task_list_item_marker_renderer_test;
+            mod task_list_item_marker_test;
         }
         mod common_mark {
             mod node {

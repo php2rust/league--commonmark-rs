@@ -9,3 +9,4 @@ pub mod highlight;
 pub mod smart_punct;
 pub mod strikethrough;
 pub mod table;
+pub mod task_list;
