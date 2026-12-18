@@ -56,6 +56,9 @@ mod functional {
         mod inlines_only {
             mod inlines_only_functional_test;
         }
+        mod normalize_headings {
+            mod normalize_headings_extension_test;
+        }
         mod strikethrough {
             mod strikethrough_extension_test;
             mod strikethrough_xml_test;
@@ -97,6 +100,9 @@ mod unit {
         mod highlight {
             mod mark_renderer_test;
             mod mark_test;
+        }
+        mod normalize_headings {
+            mod normalize_headings_processor_test;
         }
         mod strikethrough {
             mod strikethrough_renderer_test;

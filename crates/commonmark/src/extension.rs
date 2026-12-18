@@ -10,6 +10,7 @@ pub mod external_link;
 pub mod heading_permalink;
 pub mod highlight;
 pub mod inlines_only;
+pub mod normalize_headings;
 pub mod smart_punct;
 pub mod strikethrough;
 pub mod table;
