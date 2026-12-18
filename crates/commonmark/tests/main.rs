@@ -51,8 +51,8 @@ mod functional {
         mod external_link {
             mod external_link_extension_test;
         }
-        mod github_flavored_markdown_extension_test;
         mod footnote;
+        mod github_flavored_markdown_extension_test;
         mod front_matter_extension {
             mod front_matter_extension_test;
         }
