@@ -31,14 +31,48 @@ mod league_config {
 /// league/commonmark functional tests.
 mod functional {
     mod extension {
+        mod autolink {
+            mod autolink_xml_test;
+            mod email_autolink_parser_test;
+            mod url_autolink_parser_test;
+        }
         mod common_mark {
             mod common_mark_core_extension_test;
             mod common_mark_xml_test;
         }
+        mod default_attributes {
+            mod attribute_callbacks;
+            mod default_attributes_configuration_test;
+            mod default_attributes_extension_test;
+        }
+        mod disallowed_raw_html {
+            mod disallowed_raw_html_extension_test;
+        }
+        mod external_link {
+            mod external_link_extension_test;
+        }
+        mod github_flavored_markdown_extension_test;
         mod heading_permalink {
             mod heading_permalink_extension_test;
         }
+        mod highlight {
+            mod highlight_extension_test;
+            mod highlight_xml_test;
+        }
+        mod inlines_only {
+            mod inlines_only_functional_test;
+        }
+        mod normalize_headings {
+            mod normalize_headings_extension_test;
+        }
+        mod strikethrough {
+            mod strikethrough_extension_test;
+            mod strikethrough_xml_test;
+        }
         mod table;
+        mod task_list {
+            mod task_list_xml_test;
+        }
     }
     mod cmark_regression_test;
     mod common_mark_js_regression_test;
@@ -58,10 +92,28 @@ mod functional {
 /// league/commonmark unit tests.
 mod unit {
     mod common_mark_converter_test;
+    mod github_flavored_markdown_converter_test;
     mod markdown_converter_test;
     mod extension {
+        mod disallowed_raw_html {
+            mod disallowed_raw_html_renderer_test;
+        }
+        mod external_link {
+            mod external_link_processor_test;
+        }
         mod heading_permalink {
             mod heading_permalink_processor_test;
+        }
+        mod highlight {
+            mod mark_renderer_test;
+            mod mark_test;
+        }
+        mod normalize_headings {
+            mod normalize_headings_processor_test;
+        }
+        mod strikethrough {
+            mod strikethrough_renderer_test;
+            mod strikethrough_test;
         }
         mod table {
             mod table_cell_renderer_test;
@@ -70,6 +122,11 @@ mod unit {
             mod table_row_renderer_test;
             mod table_section_renderer_test;
             mod table_section_test;
+        }
+        mod task_list {
+            mod task_list_extension_test;
+            mod task_list_item_marker_renderer_test;
+            mod task_list_item_marker_test;
         }
         mod common_mark {
             mod node {

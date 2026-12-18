@@ -5,7 +5,8 @@ Private workspace crate (library name `commonmark`): a port of
 (`a5f8f142`), with the parts of league/config v1.2.0 (`754b3604`) and
 dflydev/dot-access-data v3.0.3 (`a23a2bf4`) that it uses. The scope is
 what symfony--ux-rs's ux-toolkit crate needs: the CommonMark core, the
-Table, HeadingPermalink and Xml parts and the extension API. This port
+Table, HeadingPermalink and Xml parts and the extension API, plus the
+GitHub-flavored extensions and the smaller bundled ones. This port
 is MIT; the upstream notices (league/commonmark: BSD 3-Clause, Colin
 O'Dell) are in `LICENSE-UPSTREAM`. Unofficial, not affiliated with or endorsed by The
 PHP League or the CommonMark project.
@@ -21,11 +22,20 @@ claimed. The per-test status is in `parity/league/commonmark.tsv`,
 | Parsing: Cursor, block start and continue parsers, paragraphs and link reference definitions, inline parser engine (`\K` patterns, the empty-match retry), delimiter stack and processors, emphasis, maximum nesting level, max delimiters per line | `Parser/*`, `Delimiter/*`, `Reference/*`, `Extension/CommonMark/Parser/*`, `Extension/CommonMark/Delimiter/*` | CursorTest (29), InlineParserEngineTest (8), DelimiterStackTest (11), ReferenceParserTest, ListBlockStartParserTest, BacktickParserTest, MaximumNestingLevelTest, MaxDelimitersPerLineTest (all) |
 | CommonMark output: the spec (652 of 652 examples), cmark and commonmark.js regressions, local data, HTML input modes, safe links, long lines, link label length | `Extension/CommonMark/*`, `Renderer/*`, `Util/*` | SpecTest, CMarkRegressionTest, CommonMarkJSRegressionTest, LocalDataTest, HtmlInputTest, SafeLinksTest (2 of 3), LongLineTest, LinkLabelLengthTest; all renderer tests |
 | Nodes: tree operations, walker, iterator, query, text merging, the CommonMark node classes | `Node/*`, `Extension/CommonMark/Node/*` | NodeTest, NodeWalkerTest, NodeIteratorTest, QueryTest, AdjacentTextMergerTest, node tests (all) |
-| Environment: extensions, parsers, renderers, events and listeners (with an event dispatcher), `mergeConfig`, slug normalizers (unique per document or environment, reserved slugs) | `Environment/*`, `Event/*`, `Normalizer/*` | EnvironmentTest (41 of 42), event and normalizer tests (all) |
-| Converters: `CommonMarkConverter`, `MarkdownConverter`, rendered content | `CommonMarkConverter.php`, `MarkdownConverter.php`, `Output/*` | CommonMarkConverterTest, MarkdownConverterTest, RenderedContentTest (all) |
+| Environment: extensions, parsers, renderers, events and listeners (with an event dispatcher), `mergeConfig`, slug normalizers (unique per document or environment, reserved slugs), `createGFMEnvironment` | `Environment/*`, `Event/*`, `Normalizer/*` | EnvironmentTest (42 of 42), event and normalizer tests (all) |
+| Converters: `CommonMarkConverter`, `GithubFlavoredMarkdownConverter`, `MarkdownConverter`, rendered content | `CommonMarkConverter.php`, `GithubFlavoredMarkdownConverter.php`, `MarkdownConverter.php`, `Output/*` | CommonMarkConverterTest, GithubFlavoredMarkdownConverterTest, MarkdownConverterTest, RenderedContentTest (all) |
 | Xml: `XmlRenderer` (indentation, max indentation level), `FallbackNodeXmlRenderer` (properties in PHP's reflection order), `MarkdownToXmlConverter` | `Xml/*` | FallbackNodeXmlRendererTest, MarkdownToXmlConverterTest, CommonMarkXmlTest (all), 21 cases recorded from PHP (`fallback-xml`) |
 | Tables: delimiter rows and alignment, header cell count, escaped pipes, lazy rows, max autocompleted cells, the wrap decorator, alignment attributes (merged as `AttributesHelper::mergeAttributes`) | `Extension/Table/*`, `Extension/Attributes/Util/AttributesHelper.php` (`mergeAttributes`, `classList`) | Table unit tests (19), TableMarkdownTest (24 fixtures), TableXmlTest (all) |
 | Heading permalinks: levels, insert before, after or none, id and fragment prefixes, id on the heading, heading class, aria-hidden and tabindex, symbol escaping, reserved slugs | `Extension/HeadingPermalink/*` | HeadingPermalinkProcessorTest (5 of 5), HeadingPermalinkExtensionTest (13 of 14) |
+| Autolinks: URLs (allowed protocols, default protocol for `www.`, trailing punctuation, entities and unbalanced parentheses) and email addresses | `Extension/Autolink/*` | AutolinkXmlTest, EmailAutolinkParserTest, UrlAutolinkParserTest (all) |
+| Default attributes: per node class, literal values, closures and invokable objects, the legacy flat shape, `strict_callables`, the colliding-callable message | `Extension/DefaultAttributes/*` | DefaultAttributesConfigurationTest, DefaultAttributesExtensionTest (all) |
+| Disallowed raw HTML: the tag filter on HTML blocks and inline HTML, custom tag lists | `Extension/DisallowedRawHtml/*` | DisallowedRawHtmlExtensionTest (all), DisallowedRawHtmlRendererTest (3 of 4) |
+| External links: internal hosts (strings and regexes), host detection like a browser, new window, class, `nofollow`, `noopener` and `noreferrer` | `Extension/ExternalLink/*` | ExternalLinkExtensionTest, ExternalLinkProcessorTest (all) |
+| GitHub-flavored Markdown: the GFM extension set and the GFM spec's extension examples (24 of 24) | `Extension/GithubFlavoredMarkdownExtension.php` | GithubFlavoredMarkdownExtensionTest (all) |
+| Highlight (`==mark==`) and strikethrough (`~~del~~`) | `Extension/Highlight/*`, `Extension/Strikethrough/*` | Highlight and Strikethrough tests (all) |
+| Inlines only: inline parsing and rendering without blocks | `Extension/InlinesOnly/*` | InlinesOnlyFunctionalTest (all) |
+| Normalize headings: min and max level, repaired skipped levels, rebasing to the min level | `Extension/NormalizeHeadings/*` | NormalizeHeadingsProcessorTest (all), NormalizeHeadingsExtensionTest (2 of 3) |
+| Task lists: `[ ]` and `[x]` markers in list items | `Extension/TaskList/*` | TaskList tests (all) |
 
 Differences from PHP:
 
@@ -40,10 +50,21 @@ Differences from PHP:
   refused with nette/schema's message, as in PHP.
 - psr/event-dispatcher has no port: `EventDispatcherInterface` here has
   the one method that the environment calls.
+- Default attributes: a PHP callable is a `Callback` value (a closure,
+  or an invokable object with its class), or a `Class::method` name
+  made callable with `register_callable`. Of PHP's own functions, only
+  `link`, `header` and `range` are known as callables (for the legacy
+  colliding-string message); any other function name is a literal.
+- The disallowed raw HTML renderer's fallback for a regex error is
+  ported, but php2rust-regex has no `pcre.backtrack_limit` or JIT
+  setting to trigger it.
+- league/config's `assert()` message shows a structure's value as
+  `object stdClass`, as nette/schema does for the object it builds.
 
-Pending: the other extensions (Attributes, Autolink, GFM, Footnotes,
-TableOfContents, FrontMatter and more), with the tests that use them
-(`testCreateGFMEnvironment`,
-`testHeadingPermalinksWithAttributesExtension`), and
-`SafeLinksTest::testObfuscatedUnsafeSchemesInAttributes` (Attributes
-extension).
+Pending: the other extensions (Attributes, Footnotes, TableOfContents,
+FrontMatter and more), with the tests that use them
+(`testHeadingPermalinksWithAttributesExtension`,
+`SafeLinksTest::testObfuscatedUnsafeSchemesInAttributes`,
+`testRunsBeforeTableOfContentsAndHeadingPermalinks`), and
+`DisallowedRawHtmlRendererTest::testRegexErrorIsNotTreatedAsNoMatch`
+(no backtrack limit to lower).
