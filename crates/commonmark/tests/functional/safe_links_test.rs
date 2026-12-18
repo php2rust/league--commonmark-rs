@@ -1,6 +1,13 @@
 //! Upstream: league/commonmark tests/functional/SafeLinksTest.php
 
-use crate::support::{common_mark_converter, convert, read_data, trim};
+use commonmark::converter::MarkdownConverter;
+use commonmark::environment::Environment;
+use commonmark::extension::attributes::AttributesExtension;
+use commonmark::extension::common_mark::CommonMarkCoreExtension;
+use commonmark::share;
+use rstest::rstest;
+
+use crate::support::{common_mark_converter, convert, json_array, read_data, trim};
 
 fn check(config: &str, expected_file: &str) {
     let input = read_data("functional/safe_links/input.md");
@@ -20,4 +27,27 @@ fn testDefaultConfig() {
 #[test]
 fn testSafeConfig() {
     check(r#"{"allow_unsafe_links": false}"#, "safe_output.html");
+}
+
+#[rstest]
+#[case::tab_within_scheme("java\tscript:alert(1)")]
+#[case::line_feed_within_scheme("java\nscript:alert(1)")]
+#[case::carriage_return_within_scheme("java\rscript:alert(1)")]
+#[case::leading_control_character("\x01javascript:alert(1)")]
+fn testObfuscatedUnsafeSchemesInAttributes(#[case] url: &str) {
+    let environment = Environment::new(&json_array(r#"{"allow_unsafe_links": false}"#)).unwrap();
+    environment
+        .add_extension(share(CommonMarkCoreExtension))
+        .unwrap();
+    environment
+        .add_extension(share(AttributesExtension))
+        .unwrap();
+
+    let converter = MarkdownConverter::new(environment);
+    let actual_output = convert(
+        &converter,
+        &format!("[click me](javascript:alert(1)){{href=\"{url}\"}}"),
+    );
+
+    assert_eq!(trim(&actual_output), "<p><a>click me</a></p>");
 }
