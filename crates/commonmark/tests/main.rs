@@ -31,6 +31,11 @@ mod league_config {
 /// league/commonmark functional tests.
 mod functional {
     mod extension {
+        mod autolink {
+            mod autolink_xml_test;
+            mod email_autolink_parser_test;
+            mod url_autolink_parser_test;
+        }
         mod common_mark {
             mod common_mark_core_extension_test;
             mod common_mark_xml_test;
