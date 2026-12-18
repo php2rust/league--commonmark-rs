@@ -103,9 +103,9 @@ impl TableOfContentsGenerator {
     fn get_heading_links(document: &Node) -> Vec<Node> {
         document
             .iterator(FLAG_BLOCKS_ONLY)
-            .filter(|node| node.is::<Heading>())
+            .filter(Node::is::<Heading>)
             .flat_map(|node| node.children())
-            .filter(|child| child.is::<HeadingPermalink>())
+            .filter(Node::is::<HeadingPermalink>)
             .collect()
     }
 
@@ -155,8 +155,7 @@ impl TableOfContentsGeneratorInterface for TableOfContentsGenerator {
             // Create the new link
             let slug = heading_link
                 .downcast::<HeadingPermalink>()
-                .map(|permalink| permalink.get_slug().to_owned())
-                .unwrap_or_default();
+                .map_or_else(String::new, |permalink| permalink.get_slug().to_owned());
             let link = Link::node(
                 format!("#{}{slug}", self.fragment_prefix),
                 Some(&get_child_text(&heading, &[RAW_MARKUP_CONTAINER_INTERFACE])),
@@ -165,8 +164,7 @@ impl TableOfContentsGeneratorInterface for TableOfContentsGenerator {
 
             let list_data = toc
                 .downcast::<ListBlock>()
-                .map(|toc| toc.list_data.clone())
-                .unwrap_or_default();
+                .map_or_else(ListData::default, |toc| toc.list_data.clone());
             let list_item = ListItem::node(list_data);
             list_item.set_start_line(heading.start_line());
             list_item.set_end_line(heading.end_line());

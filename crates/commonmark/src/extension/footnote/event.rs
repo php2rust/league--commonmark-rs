@@ -87,10 +87,10 @@ impl AnonymousFootnotesListener {
                 .map(|footnote_ref| footnote_ref.get_content().is_some());
             if anonymous == Some(true) {
                 anonymous_refs.push(node);
-            } else if anonymous.is_some() || node.is::<Footnote>() {
-                if let Some(reference) = reference_of(&node) {
-                    taken_labels.insert(TextNormalizer::normalize_text(reference.get_label()), 1);
-                }
+            } else if (anonymous.is_some() || node.is::<Footnote>())
+                && let Some(reference) = reference_of(&node)
+            {
+                taken_labels.insert(TextNormalizer::normalize_text(reference.get_label()), 1);
             }
         }
 
@@ -187,7 +187,7 @@ impl FixOrphanedFootnotesAndRefsListener {
     /// # Errors
     ///
     /// When the tree cannot be changed.
-    pub fn on_document_parsed(self, event: &DocumentParsedEvent) -> Result<()> {
+    pub fn on_document_parsed(event: &DocumentParsedEvent) -> Result<()> {
         let document = event.get_document();
 
         // Footnotes are numbered from 1 in the order the walk finds them; 0
@@ -433,7 +433,7 @@ impl NumberFootnotesListener {
     /// # Errors
     ///
     /// When the document data cannot be set.
-    pub fn on_document_parsed(self, event: &DocumentParsedEvent) -> Result<()> {
+    pub fn on_document_parsed(event: &DocumentParsedEvent) -> Result<()> {
         let document = event.get_document();
         let reference_map = reference_map(document);
         let mut next_counter: i64 = 1;
@@ -451,16 +451,16 @@ impl NumberFootnotesListener {
 
             let mut label = existing_reference.get_label().to_owned();
             let mut counter = next_counter;
-            let mut can_increment_counter = true;
-
-            if let Some(used) = used_labels.get_mut(&label) {
+            let can_increment_counter = if let Some(used) = used_labels.get_mut(&label) {
                 // Reference is used again, we need to point to the same
                 // footnote. But with a different ID
                 counter = used_counters.get(&label).copied().unwrap_or_default();
                 *used += 1;
                 label = format!("{label}__{used}");
-                can_increment_counter = false;
-            }
+                false
+            } else {
+                true
+            };
 
             // rewrite reference title to use a numeric link
             let new_reference = Reference::new(

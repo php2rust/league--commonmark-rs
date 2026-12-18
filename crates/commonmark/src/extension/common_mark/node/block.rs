@@ -202,7 +202,7 @@ impl ListData {
 /// The class chain of a `ListBlock`.
 pub const LIST_BLOCK_CLASS_CHAIN: &[&str] = &[LIST_BLOCK, ABSTRACT_BLOCK];
 
-/// `ListBlock`, or a subclass of it (the TableOfContents extension's
+/// `ListBlock`, or a subclass of it (the `TableOfContents` extension's
 /// `TableOfContents`), named by its class chain: a subclass node is a
 /// `ListBlock` value, as it is `instanceof ListBlock` in PHP.
 #[derive(Debug, Clone, PartialEq, Eq)]

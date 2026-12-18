@@ -114,7 +114,7 @@ impl TableOfContentsBuilder {
             if node
                 .children()
                 .iter()
-                .any(|child| child.is::<HeadingPermalink>())
+                .any(Node::is::<HeadingPermalink>)
             {
                 return node.insert_before(toc);
             }
@@ -201,7 +201,7 @@ impl TableOfContentsBuilder {
     fn count_entries(toc: &Node) -> i64 {
         let count = toc
             .iterator(FLAG_BLOCKS_ONLY)
-            .filter(|node| node.is::<ListItem>())
+            .filter(Node::is::<ListItem>)
             .count();
         i64::try_from(count).unwrap_or(i64::MAX)
     }

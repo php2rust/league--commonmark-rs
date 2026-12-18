@@ -5,7 +5,7 @@
 
 use std::cell::RefCell;
 
-use php_value::{Object, PhpArray, Value};
+use php_value::{Object, PhpArray, Value, ops};
 
 use super::node::{Footnote, FootnoteRef};
 use crate::config::ReadOnlyConfiguration;
@@ -26,7 +26,7 @@ use crate::util::preg;
 /// `$this->config->get('footnote/footnote_id_prefix')` as a string.
 fn footnote_id_prefix(config: &ConfigurationSlot, class: &str) -> Result<String> {
     let value = config.get(class, "footnote/footnote_id_prefix")?;
-    Ok(php_value::ops::to_string(&value).map_or_default(|s| s.to_string_lossy().into_owned()))
+    Ok(ops::to_string(&value).map_or_default(|s| s.to_string_lossy().into_owned()))
 }
 
 /// `AnonymousFootnoteRefParser`: `^[text]`.

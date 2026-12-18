@@ -22,8 +22,7 @@ fn list_data(node: &Node) -> ListData {
         return list_block.list_data.clone();
     }
     node.downcast::<ListItem>()
-        .map(|list_item| list_item.list_data.clone())
-        .unwrap_or_default()
+        .map_or_else(ListData::default, |list_item| list_item.list_data.clone())
 }
 
 /// `new ListBlock($listData)` on the lines of `list_item`.

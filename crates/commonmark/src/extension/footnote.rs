@@ -97,7 +97,7 @@ impl ExtensionInterface for FootnoteExtension {
                 event
                     .downcast_mut::<DocumentParsedEvent>()
                     .map_or(Ok(()), |event| {
-                        FixOrphanedFootnotesAndRefsListener.on_document_parsed(event)
+                        FixOrphanedFootnotesAndRefsListener::on_document_parsed(event)
                     })
             }),
             &FixOrphanedFootnotesAndRefsListener,
@@ -109,7 +109,7 @@ impl ExtensionInterface for FootnoteExtension {
                 event
                     .downcast_mut::<DocumentParsedEvent>()
                     .map_or(Ok(()), |event| {
-                        NumberFootnotesListener.on_document_parsed(event)
+                        NumberFootnotesListener::on_document_parsed(event)
                     })
             }),
             &NumberFootnotesListener,

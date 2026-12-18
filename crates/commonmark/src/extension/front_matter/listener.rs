@@ -28,7 +28,7 @@ impl FrontMatterPostRenderListener {
     /// # Errors
     ///
     /// When the document data cannot be read.
-    pub fn invoke(self, event: &mut DocumentRenderedEvent) -> Result<()> {
+    pub fn invoke(event: &mut DocumentRenderedEvent) -> Result<()> {
         let document = event.get_output().get_document().clone();
         let front_matter = document.data().get_or("front_matter", Value::Null)?;
         if front_matter.is_null() {

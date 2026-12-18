@@ -14,7 +14,7 @@ pub struct RenderedContent {
     document: Node,
     content: String,
     /// The front matter of a `RenderedContentWithFrontMatter` (the
-    /// FrontMatter extension's subclass); `None` for a `RenderedContent`.
+    /// `FrontMatter` extension's subclass); `None` for a `RenderedContent`.
     front_matter: Option<Value>,
 }
 
