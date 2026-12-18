@@ -4,9 +4,9 @@
 //! `Expect::type()` and its shortcuts (`string()`,
 //! `int()`, `bool()`, `array()`, `null()`, `arrayOf()`, `listOf()`),
 //! `Expect::anyOf()`, `Expect::structure()`, with `default()`,
-//! `required()`, `nullable()`, `min()`, `max()`, `deprecated()` and
-//! `mergeDefaults()`, and the `Processor` that validates a value against
-//! them. The messages are nette's.
+//! `required()`, `nullable()`, `min()`, `max()`, `deprecated()`,
+//! `mergeDefaults()` and `assert()` (on a type), and the `Processor` that
+//! validates a value against them. The messages are nette's.
 //!
 //! nette/schema is not a separate port: league/config only builds its
 //! schemas and passes them to the processor, so this module holds the
@@ -36,6 +36,18 @@ struct Base {
     required: bool,
     default: Value,
     deprecated: Option<String>,
+    asserts: Vec<Assertion>,
+}
+
+/// A handler of `assert($handler, $description)`: a function, as the
+/// assertions the bundled extensions add capture nothing.
+pub type AssertHandler = fn(&Value) -> bool;
+
+/// An `assert()` of a schema.
+#[derive(Debug, Clone)]
+struct Assertion {
+    handler: AssertHandler,
+    description: Option<String>,
 }
 
 /// `Elements\Type`: a value of a type expression such as `int`,
@@ -254,6 +266,17 @@ impl Schema {
         self
     }
 
+    /// `assert($handler, $description)`: the value must pass `handler`
+    /// (checked on a type schema, after its other checks).
+    #[must_use]
+    pub fn assert(mut self, handler: AssertHandler, description: Option<&str>) -> Self {
+        self.base_mut().asserts.push(Assertion {
+            handler,
+            description: description.map(str::to_owned),
+        });
+        self
+    }
+
     /// `mergeDefaults($state)`.
     #[must_use]
     pub const fn merge_defaults(mut self, state: bool) -> Self {
@@ -343,6 +366,41 @@ impl Base {
     }
 }
 
+impl Base {
+    /// The transforms `assert()` adds (`doTransform()`): the first that
+    /// fails adds its error.
+    fn check_asserts(&self, value: &Value, context: &mut Context) {
+        for (i, assertion) in self.asserts.iter().enumerate() {
+            if (assertion.handler)(value) {
+                continue;
+            }
+            let (message, assertion) = assertion.description.as_ref().map_or_else(
+                || {
+                    (
+                        "Failed assertion %assertion% for %label% %path% with value %value%.",
+                        format!("#{i}"),
+                    )
+                },
+                |description| {
+                    (
+                        "Failed assertion '%assertion%' for %label% %path% with value %value%.",
+                        description.clone(),
+                    )
+                },
+            );
+            context.add_error(
+                message,
+                Vars {
+                    value: Some(value.clone()),
+                    assertion: Some(assertion),
+                    ..Vars::default()
+                },
+            );
+            return;
+        }
+    }
+}
+
 impl TypeSchema {
     fn complete(&self, mut value: Value, context: &mut Context) -> Value {
         if matches!(value, Value::Null)
@@ -385,6 +443,9 @@ impl TypeSchema {
         }
         if context.errors.len() == errors && self.merge && !matches!(value, Value::Null) {
             value = merge(value, self.base.default.clone());
+        }
+        if context.errors.len() == errors {
+            self.base.check_asserts(&value, context);
         }
         if context.errors.len() == errors {
             value
@@ -580,6 +641,10 @@ fn is(value: &Value, expected: &str) -> bool {
             }
             "number" => matches!(value, Value::Int(_) | Value::Float(_)),
             "mixed" => true,
+            // is_callable(): a closure or an invokable object (a callable
+            // string or array is not a value of this port).
+            "callable" => matches!(value, Value::Object(o) if o.class() == "Closure"
+                || o.methods().iter().any(|m| m.eq_ignore_ascii_case("__invoke"))),
             class => {
                 matches!(value, Value::Object(o) if o.class() == class || o.instance_of(class))
             }
@@ -754,6 +819,7 @@ struct Vars {
     expected: Option<String>,
     hint: Option<String>,
     length: Option<usize>,
+    assertion: Option<String>,
 }
 
 /// `Nette\Schema\Message`.
@@ -796,6 +862,7 @@ impl Message {
                 "expected" => self.vars.expected.clone().map(Some),
                 "hint" => Some(self.vars.hint.clone()),
                 "length" => self.vars.length.map(|l| Some(l.to_string())),
+                "assertion" => self.vars.assertion.clone().map(Some),
                 _ => None,
             };
             out.push_str(before);
