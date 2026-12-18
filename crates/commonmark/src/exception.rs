@@ -46,6 +46,14 @@ pub enum Error {
     },
     /// `League\Config\Exception\InvalidConfigurationException`.
     InvalidConfiguration(String),
+    /// `League\Config\Exception\InvalidConfigurationException` with the
+    /// exception that caused it.
+    InvalidConfigurationCausedBy {
+        /// The message.
+        message: String,
+        /// `getPrevious()`.
+        previous: Box<Self>,
+    },
     /// `League\Config\Exception\UnknownOptionException`: the path and the
     /// message.
     UnknownOption {
@@ -98,7 +106,7 @@ impl Error {
             Self::Data(_) => "Dflydev\\DotAccessData\\Exception\\DataException",
             Self::InvalidPath(_) => "Dflydev\\DotAccessData\\Exception\\InvalidPathException",
             Self::MissingPath { .. } => "Dflydev\\DotAccessData\\Exception\\MissingPathException",
-            Self::InvalidConfiguration(_) => {
+            Self::InvalidConfiguration(_) | Self::InvalidConfigurationCausedBy { .. } => {
                 "League\\Config\\Exception\\InvalidConfigurationException"
             }
             Self::UnknownOption { .. } => "League\\Config\\Exception\\UnknownOptionException",
@@ -122,10 +130,19 @@ impl Error {
             | Self::InvalidPath(m)
             | Self::InvalidConfiguration(m) => m,
             Self::MissingPath { message, .. }
+            | Self::InvalidConfigurationCausedBy { message, .. }
             | Self::InvalidFrontMatter { message, .. }
             | Self::Validation { message, .. }
             | Self::UnknownOption { message, .. }
             | Self::Php { message, .. } => message,
+        }
+    }
+
+    /// `getPrevious()`: the exception that caused this one.
+    pub fn get_previous(&self) -> Option<&Self> {
+        match self {
+            Self::InvalidConfigurationCausedBy { previous, .. } => Some(previous),
+            _ => None,
         }
     }
 
@@ -149,6 +166,7 @@ impl Error {
             "League\\Config\\Exception\\ConfigurationExceptionInterface" => matches!(
                 self,
                 Self::InvalidConfiguration(_)
+                    | Self::InvalidConfigurationCausedBy { .. }
                     | Self::UnknownOption { .. }
                     | Self::Validation { .. }
             ),
@@ -159,7 +177,9 @@ impl Error {
             | "UnexpectedValueException" => {
                 matches!(
                     self,
-                    Self::InvalidConfiguration(_) | Self::Validation { .. }
+                    Self::InvalidConfiguration(_)
+                        | Self::InvalidConfigurationCausedBy { .. }
+                        | Self::Validation { .. }
                 )
             }
             "LogicException" => matches!(self, Self::Logic(_) | Self::AlreadyInitialized(_)),
@@ -175,6 +195,7 @@ impl Error {
                     | Self::InvalidPath(_)
                     | Self::MissingPath { .. }
                     | Self::InvalidConfiguration(_)
+                    | Self::InvalidConfigurationCausedBy { .. }
                     | Self::Validation { .. }
             ),
             _ => false,

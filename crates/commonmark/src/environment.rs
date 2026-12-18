@@ -32,6 +32,7 @@ use crate::event::{
 };
 use crate::exception::{Error, Result};
 use crate::extension::common_mark::CommonMarkCoreExtension;
+use crate::extension::github_flavored_markdown::GithubFlavoredMarkdownExtension;
 use crate::normalizer::{
     self, NormalizerObject, SlugNormalizer, TEXT_NORMALIZER_INTERFACE, UniqueSlugNormalizer,
 };
@@ -344,6 +345,18 @@ impl Environment {
     pub fn create_common_mark_environment(config: &PhpArray) -> Result<EnvironmentRef> {
         let environment = Self::new(config)?;
         environment.add_extension(Rc::new(CommonMarkCoreExtension))?;
+        Ok(environment)
+    }
+
+    /// `Environment::createGFMEnvironment($config)`.
+    ///
+    /// # Errors
+    ///
+    /// As [`Environment::new`].
+    pub fn create_gfm_environment(config: &PhpArray) -> Result<EnvironmentRef> {
+        let environment = Self::new(config)?;
+        environment.add_extension(Rc::new(CommonMarkCoreExtension))?;
+        environment.add_extension(Rc::new(GithubFlavoredMarkdownExtension))?;
         Ok(environment)
     }
 
