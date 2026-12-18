@@ -30,13 +30,13 @@ src/Exception/InvalidArgumentException.php	InvalidArgumentException	5	ported	cra
 src/Exception/LogicException.php	LogicException	5	ported	crates/commonmark/src/exception.rs
 src/Exception/MissingDependencyException.php	MissingDependencyException	5	ported	crates/commonmark/src/exception.rs
 src/Exception/UnexpectedEncodingException.php	UnexpectedEncodingException	5	ported	crates/commonmark/src/exception.rs
-src/Extension/Attributes/AttributesExtension.php	AttributesExtension	27	pending	
-src/Extension/Attributes/Event/AttributesListener.php	AttributesListener	226	pending	
-src/Extension/Attributes/Node/Attributes.php	Attributes	32	pending	
-src/Extension/Attributes/Node/AttributesInline.php	AttributesInline	26	pending	
-src/Extension/Attributes/Parser/AttributesBlockContinueParser.php	AttributesBlockContinueParser	82	pending	
-src/Extension/Attributes/Parser/AttributesBlockStartParser.php	AttributesBlockStartParser	22	pending	
-src/Extension/Attributes/Parser/AttributesInlineParser.php	AttributesInlineParser	33	pending	
+src/Extension/Attributes/AttributesExtension.php	AttributesExtension	27	ported	crates/commonmark/src/extension/attributes.rs
+src/Extension/Attributes/Event/AttributesListener.php	AttributesListener	226	ported	crates/commonmark/src/extension/attributes.rs
+src/Extension/Attributes/Node/Attributes.php	Attributes	32	ported	crates/commonmark/src/extension/attributes.rs
+src/Extension/Attributes/Node/AttributesInline.php	AttributesInline	26	ported	crates/commonmark/src/extension/attributes.rs
+src/Extension/Attributes/Parser/AttributesBlockContinueParser.php	AttributesBlockContinueParser	82	ported	crates/commonmark/src/extension/attributes.rs
+src/Extension/Attributes/Parser/AttributesBlockStartParser.php	AttributesBlockStartParser	22	ported	crates/commonmark/src/extension/attributes.rs
+src/Extension/Attributes/Parser/AttributesInlineParser.php	AttributesInlineParser	33	ported	crates/commonmark/src/extension/attributes.rs
 src/Extension/Attributes/Util/AttributesHelper.php	AttributesHelper	130	ported	crates/commonmark/src/extension/attributes.rs
 src/Extension/Autolink/AutolinkExtension.php	AutolinkExtension	24	pending	
 src/Extension/Autolink/EmailAutolinkParser.php	EmailAutolinkParser	27	pending	
@@ -99,30 +99,30 @@ src/Extension/CommonMark/Renderer/Inline/StrongRenderer.php	StrongRenderer	25	po
 src/Extension/ConfigurableExtensionInterface.php	ConfigurableExtensionInterface	7	ported	crates/commonmark/src/environment.rs
 src/Extension/DefaultAttributes/ApplyDefaultAttributesProcessor.php	ApplyDefaultAttributesProcessor	92	pending	
 src/Extension/DefaultAttributes/DefaultAttributesExtension.php	DefaultAttributesExtension	45	pending	
-src/Extension/DescriptionList/DescriptionListExtension.php	DescriptionListExtension	26	pending	
-src/Extension/DescriptionList/Event/ConsecutiveDescriptionListMerger.php	ConsecutiveDescriptionListMerger	23	pending	
-src/Extension/DescriptionList/Event/LooseDescriptionHandler.php	LooseDescriptionHandler	42	pending	
-src/Extension/DescriptionList/Node/Description.php	Description	21	pending	
-src/Extension/DescriptionList/Node/DescriptionList.php	DescriptionList	6	pending	
-src/Extension/DescriptionList/Node/DescriptionTerm.php	DescriptionTerm	6	pending	
-src/Extension/DescriptionList/Parser/DescriptionContinueParser.php	DescriptionContinueParser	57	pending	
-src/Extension/DescriptionList/Parser/DescriptionListContinueParser.php	DescriptionListContinueParser	34	pending	
-src/Extension/DescriptionList/Parser/DescriptionStartParser.php	DescriptionStartParser	43	pending	
-src/Extension/DescriptionList/Parser/DescriptionTermContinueParser.php	DescriptionTermContinueParser	33	pending	
-src/Extension/DescriptionList/Renderer/DescriptionListRenderer.php	DescriptionListRenderer	16	pending	
-src/Extension/DescriptionList/Renderer/DescriptionRenderer.php	DescriptionRenderer	15	pending	
-src/Extension/DescriptionList/Renderer/DescriptionTermRenderer.php	DescriptionTermRenderer	15	pending	
+src/Extension/DescriptionList/DescriptionListExtension.php	DescriptionListExtension	26	ported	crates/commonmark/src/extension/description_list.rs
+src/Extension/DescriptionList/Event/ConsecutiveDescriptionListMerger.php	ConsecutiveDescriptionListMerger	23	ported	crates/commonmark/src/extension/description_list.rs
+src/Extension/DescriptionList/Event/LooseDescriptionHandler.php	LooseDescriptionHandler	42	ported	crates/commonmark/src/extension/description_list.rs
+src/Extension/DescriptionList/Node/Description.php	Description	21	ported	crates/commonmark/src/extension/description_list.rs
+src/Extension/DescriptionList/Node/DescriptionList.php	DescriptionList	6	ported	crates/commonmark/src/extension/description_list.rs
+src/Extension/DescriptionList/Node/DescriptionTerm.php	DescriptionTerm	6	ported	crates/commonmark/src/extension/description_list.rs
+src/Extension/DescriptionList/Parser/DescriptionContinueParser.php	DescriptionContinueParser	57	ported	crates/commonmark/src/extension/description_list.rs
+src/Extension/DescriptionList/Parser/DescriptionListContinueParser.php	DescriptionListContinueParser	34	ported	crates/commonmark/src/extension/description_list.rs
+src/Extension/DescriptionList/Parser/DescriptionStartParser.php	DescriptionStartParser	43	ported	crates/commonmark/src/extension/description_list.rs
+src/Extension/DescriptionList/Parser/DescriptionTermContinueParser.php	DescriptionTermContinueParser	33	ported	crates/commonmark/src/extension/description_list.rs
+src/Extension/DescriptionList/Renderer/DescriptionListRenderer.php	DescriptionListRenderer	16	ported	crates/commonmark/src/extension/description_list.rs
+src/Extension/DescriptionList/Renderer/DescriptionRenderer.php	DescriptionRenderer	15	ported	crates/commonmark/src/extension/description_list.rs
+src/Extension/DescriptionList/Renderer/DescriptionTermRenderer.php	DescriptionTermRenderer	15	ported	crates/commonmark/src/extension/description_list.rs
 src/Extension/DisallowedRawHtml/DisallowedRawHtmlExtension.php	DisallowedRawHtmlExtension	35	pending	
 src/Extension/DisallowedRawHtml/DisallowedRawHtmlRenderer.php	DisallowedRawHtmlRenderer	36	pending	
 src/Extension/Embed/Bridge/OscaroteroEmbedAdapter.php	OscaroteroEmbedAdapter	29	pending	
-src/Extension/Embed/DomainFilteringAdapter.php	DomainFilteringAdapter	34	pending	
-src/Extension/Embed/Embed.php	Embed	30	pending	
-src/Extension/Embed/EmbedAdapterInterface.php	EmbedAdapterInterface	6	pending	
-src/Extension/Embed/EmbedExtension.php	EmbedExtension	31	pending	
-src/Extension/Embed/EmbedParser.php	EmbedParser	40	pending	
-src/Extension/Embed/EmbedProcessor.php	EmbedProcessor	51	pending	
-src/Extension/Embed/EmbedRenderer.php	EmbedRenderer	13	pending	
-src/Extension/Embed/EmbedStartParser.php	EmbedStartParser	28	pending	
+src/Extension/Embed/DomainFilteringAdapter.php	DomainFilteringAdapter	34	ported	crates/commonmark/src/extension/embed.rs
+src/Extension/Embed/Embed.php	Embed	30	ported	crates/commonmark/src/extension/embed.rs
+src/Extension/Embed/EmbedAdapterInterface.php	EmbedAdapterInterface	6	ported	crates/commonmark/src/extension/embed.rs
+src/Extension/Embed/EmbedExtension.php	EmbedExtension	31	ported	crates/commonmark/src/extension/embed.rs
+src/Extension/Embed/EmbedParser.php	EmbedParser	40	ported	crates/commonmark/src/extension/embed.rs
+src/Extension/Embed/EmbedProcessor.php	EmbedProcessor	51	ported	crates/commonmark/src/extension/embed.rs
+src/Extension/Embed/EmbedRenderer.php	EmbedRenderer	13	ported	crates/commonmark/src/extension/embed.rs
+src/Extension/Embed/EmbedStartParser.php	EmbedStartParser	28	ported	crates/commonmark/src/extension/embed.rs
 src/Extension/ExtensionInterface.php	ExtensionInterface	7	ported	crates/commonmark/src/environment.rs
 src/Extension/ExternalLink/ExternalLinkExtension.php	ExternalLinkExtension	31	pending	
 src/Extension/ExternalLink/ExternalLinkProcessor.php	ExternalLinkProcessor	90	pending	
@@ -166,22 +166,22 @@ src/Extension/Highlight/MarkDelimiterProcessor.php	MarkDelimiterProcessor	45	pen
 src/Extension/Highlight/MarkRenderer.php	MarkRenderer	23	pending	
 src/Extension/InlinesOnly/ChildRenderer.php	ChildRenderer	17	pending	
 src/Extension/InlinesOnly/InlinesOnlyExtension.php	InlinesOnlyExtension	53	pending	
-src/Extension/Mention/Generator/CallbackGenerator.php	CallbackGenerator	28	pending	
-src/Extension/Mention/Generator/MentionGeneratorInterface.php	MentionGeneratorInterface	8	pending	
-src/Extension/Mention/Generator/StringTemplateLinkGenerator.php	StringTemplateLinkGenerator	17	pending	
-src/Extension/Mention/Mention.php	Mention	58	pending	
-src/Extension/Mention/MentionExtension.php	MentionExtension	44	pending	
-src/Extension/Mention/MentionParser.php	MentionParser	53	pending	
+src/Extension/Mention/Generator/CallbackGenerator.php	CallbackGenerator	28	ported	crates/commonmark/src/extension/mention/generator.rs
+src/Extension/Mention/Generator/MentionGeneratorInterface.php	MentionGeneratorInterface	8	ported	crates/commonmark/src/extension/mention/generator.rs
+src/Extension/Mention/Generator/StringTemplateLinkGenerator.php	StringTemplateLinkGenerator	17	ported	crates/commonmark/src/extension/mention/generator.rs
+src/Extension/Mention/Mention.php	Mention	58	ported	crates/commonmark/src/extension/mention.rs
+src/Extension/Mention/MentionExtension.php	MentionExtension	44	ported	crates/commonmark/src/extension/mention.rs
+src/Extension/Mention/MentionParser.php	MentionParser	53	ported	crates/commonmark/src/extension/mention.rs
 src/Extension/NormalizeHeadings/NormalizeHeadingsExtension.php	NormalizeHeadingsExtension	28	pending	
 src/Extension/NormalizeHeadings/NormalizeHeadingsProcessor.php	NormalizeHeadingsProcessor	45	pending	
-src/Extension/SmartPunct/DashParser.php	DashParser	40	pending	
-src/Extension/SmartPunct/EllipsesParser.php	EllipsesParser	19	pending	
-src/Extension/SmartPunct/EscapedEllipsesParser.php	EscapedEllipsesParser	21	pending	
+src/Extension/SmartPunct/DashParser.php	DashParser	40	ported	crates/commonmark/src/extension/smart_punct.rs
+src/Extension/SmartPunct/EllipsesParser.php	EllipsesParser	19	ported	crates/commonmark/src/extension/smart_punct.rs
+src/Extension/SmartPunct/EscapedEllipsesParser.php	EscapedEllipsesParser	21	ported	crates/commonmark/src/extension/smart_punct.rs
 src/Extension/SmartPunct/Quote.php	Quote	12	ported	crates/commonmark/src/extension/smart_punct.rs
-src/Extension/SmartPunct/QuoteParser.php	QuoteParser	53	pending	
-src/Extension/SmartPunct/QuoteProcessor.php	QuoteProcessor	46	pending	
-src/Extension/SmartPunct/ReplaceUnpairedQuotesListener.php	ReplaceUnpairedQuotesListener	24	pending	
-src/Extension/SmartPunct/SmartPunctExtension.php	SmartPunctExtension	44	pending	
+src/Extension/SmartPunct/QuoteParser.php	QuoteParser	53	ported	crates/commonmark/src/extension/smart_punct.rs
+src/Extension/SmartPunct/QuoteProcessor.php	QuoteProcessor	46	ported	crates/commonmark/src/extension/smart_punct.rs
+src/Extension/SmartPunct/ReplaceUnpairedQuotesListener.php	ReplaceUnpairedQuotesListener	24	ported	crates/commonmark/src/extension/smart_punct.rs
+src/Extension/SmartPunct/SmartPunctExtension.php	SmartPunctExtension	44	ported	crates/commonmark/src/extension/smart_punct.rs
 src/Extension/Strikethrough/Strikethrough.php	Strikethrough	21	pending	
 src/Extension/Strikethrough/StrikethroughDelimiterProcessor.php	StrikethroughDelimiterProcessor	45	pending	
 src/Extension/Strikethrough/StrikethroughExtension.php	StrikethroughExtension	12	pending	
