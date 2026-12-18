@@ -14,12 +14,17 @@ name = "commonmark"
 name = "integration"
 path = "tests/main.rs"
 
+[features]
+# SymfonyYamlFrontMatterParser (symfony/yaml, optional upstream too).
+symfony-yaml = ["dep:symfony-yaml"]
+
 [dependencies]
 php-value = { workspace = true }
 php2rust-regex = { workspace = true }
 icu_casemap = { workspace = true }
 icu_locale_core = { workspace = true }
 icu_properties = { workspace = true }
+symfony-yaml = { workspace = true, optional = true }
 
 [dev-dependencies]
 rstest = { workspace = true }
