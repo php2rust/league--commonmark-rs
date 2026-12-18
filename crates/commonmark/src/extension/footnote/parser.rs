@@ -185,7 +185,11 @@ impl FootnoteRefParser {
 
 impl InlineParserInterface for FootnoteRefParser {
     fn get_match_definition(&self) -> InlineParserMatch {
-        InlineParserMatch::regex("\\[\\^([^\\s\\]]++)(?:\\]|(*SKIP)(*FAIL))")
+        // Upstream: `\[\^([^\s\]]++)(?:\]|(*SKIP)(*FAIL))`. The verbs
+        // only skip retries at a `[^` inside a label that failed, and such
+        // a retry fails as well (its label stops at the same character), so
+        // the pattern without them finds the same matches
+        InlineParserMatch::regex("\\[\\^([^\\s\\]]++)\\]")
     }
 
     fn parse(&self, inline_context: &mut InlineParserContext) -> Result<bool> {

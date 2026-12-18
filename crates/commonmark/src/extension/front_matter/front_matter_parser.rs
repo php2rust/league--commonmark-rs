@@ -113,10 +113,14 @@ impl FrontMatterParserInterface for FrontMatterParser {
 
         cursor.advance_by(mb::strlen(front_matter), false);
 
-        // Trim the last line (ending ---s and newline)
-        let Ok(front_matter) = preg::replace("/---\\R$/", "", front_matter) else {
+        // Trim the last line (ending ---s and newline); the regex can only
+        // match in that line, so it runs on that line alone (on the whole
+        // front matter it would hit the regex limits of large ones)
+        let last_line = front_matter.rfind("---").unwrap_or_default();
+        let Ok(trimmed) = preg::replace("/---\\R$/", "", &front_matter[last_line..]) else {
             return MarkdownInputWithFrontMatter::new(markdown_content, 0, Value::Null);
         };
+        let front_matter = format!("{}{trimmed}", &front_matter[..last_line]);
 
         // Parse the resulting YAML data
         let data = self.front_matter_parser.parse(&front_matter)?;
