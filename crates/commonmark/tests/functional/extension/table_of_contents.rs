@@ -13,12 +13,8 @@ pub fn front_matter(test_name: &str) -> &'static str {
         "max-placeholder-entries" => {
             r#"{"table_of_contents": {"position": "placeholder", "placeholder": "[TOC]", "max_placeholder_entries": 4}}"#
         }
-        "min-max" => {
-            r#"{"table_of_contents": {"min_heading_level": 2, "max_heading_level": 5}}"#
-        }
-        "position-before-headings" => {
-            r#"{"table_of_contents": {"position": "before-headings"}}"#
-        }
+        "min-max" => r#"{"table_of_contents": {"min_heading_level": 2, "max_heading_level": 5}}"#,
+        "position-before-headings" => r#"{"table_of_contents": {"position": "before-headings"}}"#,
         "position-placeholder-missing"
         | "position-placeholder-multiple"
         | "position-placeholder-with-no-toc" => {

@@ -10,7 +10,8 @@ use crate::exception::Result;
 use crate::extension::common_mark::node::block::html_block::HTML_BLOCK;
 use crate::extension::common_mark::node::block::{
     BLOCK_QUOTE, DELIM_PERIOD, FENCED_CODE, FencedCode, HEADING, Heading, INDENTED_CODE,
-    LIST_BLOCK, LIST_BLOCK_CLASS_CHAIN, LIST_ITEM, ListBlock, ListData, THEMATIC_BREAK, TYPE_BULLET,
+    LIST_BLOCK, LIST_BLOCK_CLASS_CHAIN, LIST_ITEM, ListBlock, ListData, THEMATIC_BREAK,
+    TYPE_BULLET,
 };
 use crate::node::Node;
 use crate::node::block::Paragraph;

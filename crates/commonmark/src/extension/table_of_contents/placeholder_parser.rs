@@ -3,8 +3,8 @@
 //!
 //! Upstream: league/commonmark src/Extension/TableOfContents/TableOfContentsPlaceholderParser.php
 
-use php2rust_regex::preg_quote;
 use php_value::Value;
+use php2rust_regex::preg_quote;
 
 use super::node::TableOfContentsPlaceholder;
 use crate::config::ReadOnlyConfiguration;
@@ -86,12 +86,9 @@ impl BlockStartParserInterface for TableOfContentsPlaceholderStartParser {
         };
 
         // The placeholder must be the only thing on the line
-        let quoted = String::from_utf8_lossy(&preg_quote(placeholder.as_bytes(), Some(b'/')))
-            .into_owned();
-        if cursor
-            .match_in_place(&format!("/\\G{quoted}$/"))?
-            .is_none()
-        {
+        let quoted =
+            String::from_utf8_lossy(&preg_quote(placeholder.as_bytes(), Some(b'/'))).into_owned();
+        if cursor.match_in_place(&format!("/\\G{quoted}$/"))?.is_none() {
             return Ok(BlockStart::none());
         }
 

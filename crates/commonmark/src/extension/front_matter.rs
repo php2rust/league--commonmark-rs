@@ -109,7 +109,7 @@ impl ExtensionInterface for FrontMatterExtension {
             Rc::new(|event| {
                 event
                     .downcast_mut::<DocumentRenderedEvent>()
-                    .map_or(Ok(()), |event| FrontMatterPostRenderListener::invoke(event))
+                    .map_or(Ok(()), FrontMatterPostRenderListener::invoke)
             }),
             -500,
         )?;

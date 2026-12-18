@@ -9,9 +9,7 @@ use commonmark::util::html_element::HtmlElement;
 use php_value::Value;
 
 use super::create_configuration;
-use crate::unit::renderer::fake_child_node_renderer::{
-    FakeChildNodeRenderer, attribute, element,
-};
+use crate::unit::renderer::fake_child_node_renderer::{FakeChildNodeRenderer, attribute, element};
 
 fn render(config: &str, footnote: &Node) -> HtmlElement {
     let renderer = FootnoteRenderer::default();

@@ -66,7 +66,8 @@ impl NormalizerStrategyInterface for AsIsNormalizerStrategy {
                 last_list_item
             };
 
-            let new_list_block = list_block_for(list_data(&self.parent_list_block), list_item_to_add);
+            let new_list_block =
+                list_block_for(list_data(&self.parent_list_block), list_item_to_add);
             last_list_item.append_child(&new_list_block)?;
             self.parent_list_block = new_list_block;
             self.last_list_item = None;

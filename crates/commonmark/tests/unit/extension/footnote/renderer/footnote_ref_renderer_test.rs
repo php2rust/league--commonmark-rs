@@ -71,7 +71,10 @@ fn testIdPrefixConfiguration() {
     let fake_reference = Reference::new("label", "dest", "title");
     let footnote_ref = FootnoteRef::node(fake_reference, None);
 
-    let output = render(r#"{"footnote": {"ref_id_prefix": "custom-"}}"#, &footnote_ref);
+    let output = render(
+        r#"{"footnote": {"ref_id_prefix": "custom-"}}"#,
+        &footnote_ref,
+    );
 
     assert!(output.contains("id=\"custom-label\""), "{output}");
 }

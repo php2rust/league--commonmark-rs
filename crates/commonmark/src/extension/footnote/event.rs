@@ -13,10 +13,10 @@ use crate::config::ReadOnlyConfiguration;
 use crate::environment::Aware;
 use crate::event::DocumentParsedEvent;
 use crate::exception::Result;
+use crate::node::Node;
 use crate::node::block::{Document, Paragraph};
 use crate::node::inline::Text;
 use crate::node::node_iterator::FLAG_BLOCKS_ONLY;
-use crate::node::Node;
 use crate::normalizer::TextNormalizer;
 use crate::reference::{Reference, SharedReferenceMap, shared_reference_map};
 use crate::renderer::ConfigurationSlot;
@@ -451,16 +451,16 @@ impl NumberFootnotesListener {
 
             let mut label = existing_reference.get_label().to_owned();
             let mut counter = next_counter;
-            let can_increment_counter = if let Some(used) = used_labels.get_mut(&label) {
+            let used = used_labels.get_mut(&label);
+            let can_increment_counter = used.is_none();
+
+            if let Some(used) = used {
                 // Reference is used again, we need to point to the same
                 // footnote. But with a different ID
                 counter = used_counters.get(&label).copied().unwrap_or_default();
                 *used += 1;
                 label = format!("{label}__{used}");
-                false
-            } else {
-                true
-            };
+            }
 
             // rewrite reference title to use a numeric link
             let new_reference = Reference::new(

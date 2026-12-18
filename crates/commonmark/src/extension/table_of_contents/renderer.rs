@@ -57,7 +57,12 @@ impl NodeRendererInterface for TableOfContentsReferenceRenderer {
 
         let Some((toc, cache)) = node
             .downcast::<TableOfContentsReference>()
-            .map(|reference| (reference.get_table_of_contents(), reference.get_render_cache()))
+            .map(|reference| {
+                (
+                    reference.get_table_of_contents(),
+                    reference.get_render_cache(),
+                )
+            })
         else {
             return Ok(Some(Html::empty()));
         };

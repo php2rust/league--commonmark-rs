@@ -41,7 +41,10 @@ impl ExtensionInterface for FootnoteExtension {
         builder.add_schema(
             "footnote",
             Expect::structure([
-                ("backref_class", Expect::string().default("footnote-backref")),
+                (
+                    "backref_class",
+                    Expect::string().default("footnote-backref"),
+                ),
                 ("backref_symbol", Expect::string().default("↩")),
                 ("container_add_hr", Expect::bool().default(true)),
                 ("container_class", Expect::string().default("footnotes")),

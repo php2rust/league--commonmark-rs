@@ -27,9 +27,8 @@ pub use self::generator::{
     TableOfContentsGeneratorInterface,
 };
 pub use self::node::{
-    TABLE_OF_CONTENTS, TABLE_OF_CONTENTS_PLACEHOLDER, TABLE_OF_CONTENTS_REFERENCE,
-    TableOfContents, TableOfContentsPlaceholder, TableOfContentsReference,
-    TableOfContentsRenderCache,
+    TABLE_OF_CONTENTS, TABLE_OF_CONTENTS_PLACEHOLDER, TABLE_OF_CONTENTS_REFERENCE, TableOfContents,
+    TableOfContentsPlaceholder, TableOfContentsReference, TableOfContentsRenderCache,
 };
 pub use self::placeholder_parser::TableOfContentsPlaceholderParser;
 pub use self::renderer::{
@@ -79,10 +78,7 @@ impl ExtensionInterface for TableOfContentsExtension {
                     "max_heading_level",
                     Expect::int().min(1.0).max(6.0).default(6),
                 ),
-                (
-                    "html_class",
-                    Expect::string().default("table-of-contents"),
-                ),
+                ("html_class", Expect::string().default("table-of-contents")),
                 (
                     "placeholder",
                     Expect::any_of(vec![

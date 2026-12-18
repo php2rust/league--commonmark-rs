@@ -153,9 +153,8 @@ impl FrontMatterParserInterface for FrontMatterParser {
         // matter by counting the number of newlines
         // Don't forget to add 1 because we stripped one out when trimming
         // the trailing delims
-        let newlines = Self::count_newlines(
-            format!("{front_matter}{trailing_newlines}").as_bytes(),
-        );
+        let newlines =
+            Self::count_newlines(format!("{front_matter}{trailing_newlines}").as_bytes());
         let line_offset = i64::try_from(newlines).unwrap_or(i64::MAX) + 1;
 
         MarkdownInputWithFrontMatter::new(&cursor.get_remainder(), line_offset, data)

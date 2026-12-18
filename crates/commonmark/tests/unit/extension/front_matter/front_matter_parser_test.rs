@@ -139,8 +139,7 @@ fn testDelimitersAreFoundWhereTheOriginalRegexFoundThem() {
             .and_then(|matches| matches.into_iter().next())
         {
             expected_front_matter = Value::from(preg::replace("/---\\R$/", "", &matched).unwrap());
-            expected_content =
-                preg::replace("/\\A\\R+/", "", &markdown[matched.len()..]).unwrap();
+            expected_content = preg::replace("/\\A\\R+/", "", &markdown[matched.len()..]).unwrap();
         }
 
         let parsed_data = FrontMatterParser::new(Rc::new(VerbatimDataParser))
