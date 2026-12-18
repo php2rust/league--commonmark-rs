@@ -31,6 +31,11 @@ mod league_config {
 /// league/commonmark functional tests.
 mod functional {
     mod extension {
+        mod attributes {
+            mod attribute_name_case_test;
+            mod local_data_test;
+            mod obfuscated_attribute_name_test;
+        }
         mod autolink {
             mod autolink_xml_test;
             mod email_autolink_parser_test;
@@ -45,8 +50,15 @@ mod functional {
             mod default_attributes_configuration_test;
             mod default_attributes_extension_test;
         }
+        mod description_list {
+            mod description_list_regression_test;
+            mod description_list_spec_test;
+        }
         mod disallowed_raw_html {
             mod disallowed_raw_html_extension_test;
+        }
+        mod embed {
+            mod embed_extension_test;
         }
         mod external_link {
             mod external_link_extension_test;
@@ -66,8 +78,17 @@ mod functional {
         mod inlines_only {
             mod inlines_only_functional_test;
         }
+        mod mention {
+            mod mention_extension_test;
+            mod mention_parser_test;
+        }
         mod normalize_headings {
             mod normalize_headings_extension_test;
+        }
+        mod smart_punct {
+            mod smart_punct_functional_test;
+            mod smart_punct_with_other_parsers_test;
+            mod smart_punct_xml_test;
         }
         mod strikethrough {
             mod strikethrough_extension_test;
@@ -100,8 +121,34 @@ mod unit {
     mod github_flavored_markdown_converter_test;
     mod markdown_converter_test;
     mod extension {
+        mod attributes {
+            mod event {
+                mod attributes_listener_test;
+            }
+            mod util {
+                mod attributes_helper_test;
+            }
+        }
+        mod description_list {
+            mod node {
+                mod description_test;
+            }
+            mod renderer {
+                mod description_list_renderer_test;
+                mod description_renderer_test;
+                mod description_term_renderer_test;
+            }
+        }
         mod disallowed_raw_html {
             mod disallowed_raw_html_renderer_test;
+        }
+        mod embed {
+            mod domain_filtering_adapter_test;
+            mod embed_parser_test;
+            mod embed_processor_test;
+            mod embed_renderer_test;
+            mod embed_test;
+            mod fake_adapter;
         }
         mod external_link {
             mod external_link_processor_test;
@@ -134,8 +181,21 @@ mod unit {
             mod mark_renderer_test;
             mod mark_test;
         }
+        mod mention {
+            mod generator {
+                mod callback_generator_test;
+                mod string_template_link_generator_test;
+            }
+            mod mention_test;
+        }
         mod normalize_headings {
             mod normalize_headings_processor_test;
+        }
+        mod smart_punct {
+            mod dash_parser_test;
+            mod quote_processor_test;
+            mod replace_unpaired_quotes_listener_test;
+            mod smart_punct_extension_test;
         }
         mod strikethrough {
             mod strikethrough_renderer_test;

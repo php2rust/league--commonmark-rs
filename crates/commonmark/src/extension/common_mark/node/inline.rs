@@ -2,9 +2,12 @@
 //!
 //! Upstream: league/commonmark src/Extension/CommonMark/Node/Inline/AbstractWebResource.php src/Extension/CommonMark/Node/Inline/Code.php src/Extension/CommonMark/Node/Inline/Emphasis.php src/Extension/CommonMark/Node/Inline/HtmlInline.php src/Extension/CommonMark/Node/Inline/Image.php src/Extension/CommonMark/Node/Inline/Link.php src/Extension/CommonMark/Node/Inline/Strong.php src/Node/Inline/DelimitedInterface.php
 
+use std::cell::{Ref, RefMut};
+
 use php_value::Value;
 
 use crate::exception::Result;
+use crate::extension::mention::Mention;
 use crate::node::inline::{ABSTRACT_STRING_CONTAINER, Text};
 use crate::node::{
     ABSTRACT_INLINE, Node, NodeValue, RAW_MARKUP_CONTAINER_INTERFACE, STRING_CONTAINER_INTERFACE,
@@ -221,6 +224,43 @@ impl Link {
         title: Option<String>,
     ) -> Result<Node> {
         Self::make(url.into(), label, title, true)
+    }
+
+    /// The properties of a `Link` (`new Link($url, null, $title)` without
+    /// its node), for a class that extends `Link`.
+    pub fn new(url: impl Into<String>, title: Option<String>) -> Self {
+        Self {
+            url: url.into(),
+            title,
+            image: false,
+        }
+    }
+
+    /// The `Link` or `Image` properties of a node that is one, or that is
+    /// of a class extending `Link` (`Mention`).
+    pub fn of(node: &Node) -> Option<Ref<'_, Self>> {
+        Ref::filter_map(node.value(), |value| {
+            let value = value.as_any();
+            value
+                .downcast_ref::<Self>()
+                .or_else(|| value.downcast_ref::<Mention>().map(Mention::link))
+        })
+        .ok()
+    }
+
+    /// [`Link::of`], to change them.
+    pub fn of_mut(node: &Node) -> Option<RefMut<'_, Self>> {
+        RefMut::filter_map(node.value_mut(), |value| {
+            if value.as_any().is::<Self>() {
+                value.as_any_mut().downcast_mut::<Self>()
+            } else {
+                value
+                    .as_any_mut()
+                    .downcast_mut::<Mention>()
+                    .map(Mention::link_mut)
+            }
+        })
+        .ok()
     }
 
     fn make(url: String, label: Option<&str>, title: Option<String>, image: bool) -> Result<Node> {

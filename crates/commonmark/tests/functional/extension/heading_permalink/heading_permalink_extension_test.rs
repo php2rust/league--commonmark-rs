@@ -2,12 +2,14 @@
 
 use commonmark::converter::MarkdownConverter;
 use commonmark::environment::{Environment, EnvironmentRef};
+use commonmark::extension::attributes::AttributesExtension;
 use commonmark::extension::common_mark::CommonMarkCoreExtension;
 use commonmark::extension::heading_permalink::{DEFAULT_SYMBOL, HeadingPermalinkExtension};
 use commonmark::parser::markdown_parser::MarkdownParser;
 use commonmark::renderer::DocumentRendererInterface;
 use commonmark::share;
 use commonmark::xml::XmlRenderer;
+use rstest::rstest;
 
 use crate::support::{convert, json_array, trim};
 
@@ -268,4 +270,49 @@ fn testXml() {
         .trim_end()
         .to_owned();
     assert_eq!(xml, expected_xml);
+}
+
+#[rstest]
+#[case(
+    "",
+    "## Test {#custom-id}",
+    "<h2 id=\"custom-id\"><a href=\"#custom-id\" class=\"heading-permalink\" aria-hidden=\"true\" tabindex=\"-1\" title=\"Permalink\">¶</a>Test</h2>"
+)]
+#[case(
+    "custom-prefix",
+    "## Test {#custom-id}",
+    "<h2 id=\"custom-prefix-custom-id\"><a href=\"#custom-prefix-custom-id\" class=\"heading-permalink\" aria-hidden=\"true\" tabindex=\"-1\" title=\"Permalink\">¶</a>Test</h2>"
+)]
+#[case(
+    "",
+    "## Test {id=true}",
+    "<h2 id=\"true\"><a href=\"#true\" class=\"heading-permalink\" aria-hidden=\"true\" tabindex=\"-1\" title=\"Permalink\">¶</a>Test</h2>"
+)]
+#[case(
+    "",
+    "## Test {id=\"\"}",
+    "<h2 id=\"test\"><a href=\"#test\" class=\"heading-permalink\" aria-hidden=\"true\" tabindex=\"-1\" title=\"Permalink\">¶</a>Test</h2>"
+)]
+fn testHeadingPermalinksWithAttributesExtension(
+    #[case] prefix: &str,
+    #[case] input: &str,
+    #[case] expected: &str,
+) {
+    let config = format!(
+        r#"{{"heading_permalink": {{"id_prefix": "{prefix}", "fragment_prefix": "{prefix}", "apply_id_to_heading": true}}, "attributes": {{"allow": ["id"]}}}}"#
+    );
+    let environment = Environment::new(&json_array(&config)).unwrap();
+    environment
+        .add_extension(share(CommonMarkCoreExtension))
+        .unwrap();
+    environment
+        .add_extension(share(AttributesExtension))
+        .unwrap();
+    environment
+        .add_extension(share(HeadingPermalinkExtension))
+        .unwrap();
+
+    let converter = MarkdownConverter::new(environment);
+
+    assert_eq!(trim(&convert(&converter, input)), expected);
 }

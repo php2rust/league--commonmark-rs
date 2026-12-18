@@ -9,7 +9,7 @@ use php_value::Value;
 use crate::delimiter::StackBottom;
 use crate::environment::{Aware, WeakEnvironment};
 use crate::exception::{Error, Result};
-use crate::extension::common_mark::node::inline::Link;
+use crate::extension::common_mark::node::inline::{LINK, Link};
 use crate::node::inline::Text;
 use crate::node::{Node, adjacent_text_merger};
 use crate::parser::inline::{InlineParserInterface, InlineParserMatch};
@@ -150,10 +150,8 @@ impl InlineParserInterface for CloseBracketParser {
         while let Some(label) = inline.next() {
             // Is there a Mention or Link contained within this link?
             // CommonMark does not allow nested links, so we'll restore the
-            // original text. (Mentions belong to an extension outside this
-            // port.)
-            let is_link = label.downcast::<Link>().is_some_and(|l| !l.is_image());
-            if is_link {
+            // original text.
+            if label.is_instance_of(LINK) {
                 for child in label.children() {
                     label.insert_before(&child)?;
                 }

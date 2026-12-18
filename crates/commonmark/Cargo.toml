@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2024"
 license = "MIT AND BSD-3-Clause"
 publish = false
-description = "Port of league/commonmark: the CommonMark core, the Table and HeadingPermalink extensions and the extension API"
+description = "Port of league/commonmark: the CommonMark core, the bundled extensions (not the embed/embed adapter) and the extension API"
 autotests = false
 
 [lib]
