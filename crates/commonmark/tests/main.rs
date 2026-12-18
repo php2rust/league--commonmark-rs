@@ -51,7 +51,11 @@ mod functional {
         mod external_link {
             mod external_link_extension_test;
         }
+        mod footnote;
         mod github_flavored_markdown_extension_test;
+        mod front_matter_extension {
+            mod front_matter_extension_test;
+        }
         mod heading_permalink {
             mod heading_permalink_extension_test;
         }
@@ -70,6 +74,7 @@ mod functional {
             mod strikethrough_xml_test;
         }
         mod table;
+        mod table_of_contents;
         mod task_list {
             mod task_list_xml_test;
         }
@@ -100,6 +105,27 @@ mod unit {
         }
         mod external_link {
             mod external_link_processor_test;
+        }
+        mod footnote {
+            mod parser {
+                mod footnote_start_parser_test;
+            }
+            mod renderer;
+        }
+        mod front_matter {
+            mod data {
+                mod symfony_yaml_front_matter_parser_test;
+            }
+            mod exception {
+                mod invalid_front_matter_exception_test;
+            }
+            mod front_matter_parser_test;
+            mod input {
+                mod markdown_input_with_front_matter_test;
+            }
+            mod output {
+                mod rendered_content_with_front_matter_test;
+            }
         }
         mod heading_permalink {
             mod heading_permalink_processor_test;

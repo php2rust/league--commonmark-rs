@@ -126,35 +126,35 @@ src/Extension/Embed/EmbedStartParser.php	EmbedStartParser	28	pending
 src/Extension/ExtensionInterface.php	ExtensionInterface	7	ported	crates/commonmark/src/environment.rs
 src/Extension/ExternalLink/ExternalLinkExtension.php	ExternalLinkExtension	31	ported	crates/commonmark/src/extension/external_link.rs
 src/Extension/ExternalLink/ExternalLinkProcessor.php	ExternalLinkProcessor	90	ported	crates/commonmark/src/extension/external_link.rs
-src/Extension/Footnote/Event/AnonymousFootnotesListener.php	AnonymousFootnotesListener	77	pending	
-src/Extension/Footnote/Event/FixOrphanedFootnotesAndRefsListener.php	FixOrphanedFootnotesAndRefsListener	59	pending	
-src/Extension/Footnote/Event/GatherFootnotesListener.php	GatherFootnotesListener	83	pending	
-src/Extension/Footnote/Event/NumberFootnotesListener.php	NumberFootnotesListener	44	pending	
-src/Extension/Footnote/FootnoteExtension.php	FootnoteExtension	55	pending	
-src/Extension/Footnote/Node/Footnote.php	Footnote	18	pending	
-src/Extension/Footnote/Node/FootnoteBackref.php	FootnoteBackref	18	pending	
-src/Extension/Footnote/Node/FootnoteContainer.php	FootnoteContainer	6	pending	
-src/Extension/Footnote/Node/FootnoteRef.php	FootnoteRef	31	pending	
-src/Extension/Footnote/Parser/AnonymousFootnoteRefParser.php	AnonymousFootnoteRefParser	42	pending	
-src/Extension/Footnote/Parser/FootnoteParser.php	FootnoteParser	42	pending	
-src/Extension/Footnote/Parser/FootnoteRefParser.php	FootnoteRefParser	36	pending	
-src/Extension/Footnote/Parser/FootnoteStartParser.php	FootnoteStartParser	25	pending	
-src/Extension/Footnote/Renderer/FootnoteBackrefRenderer.php	FootnoteBackrefRenderer	47	pending	
-src/Extension/Footnote/Renderer/FootnoteContainerRenderer.php	FootnoteContainerRenderer	38	pending	
-src/Extension/Footnote/Renderer/FootnoteRefRenderer.php	FootnoteRefRenderer	55	pending	
-src/Extension/Footnote/Renderer/FootnoteRenderer.php	FootnoteRenderer	43	pending	
-src/Extension/FrontMatter/Data/FrontMatterDataParserInterface.php	FrontMatterDataParserInterface	7	pending	
-src/Extension/FrontMatter/Data/LibYamlFrontMatterParser.php	LibYamlFrontMatterParser	25	pending	
-src/Extension/FrontMatter/Data/SymfonyYamlFrontMatterParser.php	SymfonyYamlFrontMatterParser	20	pending	
-src/Extension/FrontMatter/Exception/InvalidFrontMatterException.php	InvalidFrontMatterException	10	pending	
-src/Extension/FrontMatter/FrontMatterExtension.php	FrontMatterExtension	28	pending	
-src/Extension/FrontMatter/FrontMatterParser.php	FrontMatterParser	60	pending	
-src/Extension/FrontMatter/FrontMatterParserInterface.php	FrontMatterParserInterface	7	pending	
-src/Extension/FrontMatter/FrontMatterProviderInterface.php	FrontMatterProviderInterface	6	pending	
-src/Extension/FrontMatter/Input/MarkdownInputWithFrontMatter.php	MarkdownInputWithFrontMatter	17	pending	
-src/Extension/FrontMatter/Listener/FrontMatterPostRenderListener.php	FrontMatterPostRenderListener	19	pending	
-src/Extension/FrontMatter/Listener/FrontMatterPreParser.php	FrontMatterPreParser	19	pending	
-src/Extension/FrontMatter/Output/RenderedContentWithFrontMatter.php	RenderedContentWithFrontMatter	18	pending	
+src/Extension/Footnote/Event/AnonymousFootnotesListener.php	AnonymousFootnotesListener	77	ported	crates/commonmark/src/extension/footnote/event.rs
+src/Extension/Footnote/Event/FixOrphanedFootnotesAndRefsListener.php	FixOrphanedFootnotesAndRefsListener	59	ported	crates/commonmark/src/extension/footnote/event.rs
+src/Extension/Footnote/Event/GatherFootnotesListener.php	GatherFootnotesListener	83	ported	crates/commonmark/src/extension/footnote/event.rs
+src/Extension/Footnote/Event/NumberFootnotesListener.php	NumberFootnotesListener	44	ported	crates/commonmark/src/extension/footnote/event.rs
+src/Extension/Footnote/FootnoteExtension.php	FootnoteExtension	55	ported	crates/commonmark/src/extension/footnote.rs
+src/Extension/Footnote/Node/Footnote.php	Footnote	18	ported	crates/commonmark/src/extension/footnote/node.rs
+src/Extension/Footnote/Node/FootnoteBackref.php	FootnoteBackref	18	ported	crates/commonmark/src/extension/footnote/node.rs
+src/Extension/Footnote/Node/FootnoteContainer.php	FootnoteContainer	6	ported	crates/commonmark/src/extension/footnote/node.rs
+src/Extension/Footnote/Node/FootnoteRef.php	FootnoteRef	31	ported	crates/commonmark/src/extension/footnote/node.rs
+src/Extension/Footnote/Parser/AnonymousFootnoteRefParser.php	AnonymousFootnoteRefParser	42	ported	crates/commonmark/src/extension/footnote/parser.rs
+src/Extension/Footnote/Parser/FootnoteParser.php	FootnoteParser	42	ported	crates/commonmark/src/extension/footnote/parser.rs
+src/Extension/Footnote/Parser/FootnoteRefParser.php	FootnoteRefParser	36	ported	crates/commonmark/src/extension/footnote/parser.rs
+src/Extension/Footnote/Parser/FootnoteStartParser.php	FootnoteStartParser	25	ported	crates/commonmark/src/extension/footnote/parser.rs
+src/Extension/Footnote/Renderer/FootnoteBackrefRenderer.php	FootnoteBackrefRenderer	47	ported	crates/commonmark/src/extension/footnote/renderer.rs
+src/Extension/Footnote/Renderer/FootnoteContainerRenderer.php	FootnoteContainerRenderer	38	ported	crates/commonmark/src/extension/footnote/renderer.rs
+src/Extension/Footnote/Renderer/FootnoteRefRenderer.php	FootnoteRefRenderer	55	ported	crates/commonmark/src/extension/footnote/renderer.rs
+src/Extension/Footnote/Renderer/FootnoteRenderer.php	FootnoteRenderer	43	ported	crates/commonmark/src/extension/footnote/renderer.rs
+src/Extension/FrontMatter/Data/FrontMatterDataParserInterface.php	FrontMatterDataParserInterface	7	ported	crates/commonmark/src/extension/front_matter/data.rs
+src/Extension/FrontMatter/Data/LibYamlFrontMatterParser.php	LibYamlFrontMatterParser	25	ported	crates/commonmark/src/extension/front_matter/data.rs
+src/Extension/FrontMatter/Data/SymfonyYamlFrontMatterParser.php	SymfonyYamlFrontMatterParser	20	ported	crates/commonmark/src/extension/front_matter/data.rs
+src/Extension/FrontMatter/Exception/InvalidFrontMatterException.php	InvalidFrontMatterException	10	ported	crates/commonmark/src/extension/front_matter/exception.rs
+src/Extension/FrontMatter/FrontMatterExtension.php	FrontMatterExtension	28	ported	crates/commonmark/src/extension/front_matter.rs
+src/Extension/FrontMatter/FrontMatterParser.php	FrontMatterParser	60	ported	crates/commonmark/src/extension/front_matter/front_matter_parser.rs
+src/Extension/FrontMatter/FrontMatterParserInterface.php	FrontMatterParserInterface	7	ported	crates/commonmark/src/extension/front_matter.rs
+src/Extension/FrontMatter/FrontMatterProviderInterface.php	FrontMatterProviderInterface	6	ported	crates/commonmark/src/extension/front_matter.rs
+src/Extension/FrontMatter/Input/MarkdownInputWithFrontMatter.php	MarkdownInputWithFrontMatter	17	ported	crates/commonmark/src/extension/front_matter/input.rs
+src/Extension/FrontMatter/Listener/FrontMatterPostRenderListener.php	FrontMatterPostRenderListener	19	ported	crates/commonmark/src/extension/front_matter/listener.rs
+src/Extension/FrontMatter/Listener/FrontMatterPreParser.php	FrontMatterPreParser	19	ported	crates/commonmark/src/extension/front_matter/listener.rs
+src/Extension/FrontMatter/Output/RenderedContentWithFrontMatter.php	RenderedContentWithFrontMatter	18	ported	crates/commonmark/src/extension/front_matter/output.rs
 src/Extension/GithubFlavoredMarkdownExtension.php	GithubFlavoredMarkdownExtension	19	ported	crates/commonmark/src/extension/github_flavored_markdown.rs
 src/Extension/HeadingPermalink/HeadingPermalink.php	HeadingPermalink	16	ported	crates/commonmark/src/extension/heading_permalink.rs
 src/Extension/HeadingPermalink/HeadingPermalinkExtension.php	HeadingPermalinkExtension	31	ported	crates/commonmark/src/extension/heading_permalink.rs
@@ -197,22 +197,22 @@ src/Extension/Table/TableRowRenderer.php	TableRowRenderer	25	ported	crates/commo
 src/Extension/Table/TableSection.php	TableSection	26	ported	crates/commonmark/src/extension/table/node.rs
 src/Extension/Table/TableSectionRenderer.php	TableSectionRenderer	32	ported	crates/commonmark/src/extension/table/renderer.rs
 src/Extension/Table/TableStartParser.php	TableStartParser	112	ported	crates/commonmark/src/extension/table/parser.rs
-src/Extension/TableOfContents/Node/TableOfContents.php	TableOfContents	6	pending	
-src/Extension/TableOfContents/Node/TableOfContentsPlaceholder.php	TableOfContentsPlaceholder	6	pending	
-src/Extension/TableOfContents/Node/TableOfContentsReference.php	TableOfContentsReference	23	pending	
-src/Extension/TableOfContents/Normalizer/AsIsNormalizerStrategy.php	AsIsNormalizerStrategy	43	pending	
-src/Extension/TableOfContents/Normalizer/FlatNormalizerStrategy.php	FlatNormalizerStrategy	16	pending	
-src/Extension/TableOfContents/Normalizer/NormalizerStrategyInterface.php	NormalizerStrategyInterface	7	pending	
-src/Extension/TableOfContents/Normalizer/RelativeNormalizerStrategy.php	RelativeNormalizerStrategy	35	pending	
-src/Extension/TableOfContents/TableOfContentsBuilder.php	TableOfContentsBuilder	115	pending	
-src/Extension/TableOfContents/TableOfContentsExtension.php	TableOfContentsExtension	41	pending	
-src/Extension/TableOfContents/TableOfContentsGenerator.php	TableOfContentsGenerator	108	pending	
-src/Extension/TableOfContents/TableOfContentsGeneratorInterface.php	TableOfContentsGeneratorInterface	8	pending	
-src/Extension/TableOfContents/TableOfContentsPlaceholderParser.php	TableOfContentsPlaceholderParser	49	pending	
-src/Extension/TableOfContents/TableOfContentsPlaceholderRenderer.php	TableOfContentsPlaceholderRenderer	21	pending	
-src/Extension/TableOfContents/TableOfContentsReferenceRenderer.php	TableOfContentsReferenceRenderer	20	pending	
-src/Extension/TableOfContents/TableOfContentsRenderCache.php	TableOfContentsRenderCache	14	pending	
-src/Extension/TableOfContents/TableOfContentsRenderer.php	TableOfContentsRenderer	26	pending	
+src/Extension/TableOfContents/Node/TableOfContents.php	TableOfContents	6	ported	crates/commonmark/src/extension/table_of_contents/node.rs
+src/Extension/TableOfContents/Node/TableOfContentsPlaceholder.php	TableOfContentsPlaceholder	6	ported	crates/commonmark/src/extension/table_of_contents/node.rs
+src/Extension/TableOfContents/Node/TableOfContentsReference.php	TableOfContentsReference	23	ported	crates/commonmark/src/extension/table_of_contents/node.rs
+src/Extension/TableOfContents/Normalizer/AsIsNormalizerStrategy.php	AsIsNormalizerStrategy	43	ported	crates/commonmark/src/extension/table_of_contents/normalizer.rs
+src/Extension/TableOfContents/Normalizer/FlatNormalizerStrategy.php	FlatNormalizerStrategy	16	ported	crates/commonmark/src/extension/table_of_contents/normalizer.rs
+src/Extension/TableOfContents/Normalizer/NormalizerStrategyInterface.php	NormalizerStrategyInterface	7	ported	crates/commonmark/src/extension/table_of_contents/normalizer.rs
+src/Extension/TableOfContents/Normalizer/RelativeNormalizerStrategy.php	RelativeNormalizerStrategy	35	ported	crates/commonmark/src/extension/table_of_contents/normalizer.rs
+src/Extension/TableOfContents/TableOfContentsBuilder.php	TableOfContentsBuilder	115	ported	crates/commonmark/src/extension/table_of_contents/builder.rs
+src/Extension/TableOfContents/TableOfContentsExtension.php	TableOfContentsExtension	41	ported	crates/commonmark/src/extension/table_of_contents.rs
+src/Extension/TableOfContents/TableOfContentsGenerator.php	TableOfContentsGenerator	108	ported	crates/commonmark/src/extension/table_of_contents/generator.rs
+src/Extension/TableOfContents/TableOfContentsGeneratorInterface.php	TableOfContentsGeneratorInterface	8	ported	crates/commonmark/src/extension/table_of_contents/generator.rs
+src/Extension/TableOfContents/TableOfContentsPlaceholderParser.php	TableOfContentsPlaceholderParser	49	ported	crates/commonmark/src/extension/table_of_contents/placeholder_parser.rs
+src/Extension/TableOfContents/TableOfContentsPlaceholderRenderer.php	TableOfContentsPlaceholderRenderer	21	ported	crates/commonmark/src/extension/table_of_contents/renderer.rs
+src/Extension/TableOfContents/TableOfContentsReferenceRenderer.php	TableOfContentsReferenceRenderer	20	ported	crates/commonmark/src/extension/table_of_contents/renderer.rs
+src/Extension/TableOfContents/TableOfContentsRenderCache.php	TableOfContentsRenderCache	14	ported	crates/commonmark/src/extension/table_of_contents/node.rs
+src/Extension/TableOfContents/TableOfContentsRenderer.php	TableOfContentsRenderer	26	ported	crates/commonmark/src/extension/table_of_contents/renderer.rs
 src/Extension/TaskList/TaskListExtension.php	TaskListExtension	12	ported	crates/commonmark/src/extension/task_list.rs
 src/Extension/TaskList/TaskListItemMarker.php	TaskListItemMarker	20	ported	crates/commonmark/src/extension/task_list.rs
 src/Extension/TaskList/TaskListItemMarkerParser.php	TaskListItemMarkerParser	33	ported	crates/commonmark/src/extension/task_list.rs

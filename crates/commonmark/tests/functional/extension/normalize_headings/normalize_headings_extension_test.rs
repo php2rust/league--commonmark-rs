@@ -3,7 +3,9 @@
 use commonmark::converter::MarkdownConverter;
 use commonmark::environment::Environment;
 use commonmark::extension::common_mark::CommonMarkCoreExtension;
+use commonmark::extension::heading_permalink::HeadingPermalinkExtension;
 use commonmark::extension::normalize_headings::NormalizeHeadingsExtension;
+use commonmark::extension::table_of_contents::TableOfContentsExtension;
 use commonmark::share;
 use php_value::PhpArray;
 
@@ -59,6 +61,43 @@ fn testWithLocalData() {
         .collect();
 
     assert_eq!(failures, Vec::<String>::new());
+}
+
+#[test]
+fn testRunsBeforeTableOfContentsAndHeadingPermalinks() {
+    let environment = Environment::new(&json_array(
+        r#"{
+            "normalize_headings": {"min_level": 2, "max_level": 2},
+            "table_of_contents": {"min_heading_level": 2, "max_heading_level": 2},
+            "heading_permalink": {"min_heading_level": 2, "max_heading_level": 2}
+        }"#,
+    ))
+    .unwrap();
+    environment
+        .add_extension(share(CommonMarkCoreExtension))
+        .unwrap();
+    environment
+        .add_extension(share(NormalizeHeadingsExtension))
+        .unwrap();
+    environment
+        .add_extension(share(HeadingPermalinkExtension))
+        .unwrap();
+    environment
+        .add_extension(share(TableOfContentsExtension))
+        .unwrap();
+
+    let converter = MarkdownConverter::new(environment);
+
+    let input = "# Clamped Heading";
+    let expected = "<ul class=\"table-of-contents\">
+<li><a href=\"#content-clamped-heading\">Clamped Heading</a></li>
+</ul>
+<h2><a id=\"content-clamped-heading\" href=\"#content-clamped-heading\" class=\"heading-permalink\" aria-hidden=\"true\" tabindex=\"-1\" title=\"Permalink\">¶</a>Clamped Heading</h2>";
+
+    assert_eq!(
+        expected,
+        converter.convert(input).unwrap().to_string().trim()
+    );
 }
 
 #[test]

@@ -199,21 +199,36 @@ impl ListData {
     }
 }
 
-/// `ListBlock`.
+/// The class chain of a `ListBlock`.
+pub const LIST_BLOCK_CLASS_CHAIN: &[&str] = &[LIST_BLOCK, ABSTRACT_BLOCK];
+
+/// `ListBlock`, or a subclass of it (the `TableOfContents` extension's
+/// `TableOfContents`), named by its class chain: a subclass node is a
+/// `ListBlock` value, as it is `instanceof ListBlock` in PHP.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ListBlock {
     /// `$tight`.
     pub tight: bool,
     /// `$listData`.
     pub list_data: ListData,
+    /// The class and its parents ([`LIST_BLOCK_CLASS_CHAIN`] for a
+    /// `ListBlock`).
+    pub class_chain: &'static [&'static str],
 }
 
 impl ListBlock {
     /// `new ListBlock($listData)`.
     pub fn node(list_data: ListData) -> Node {
+        Self::subclass_node(list_data, LIST_BLOCK_CLASS_CHAIN)
+    }
+
+    /// `new <subclass>($listData)`: a node of a subclass of `ListBlock`
+    /// whose class and parents are `class_chain`.
+    pub fn subclass_node(list_data: ListData, class_chain: &'static [&'static str]) -> Node {
         Node::new(Self {
             tight: false,
             list_data,
+            class_chain,
         })
     }
 }
@@ -224,7 +239,7 @@ impl NodeValue for ListBlock {
     }
 
     fn class_chain(&self) -> &'static [&'static str] {
-        &[LIST_BLOCK, ABSTRACT_BLOCK]
+        self.class_chain
     }
 
     fn interfaces(&self) -> &'static [&'static str] {

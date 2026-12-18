@@ -24,6 +24,14 @@ pub enum Error {
     ParserLogic(String),
     /// `League\CommonMark\Renderer\NoMatchingRendererException`.
     NoMatchingRenderer(String),
+    /// `League\CommonMark\Extension\FrontMatter\Exception\InvalidFrontMatterException`:
+    /// the message and the exception it wraps.
+    InvalidFrontMatter {
+        /// The message.
+        message: String,
+        /// `getPrevious()`.
+        previous: Option<Box<Self>>,
+    },
     /// `Dflydev\DotAccessData\Exception\DataException`.
     Data(String),
     /// `Dflydev\DotAccessData\Exception\InvalidPathException`.
@@ -92,6 +100,9 @@ impl Error {
             Self::NoMatchingRenderer(_) => {
                 "League\\CommonMark\\Renderer\\NoMatchingRendererException"
             }
+            Self::InvalidFrontMatter { .. } => {
+                "League\\CommonMark\\Extension\\FrontMatter\\Exception\\InvalidFrontMatterException"
+            }
             Self::Data(_) => "Dflydev\\DotAccessData\\Exception\\DataException",
             Self::InvalidPath(_) => "Dflydev\\DotAccessData\\Exception\\InvalidPathException",
             Self::MissingPath { .. } => "Dflydev\\DotAccessData\\Exception\\MissingPathException",
@@ -120,6 +131,7 @@ impl Error {
             | Self::InvalidConfiguration(m) => m,
             Self::MissingPath { message, .. }
             | Self::InvalidConfigurationCausedBy { message, .. }
+            | Self::InvalidFrontMatter { message, .. }
             | Self::Validation { message, .. }
             | Self::UnknownOption { message, .. }
             | Self::Php { message, .. } => message,
@@ -130,6 +142,7 @@ impl Error {
     pub fn get_previous(&self) -> Option<&Self> {
         match self {
             Self::InvalidConfigurationCausedBy { previous, .. } => Some(previous),
+            Self::InvalidFrontMatter { previous, .. } => previous.as_deref(),
             _ => None,
         }
     }
@@ -178,6 +191,7 @@ impl Error {
                     | Self::UnexpectedEncoding(_)
                     | Self::ParserLogic(_)
                     | Self::NoMatchingRenderer(_)
+                    | Self::InvalidFrontMatter { .. }
                     | Self::Data(_)
                     | Self::InvalidPath(_)
                     | Self::MissingPath { .. }
