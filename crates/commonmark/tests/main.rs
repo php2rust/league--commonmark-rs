@@ -49,6 +49,10 @@ mod functional {
         mod heading_permalink {
             mod heading_permalink_extension_test;
         }
+        mod mention {
+            mod mention_extension_test;
+            mod mention_parser_test;
+        }
         mod table;
     }
     mod cmark_regression_test;
@@ -99,6 +103,13 @@ mod unit {
         }
         mod heading_permalink {
             mod heading_permalink_processor_test;
+        }
+        mod mention {
+            mod generator {
+                mod callback_generator_test;
+                mod string_template_link_generator_test;
+            }
+            mod mention_test;
         }
         mod table {
             mod table_cell_renderer_test;
