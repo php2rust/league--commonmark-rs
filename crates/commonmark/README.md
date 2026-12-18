@@ -24,8 +24,11 @@ claimed. The per-test status is in `parity/league/commonmark.tsv`,
 | Environment: extensions, parsers, renderers, events and listeners (with an event dispatcher), `mergeConfig`, slug normalizers (unique per document or environment, reserved slugs) | `Environment/*`, `Event/*`, `Normalizer/*` | EnvironmentTest (41 of 42), event and normalizer tests (all) |
 | Converters: `CommonMarkConverter`, `MarkdownConverter`, rendered content | `CommonMarkConverter.php`, `MarkdownConverter.php`, `Output/*` | CommonMarkConverterTest, MarkdownConverterTest, RenderedContentTest (all) |
 | Xml: `XmlRenderer` (indentation, max indentation level), `FallbackNodeXmlRenderer` (properties in PHP's reflection order), `MarkdownToXmlConverter` | `Xml/*` | FallbackNodeXmlRendererTest, MarkdownToXmlConverterTest, CommonMarkXmlTest (all), 21 cases recorded from PHP (`fallback-xml`) |
+| Footnotes: definitions, references, anonymous (inline) footnotes with unique labels, numbering, backrefs, orphaned references and definitions, the container, the configurable classes, id prefixes and backref symbol, Xml | `Extension/Footnote/*` | FootnoteStartParserTest, the four renderer tests (15), FootnoteExtensionTest, FootnoteExtensionMarkdownTest (20 fixtures), FootnoteExtensionXmlTest (11 fixtures), FootnoteSpecTest |
+| Front matter: the `---` block found exactly where `/\A---\R.*?\R---\R/s` finds it (also past 1MB), YAML through symfony/yaml (the `symfony-yaml` feature), the line offset of the Markdown, the front matter in the document data and the rendered content, the exception and its message | `Extension/FrontMatter/*` | FrontMatterParserTest (6), SymfonyYamlFrontMatterParserTest, InvalidFrontMatterExceptionTest, MarkdownInputWithFrontMatterTest, RenderedContentWithFrontMatterTest, FrontMatterExtensionTest (6) |
 | Tables: delimiter rows and alignment, header cell count, escaped pipes, lazy rows, max autocompleted cells, the wrap decorator, alignment attributes (merged as `AttributesHelper::mergeAttributes`) | `Extension/Table/*`, `Extension/Attributes/Util/AttributesHelper.php` (`mergeAttributes`, `classList`) | Table unit tests (19), TableMarkdownTest (24 fixtures), TableXmlTest (all) |
 | Heading permalinks: levels, insert before, after or none, id and fragment prefixes, id on the heading, heading class, aria-hidden and tabindex, symbol escaping, reserved slugs | `Extension/HeadingPermalink/*` | HeadingPermalinkProcessorTest (5 of 5), HeadingPermalinkExtensionTest (13 of 14) |
+| Table of contents: positions top, before headings and placeholder (several placeholders sharing one render, the entry budget), bullet or ordered style, as-is, relative and flat nesting, min and max levels, the class, Xml | `Extension/TableOfContents/*` | TableOfContentsExtensionTest (18 fixtures and 2 tests), TableOfContentsXmlTest (17 fixtures) |
 
 Differences from PHP:
 
@@ -40,10 +43,31 @@ Differences from PHP:
   refused with nette/schema's message, as in PHP.
 - psr/event-dispatcher has no port: `EventDispatcherInterface` here has
   the one method that the environment calls.
+- `TableOfContents` is a `ListBlock` value whose class chain names the
+  subclass: `node.is::<ListBlock>()` holds as `instanceof ListBlock`
+  does, and `node.is_instance_of(TABLE_OF_CONTENTS)` tells it apart.
+- `FootnoteRefParser`'s pattern drops `(*SKIP)(*FAIL)`, which
+  php2rust-regex does not support; the verbs only skip retries that
+  fail anyway, so the matches are the same.
+- `LibYamlFrontMatterParser::capable()` is always `None` (no
+  `ext-yaml`), so `FrontMatterExtension` uses symfony/yaml. Without the
+  `symfony-yaml` feature, `SymfonyYamlFrontMatterParser` fails with
+  upstream's `MissingDependencyException` message.
+- `RenderedContentWithFrontMatter` wraps a `RenderedContent` that
+  carries the front matter: converters return the `RenderedContent`,
+  and `RenderedContentWithFrontMatter::try_from(output)` is the
+  `instanceof` check. `MarkdownInputWithFrontMatter` likewise becomes a
+  `MarkdownInput` in `DocumentPreParsedEvent::replace_markdown`, so a
+  later listener cannot get the front matter from the event's input;
+  it is in the document data (`front_matter`), as upstream sets it.
+- `FrontMatterParser` counts the front matter's line breaks and trims
+  its closing line without running the regex on the whole front matter:
+  php2rust-regex hits its backtracking limit there on a front matter
+  over about 1MB, where PCRE does not. The results are the same.
 
-Pending: the other extensions (Attributes, Autolink, GFM, Footnotes,
-TableOfContents, FrontMatter and more), with the tests that use them
-(`testCreateGFMEnvironment`,
-`testHeadingPermalinksWithAttributesExtension`), and
+Pending: the other extensions (Attributes, Autolink, GFM and more),
+with the tests that use them (`testCreateGFMEnvironment`,
+`testHeadingPermalinksWithAttributesExtension`,
+`FootnoteExtensionGFMTest::testWithLocalData`), and
 `SafeLinksTest::testObfuscatedUnsafeSchemesInAttributes` (Attributes
 extension).
