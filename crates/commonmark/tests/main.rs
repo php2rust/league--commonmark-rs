@@ -53,6 +53,9 @@ mod functional {
             mod highlight_extension_test;
             mod highlight_xml_test;
         }
+        mod inlines_only {
+            mod inlines_only_functional_test;
+        }
         mod strikethrough {
             mod strikethrough_extension_test;
             mod strikethrough_xml_test;

@@ -9,6 +9,7 @@ pub mod disallowed_raw_html;
 pub mod external_link;
 pub mod heading_permalink;
 pub mod highlight;
+pub mod inlines_only;
 pub mod smart_punct;
 pub mod strikethrough;
 pub mod table;
