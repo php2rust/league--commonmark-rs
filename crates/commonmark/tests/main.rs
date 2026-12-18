@@ -39,6 +39,10 @@ mod functional {
             mod common_mark_core_extension_test;
             mod common_mark_xml_test;
         }
+        mod description_list {
+            mod description_list_regression_test;
+            mod description_list_spec_test;
+        }
         mod heading_permalink {
             mod heading_permalink_extension_test;
         }
@@ -70,6 +74,16 @@ mod unit {
             }
             mod util {
                 mod attributes_helper_test;
+            }
+        }
+        mod description_list {
+            mod node {
+                mod description_test;
+            }
+            mod renderer {
+                mod description_list_renderer_test;
+                mod description_renderer_test;
+                mod description_term_renderer_test;
             }
         }
         mod heading_permalink {
