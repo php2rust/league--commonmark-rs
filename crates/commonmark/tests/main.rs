@@ -105,6 +105,7 @@ mod unit {
         }
         mod external_link {
             mod external_link_processor_test;
+        }
         mod footnote {
             mod parser {
                 mod footnote_start_parser_test;

@@ -142,6 +142,7 @@ impl Error {
     pub fn get_previous(&self) -> Option<&Self> {
         match self {
             Self::InvalidConfigurationCausedBy { previous, .. } => Some(previous),
+            Self::InvalidFrontMatter { previous, .. } => previous.as_deref(),
             _ => None,
         }
     }
@@ -199,16 +200,6 @@ impl Error {
                     | Self::Validation { .. }
             ),
             _ => false,
-        }
-    }
-}
-
-impl Error {
-    /// `getPrevious()`: the exception this one wraps.
-    pub fn get_previous(&self) -> Option<&Self> {
-        match self {
-            Self::InvalidFrontMatter { previous, .. } => previous.as_deref(),
-            _ => None,
         }
     }
 }
