@@ -29,7 +29,9 @@ fn testWithLocalData() {
         environment
             .add_extension(share(CommonMarkCoreExtension))
             .unwrap();
-        environment.add_extension(share(GithubFlavoredMarkdownExtension)).unwrap();
+        environment
+            .add_extension(share(GithubFlavoredMarkdownExtension))
+            .unwrap();
         environment
             .add_extension(share(AttributesExtension))
             .unwrap();
