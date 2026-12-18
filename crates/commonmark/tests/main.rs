@@ -38,6 +38,10 @@ mod functional {
         mod heading_permalink {
             mod heading_permalink_extension_test;
         }
+        mod highlight {
+            mod highlight_extension_test;
+            mod highlight_xml_test;
+        }
         mod strikethrough {
             mod strikethrough_extension_test;
             mod strikethrough_xml_test;
@@ -66,6 +70,10 @@ mod unit {
     mod extension {
         mod heading_permalink {
             mod heading_permalink_processor_test;
+        }
+        mod highlight {
+            mod mark_renderer_test;
+            mod mark_test;
         }
         mod strikethrough {
             mod strikethrough_renderer_test;

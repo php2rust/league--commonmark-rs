@@ -5,6 +5,7 @@
 pub mod attributes;
 pub mod common_mark;
 pub mod heading_permalink;
+pub mod highlight;
 pub mod smart_punct;
 pub mod strikethrough;
 pub mod table;
