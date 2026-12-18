@@ -43,6 +43,9 @@ mod functional {
         mod disallowed_raw_html {
             mod disallowed_raw_html_extension_test;
         }
+        mod external_link {
+            mod external_link_extension_test;
+        }
         mod heading_permalink {
             mod heading_permalink_extension_test;
         }
@@ -81,6 +84,9 @@ mod unit {
     mod extension {
         mod disallowed_raw_html {
             mod disallowed_raw_html_renderer_test;
+        }
+        mod external_link {
+            mod external_link_processor_test;
         }
         mod heading_permalink {
             mod heading_permalink_processor_test;

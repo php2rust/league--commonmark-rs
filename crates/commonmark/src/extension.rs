@@ -6,6 +6,7 @@ pub mod attributes;
 pub mod autolink;
 pub mod common_mark;
 pub mod disallowed_raw_html;
+pub mod external_link;
 pub mod heading_permalink;
 pub mod highlight;
 pub mod smart_punct;
