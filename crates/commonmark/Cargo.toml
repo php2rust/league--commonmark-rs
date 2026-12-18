@@ -27,6 +27,8 @@ icu_properties = { workspace = true }
 symfony-yaml = { workspace = true, optional = true }
 
 [dev-dependencies]
+# The FrontMatter tests use symfony/yaml, as upstream's do.
+php2rust-league-commonmark = { path = ".", features = ["symfony-yaml"] }
 rstest = { workspace = true }
 serde_json = { workspace = true }
 

@@ -35,10 +35,15 @@ mod functional {
             mod common_mark_core_extension_test;
             mod common_mark_xml_test;
         }
+        mod footnote;
+        mod front_matter_extension {
+            mod front_matter_extension_test;
+        }
         mod heading_permalink {
             mod heading_permalink_extension_test;
         }
         mod table;
+        mod table_of_contents;
     }
     mod cmark_regression_test;
     mod common_mark_js_regression_test;
@@ -60,6 +65,27 @@ mod unit {
     mod common_mark_converter_test;
     mod markdown_converter_test;
     mod extension {
+        mod footnote {
+            mod parser {
+                mod footnote_start_parser_test;
+            }
+            mod renderer;
+        }
+        mod front_matter {
+            mod data {
+                mod symfony_yaml_front_matter_parser_test;
+            }
+            mod exception {
+                mod invalid_front_matter_exception_test;
+            }
+            mod front_matter_parser_test;
+            mod input {
+                mod markdown_input_with_front_matter_test;
+            }
+            mod output {
+                mod rendered_content_with_front_matter_test;
+            }
+        }
         mod heading_permalink {
             mod heading_permalink_processor_test;
         }
