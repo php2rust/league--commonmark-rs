@@ -1,6 +1,9 @@
 //! Upstream: league/commonmark tests/functional/Extension/TableOfContents/TableOfContentsExtensionTest.php
 
-#![expect(clippy::disallowed_types, reason = "event listeners are shared closures; the counter is shared with one")]
+#![expect(
+    clippy::disallowed_types,
+    reason = "event listeners are shared closures; the counter is shared with one"
+)]
 
 use std::cell::Cell;
 use std::rc::Rc;

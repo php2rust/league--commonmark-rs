@@ -1,6 +1,9 @@
 //! Upstream: league/commonmark tests/functional/Extension/FrontMatterExtension/FrontMatterExtensionTest.php
 
-#![expect(clippy::disallowed_types, reason = "the data parsers are shared like PHP objects, as the extension takes them")]
+#![expect(
+    clippy::disallowed_types,
+    reason = "the data parsers are shared like PHP objects, as the extension takes them"
+)]
 
 use std::rc::Rc;
 
