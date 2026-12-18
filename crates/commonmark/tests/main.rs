@@ -51,6 +51,7 @@ mod functional {
         mod external_link {
             mod external_link_extension_test;
         }
+        mod github_flavored_markdown_extension_test;
         mod heading_permalink {
             mod heading_permalink_extension_test;
         }
@@ -91,6 +92,7 @@ mod functional {
 /// league/commonmark unit tests.
 mod unit {
     mod common_mark_converter_test;
+    mod github_flavored_markdown_converter_test;
     mod markdown_converter_test;
     mod extension {
         mod disallowed_raw_html {
