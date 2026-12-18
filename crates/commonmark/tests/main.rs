@@ -40,6 +40,11 @@ mod functional {
             mod common_mark_core_extension_test;
             mod common_mark_xml_test;
         }
+        mod default_attributes {
+            mod attribute_callbacks;
+            mod default_attributes_configuration_test;
+            mod default_attributes_extension_test;
+        }
         mod disallowed_raw_html {
             mod disallowed_raw_html_extension_test;
         }

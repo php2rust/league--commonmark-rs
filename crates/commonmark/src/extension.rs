@@ -5,6 +5,7 @@
 pub mod attributes;
 pub mod autolink;
 pub mod common_mark;
+pub mod default_attributes;
 pub mod disallowed_raw_html;
 pub mod external_link;
 pub mod heading_permalink;
