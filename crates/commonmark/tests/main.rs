@@ -43,6 +43,9 @@ mod functional {
             mod description_list_regression_test;
             mod description_list_spec_test;
         }
+        mod embed {
+            mod embed_extension_test;
+        }
         mod heading_permalink {
             mod heading_permalink_extension_test;
         }
@@ -85,6 +88,14 @@ mod unit {
                 mod description_renderer_test;
                 mod description_term_renderer_test;
             }
+        }
+        mod embed {
+            mod domain_filtering_adapter_test;
+            mod embed_parser_test;
+            mod embed_processor_test;
+            mod embed_renderer_test;
+            mod embed_test;
+            mod fake_adapter;
         }
         mod heading_permalink {
             mod heading_permalink_processor_test;
