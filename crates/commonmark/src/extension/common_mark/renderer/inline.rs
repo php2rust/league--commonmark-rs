@@ -132,8 +132,7 @@ xml_tag!(HtmlInlineRenderer, "html_inline");
 
 /// The URL and title of a link or image node.
 fn web_resource(node: &Node) -> (String, Option<String>) {
-    node.downcast::<Link>()
-        .map_or_default(|link| (link.url.clone(), link.get_title().map(str::to_owned)))
+    Link::of(node).map_or_default(|link| (link.url.clone(), link.get_title().map(str::to_owned)))
 }
 
 /// `! $this->config->get('allow_unsafe_links') &&
