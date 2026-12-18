@@ -35,6 +35,9 @@ mod functional {
             mod common_mark_core_extension_test;
             mod common_mark_xml_test;
         }
+        mod disallowed_raw_html {
+            mod disallowed_raw_html_extension_test;
+        }
         mod heading_permalink {
             mod heading_permalink_extension_test;
         }
@@ -71,6 +74,9 @@ mod unit {
     mod common_mark_converter_test;
     mod markdown_converter_test;
     mod extension {
+        mod disallowed_raw_html {
+            mod disallowed_raw_html_renderer_test;
+        }
         mod heading_permalink {
             mod heading_permalink_processor_test;
         }

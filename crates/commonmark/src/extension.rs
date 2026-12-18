@@ -4,6 +4,7 @@
 
 pub mod attributes;
 pub mod common_mark;
+pub mod disallowed_raw_html;
 pub mod heading_permalink;
 pub mod highlight;
 pub mod smart_punct;
