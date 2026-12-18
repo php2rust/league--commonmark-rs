@@ -4,6 +4,8 @@
 
 use std::fmt;
 
+use php_value::Value;
+
 use crate::node::Node;
 
 /// `RenderedContent`.
@@ -11,6 +13,9 @@ use crate::node::Node;
 pub struct RenderedContent {
     document: Node,
     content: String,
+    /// The front matter of a `RenderedContentWithFrontMatter` (the
+    /// `FrontMatter` extension's subclass); `None` for a `RenderedContent`.
+    front_matter: Option<Value>,
 }
 
 impl RenderedContent {
@@ -19,7 +24,27 @@ impl RenderedContent {
         Self {
             document,
             content: content.into(),
+            front_matter: None,
         }
+    }
+
+    /// `new RenderedContentWithFrontMatter($document, $content,
+    /// $frontMatter)`, as the extension's type wraps it.
+    pub(crate) fn with_front_matter(
+        document: Node,
+        content: impl Into<String>,
+        front_matter: Value,
+    ) -> Self {
+        Self {
+            document,
+            content: content.into(),
+            front_matter: Some(front_matter),
+        }
+    }
+
+    /// The front matter of a `RenderedContentWithFrontMatter`.
+    pub(crate) const fn front_matter(&self) -> Option<&Value> {
+        self.front_matter.as_ref()
     }
 
     /// `getDocument()`.

@@ -5,7 +5,7 @@
 //! `int()`, `bool()`, `array()`, `null()`, `arrayOf()`, `listOf()`),
 //! `Expect::anyOf()`, `Expect::structure()`, with `default()`,
 //! `required()`, `nullable()`, `min()`, `max()`, `deprecated()`,
-//! `mergeDefaults()` and `assert()` (on a type), and the `Processor` that
+//! `mergeDefaults()`, `before()` and `assert()`, and the `Processor` that
 //! validates a value against them. The messages are nette's.
 //!
 //! nette/schema is not a separate port: league/config only builds its
@@ -30,24 +30,20 @@ pub enum Schema {
     Structure(Structure),
 }
 
+/// A `before()` handler: the value before it is normalized.
+pub type BeforeFn = fn(Value) -> Value;
+
+/// An `assert()` handler: whether the completed value is valid.
+pub type AssertFn = fn(&Value) -> bool;
+
 /// What is common to all schemas (`Elements\Base`).
 #[derive(Debug, Clone, Default)]
 struct Base {
     required: bool,
     default: Value,
     deprecated: Option<String>,
-    asserts: Vec<Assertion>,
-}
-
-/// A handler of `assert($handler, $description)`: a function, as the
-/// assertions the bundled extensions add capture nothing.
-pub type AssertHandler = fn(&Value) -> bool;
-
-/// An `assert()` of a schema.
-#[derive(Debug, Clone)]
-struct Assertion {
-    handler: AssertHandler,
-    description: Option<String>,
+    before: Option<BeforeFn>,
+    asserts: Vec<(AssertFn, Option<String>)>,
 }
 
 /// `Elements\Type`: a value of a type expression such as `int`,
@@ -181,6 +177,14 @@ impl Expect {
 }
 
 impl Schema {
+    const fn base(&self) -> &Base {
+        match self {
+            Self::Type(t) => &t.base,
+            Self::AnyOf(a) => &a.base,
+            Self::Structure(s) => &s.base,
+        }
+    }
+
     const fn base_mut(&mut self) -> &mut Base {
         match self {
             Self::Type(t) => &mut t.base,
@@ -266,14 +270,21 @@ impl Schema {
         self
     }
 
-    /// `assert($handler, $description)`: the value must pass `handler`
-    /// (checked on a type schema, after its other checks).
+    /// `before($handler)`: `handler` changes the value before it is
+    /// normalized.
     #[must_use]
-    pub fn assert(mut self, handler: AssertHandler, description: Option<&str>) -> Self {
-        self.base_mut().asserts.push(Assertion {
-            handler,
-            description: description.map(str::to_owned),
-        });
+    pub fn before(mut self, handler: BeforeFn) -> Self {
+        self.base_mut().before = Some(handler);
+        self
+    }
+
+    /// `assert($handler, $description)`: the completed value must pass
+    /// `handler`.
+    #[must_use]
+    pub fn assert(mut self, handler: AssertFn, description: Option<&str>) -> Self {
+        self.base_mut()
+            .asserts
+            .push((handler, description.map(str::to_owned)));
         self
     }
 
@@ -287,6 +298,10 @@ impl Schema {
     }
 
     fn normalize(&self, value: Value, context: &mut Context) -> Value {
+        let value = match self.base().before {
+            Some(before) => before(value),
+            None => value,
+        };
         match self {
             Self::Type(t) => match value {
                 Value::Array(array) => match &t.items {
@@ -322,6 +337,17 @@ impl Schema {
     }
 
     fn complete(&self, value: Value, context: &mut Context) -> Value {
+        let errors = context.errors.len();
+        let value = self.complete_value(value, context);
+        if context.errors.len() == errors {
+            self.base()
+                .run_asserts(value, matches!(self, Self::Structure(_)), context)
+        } else {
+            value
+        }
+    }
+
+    fn complete_value(&self, value: Value, context: &mut Context) -> Value {
         match self {
             Self::Type(t) => t.complete(value, context),
             Self::AnyOf(a) => {
@@ -345,7 +371,13 @@ impl Schema {
                 // completed empty structure (without the deprecation).
                 let mut quiet = s.clone();
                 quiet.base.deprecated = None;
-                quiet.complete(Value::Array(PhpArray::new()), context)
+                let errors = context.errors.len();
+                let value = quiet.complete(Value::Array(PhpArray::new()), context);
+                if context.errors.len() == errors {
+                    s.base.run_asserts(value, true, context)
+                } else {
+                    value
+                }
             }
             Self::Type(TypeSchema { base, .. }) | Self::AnyOf(AnyOf { base, .. }) => {
                 if base.required {
@@ -359,44 +391,37 @@ impl Schema {
 }
 
 impl Base {
-    fn deprecation(&self, context: &mut Context) {
-        if let Some(message) = &self.deprecated {
-            context.add_warning(message, Vars::default());
-        }
-    }
-}
-
-impl Base {
-    /// The transforms `assert()` adds (`doTransform()`): the first that
-    /// fails adds its error.
-    fn check_asserts(&self, value: &Value, context: &mut Context) {
-        for (i, assertion) in self.asserts.iter().enumerate() {
-            if (assertion.handler)(value) {
+    /// The `assert()` transforms: the first failing one adds an error and
+    /// the value becomes `null`. A structure's value is a `stdClass` by
+    /// then (nette casts it before the transforms).
+    fn run_asserts(&self, value: Value, is_structure: bool, context: &mut Context) -> Value {
+        for (i, (handler, description)) in self.asserts.iter().enumerate() {
+            if handler(&value) {
                 continue;
             }
-            let (message, assertion) = assertion.description.as_ref().map_or_else(
-                || {
-                    (
-                        "Failed assertion %assertion% for %label% %path% with value %value%.",
-                        format!("#{i}"),
-                    )
-                },
-                |description| {
-                    (
-                        "Failed assertion '%assertion%' for %label% %path% with value %value%.",
-                        description.clone(),
-                    )
-                },
-            );
+            let expected = description.clone().unwrap_or_else(|| format!("#{i}"));
+            let message = if description.is_some() {
+                "Failed assertion '%assertion%' for %label% %path% with value %value%."
+            } else {
+                "Failed assertion %assertion% for %label% %path% with value %value%."
+            };
             context.add_error(
                 message,
                 Vars {
-                    value: Some(value.clone()),
-                    assertion: Some(assertion),
+                    value_text: is_structure.then(|| "object stdClass".to_owned()),
+                    value: Some(value),
+                    assertion: Some(expected),
                     ..Vars::default()
                 },
             );
-            return;
+            return Value::Null;
+        }
+        value
+    }
+
+    fn deprecation(&self, context: &mut Context) {
+        if let Some(message) = &self.deprecated {
+            context.add_warning(message, Vars::default());
         }
     }
 }
@@ -443,9 +468,6 @@ impl TypeSchema {
         }
         if context.errors.len() == errors && self.merge && !matches!(value, Value::Null) {
             value = merge(value, self.base.default.clone());
-        }
-        if context.errors.len() == errors {
-            self.base.check_asserts(&value, context);
         }
         if context.errors.len() == errors {
             value
@@ -641,10 +663,11 @@ fn is(value: &Value, expected: &str) -> bool {
             }
             "number" => matches!(value, Value::Int(_) | Value::Float(_)),
             "mixed" => true,
-            // is_callable(): a closure or an invokable object (a callable
-            // string or array is not a value of this port).
-            "callable" => matches!(value, Value::Object(o) if o.class() == "Closure"
-                || o.methods().iter().any(|m| m.eq_ignore_ascii_case("__invoke"))),
+            // `is_callable()` of an object: a `Closure`, or an object with
+            // `__invoke()` (which its `instanceof` check reports).
+            "callable" => {
+                matches!(value, Value::Object(o) if o.class() == "Closure" || o.instance_of("__invoke"))
+            }
             class => {
                 matches!(value, Value::Object(o) if o.class() == class || o.instance_of(class))
             }
@@ -816,10 +839,12 @@ fn truncate(s: &str, max_len: usize, append: &str) -> String {
 #[derive(Debug, Clone, Default)]
 struct Vars {
     value: Option<Value>,
+    /// The value as `%value%` shows it, where it is not a PHP value here.
+    value_text: Option<String>,
+    assertion: Option<String>,
     expected: Option<String>,
     hint: Option<String>,
     length: Option<usize>,
-    assertion: Option<String>,
 }
 
 /// `Nette\Schema\Message`.
@@ -837,7 +862,11 @@ impl Message {
         let label = if self.is_key { "key of item" } else { "item" };
         let path =
             (!self.path.is_empty()).then(|| format!("'{}'", self.path.join("\u{a0}›\u{a0}")));
-        let value = format_value(self.vars.value.as_ref().unwrap_or(&Value::Null));
+        let value = self
+            .vars
+            .value_text
+            .clone()
+            .unwrap_or_else(|| format_value(self.vars.value.as_ref().unwrap_or(&Value::Null)));
         let mut out = String::new();
         let mut rest = self.text.as_str();
         // preg_replace_callback('~( ?)%(\w+)%~', ...)
@@ -861,8 +890,8 @@ impl Message {
                 "value" => Some(Some(value.clone())),
                 "expected" => self.vars.expected.clone().map(Some),
                 "hint" => Some(self.vars.hint.clone()),
-                "length" => self.vars.length.map(|l| Some(l.to_string())),
                 "assertion" => self.vars.assertion.clone().map(Some),
+                "length" => self.vars.length.map(|l| Some(l.to_string())),
                 _ => None,
             };
             out.push_str(before);

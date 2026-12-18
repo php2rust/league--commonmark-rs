@@ -24,6 +24,14 @@ pub enum Error {
     ParserLogic(String),
     /// `League\CommonMark\Renderer\NoMatchingRendererException`.
     NoMatchingRenderer(String),
+    /// `League\CommonMark\Extension\FrontMatter\Exception\InvalidFrontMatterException`:
+    /// the message and the exception it wraps.
+    InvalidFrontMatter {
+        /// The message.
+        message: String,
+        /// `getPrevious()`.
+        previous: Option<Box<Self>>,
+    },
     /// `Dflydev\DotAccessData\Exception\DataException`.
     Data(String),
     /// `Dflydev\DotAccessData\Exception\InvalidPathException`.
@@ -38,6 +46,14 @@ pub enum Error {
     },
     /// `League\Config\Exception\InvalidConfigurationException`.
     InvalidConfiguration(String),
+    /// `League\Config\Exception\InvalidConfigurationException` with the
+    /// exception that caused it.
+    InvalidConfigurationCausedBy {
+        /// The message.
+        message: String,
+        /// `getPrevious()`.
+        previous: Box<Self>,
+    },
     /// `League\Config\Exception\UnknownOptionException`: the path and the
     /// message.
     UnknownOption {
@@ -84,10 +100,13 @@ impl Error {
             Self::NoMatchingRenderer(_) => {
                 "League\\CommonMark\\Renderer\\NoMatchingRendererException"
             }
+            Self::InvalidFrontMatter { .. } => {
+                "League\\CommonMark\\Extension\\FrontMatter\\Exception\\InvalidFrontMatterException"
+            }
             Self::Data(_) => "Dflydev\\DotAccessData\\Exception\\DataException",
             Self::InvalidPath(_) => "Dflydev\\DotAccessData\\Exception\\InvalidPathException",
             Self::MissingPath { .. } => "Dflydev\\DotAccessData\\Exception\\MissingPathException",
-            Self::InvalidConfiguration(_) => {
+            Self::InvalidConfiguration(_) | Self::InvalidConfigurationCausedBy { .. } => {
                 "League\\Config\\Exception\\InvalidConfigurationException"
             }
             Self::UnknownOption { .. } => "League\\Config\\Exception\\UnknownOptionException",
@@ -111,9 +130,20 @@ impl Error {
             | Self::InvalidPath(m)
             | Self::InvalidConfiguration(m) => m,
             Self::MissingPath { message, .. }
+            | Self::InvalidConfigurationCausedBy { message, .. }
+            | Self::InvalidFrontMatter { message, .. }
             | Self::Validation { message, .. }
             | Self::UnknownOption { message, .. }
             | Self::Php { message, .. } => message,
+        }
+    }
+
+    /// `getPrevious()`: the exception that caused this one.
+    pub fn get_previous(&self) -> Option<&Self> {
+        match self {
+            Self::InvalidConfigurationCausedBy { previous, .. } => Some(previous),
+            Self::InvalidFrontMatter { previous, .. } => previous.as_deref(),
+            _ => None,
         }
     }
 
@@ -137,6 +167,7 @@ impl Error {
             "League\\Config\\Exception\\ConfigurationExceptionInterface" => matches!(
                 self,
                 Self::InvalidConfiguration(_)
+                    | Self::InvalidConfigurationCausedBy { .. }
                     | Self::UnknownOption { .. }
                     | Self::Validation { .. }
             ),
@@ -147,7 +178,9 @@ impl Error {
             | "UnexpectedValueException" => {
                 matches!(
                     self,
-                    Self::InvalidConfiguration(_) | Self::Validation { .. }
+                    Self::InvalidConfiguration(_)
+                        | Self::InvalidConfigurationCausedBy { .. }
+                        | Self::Validation { .. }
                 )
             }
             "LogicException" => matches!(self, Self::Logic(_) | Self::AlreadyInitialized(_)),
@@ -158,10 +191,12 @@ impl Error {
                     | Self::UnexpectedEncoding(_)
                     | Self::ParserLogic(_)
                     | Self::NoMatchingRenderer(_)
+                    | Self::InvalidFrontMatter { .. }
                     | Self::Data(_)
                     | Self::InvalidPath(_)
                     | Self::MissingPath { .. }
                     | Self::InvalidConfiguration(_)
+                    | Self::InvalidConfigurationCausedBy { .. }
                     | Self::Validation { .. }
             ),
             _ => false,

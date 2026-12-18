@@ -1,7 +1,7 @@
 # Spec test data
 
-Copied unchanged for the spec tests (`tests/functional/spec_test.rs` and
-the regression tests), as league/commonmark's tests read them from its
+Copied unchanged for the spec tests (`tests/functional/spec_test.rs`,
+the regression tests and the GFM extension test), as league/commonmark's tests read them from its
 `vendor/` directory:
 
 | File | Source | Licence |
@@ -10,3 +10,4 @@ the regression tests), as league/commonmark's tests read them from its
 | `commonmark.js-regression.txt` | commonmark/commonmark.js 0.31.1, `test/regression.txt` | BSD 2-Clause, see `LICENSE-commonmark.js` |
 | `cmark-regression.txt` | commonmark/cmark 0.31.1 (bb3678d7a73cb02d35c8876ecd097072636200a8), `test/regression.txt` | BSD 2-Clause, see `COPYING-cmark` |
 | `commonmark.js-smart_punct.txt` | commonmark/commonmark.js 0.31.1, `test/smart_punct.txt` | BSD 2-Clause, see `LICENSE-commonmark.js` |
+| `gfm-spec.txt` | github/cmark-gfm 0.29.0.gfm.13 (587a12bb54d95ac37241377e6ddc93ea0e45439b), `test/spec.txt` (league/commonmark's `github/gfm` 0.29.0 package): the GitHub Flavored Markdown Spec 0.29 | CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) |

@@ -32,33 +32,73 @@ mod league_config {
 mod functional {
     mod extension {
         mod attributes {
+            mod attribute_name_case_test;
             mod local_data_test;
             mod obfuscated_attribute_name_test;
+        }
+        mod autolink {
+            mod autolink_xml_test;
+            mod email_autolink_parser_test;
+            mod url_autolink_parser_test;
         }
         mod common_mark {
             mod common_mark_core_extension_test;
             mod common_mark_xml_test;
         }
+        mod default_attributes {
+            mod attribute_callbacks;
+            mod default_attributes_configuration_test;
+            mod default_attributes_extension_test;
+        }
         mod description_list {
             mod description_list_regression_test;
             mod description_list_spec_test;
         }
+        mod disallowed_raw_html {
+            mod disallowed_raw_html_extension_test;
+        }
         mod embed {
             mod embed_extension_test;
+        }
+        mod external_link {
+            mod external_link_extension_test;
+        }
+        mod footnote;
+        mod github_flavored_markdown_extension_test;
+        mod front_matter_extension {
+            mod front_matter_extension_test;
         }
         mod heading_permalink {
             mod heading_permalink_extension_test;
         }
+        mod highlight {
+            mod highlight_extension_test;
+            mod highlight_xml_test;
+        }
+        mod inlines_only {
+            mod inlines_only_functional_test;
+        }
         mod mention {
             mod mention_extension_test;
             mod mention_parser_test;
+        }
+        mod normalize_headings {
+            mod normalize_headings_extension_test;
         }
         mod smart_punct {
             mod smart_punct_functional_test;
             mod smart_punct_with_other_parsers_test;
             mod smart_punct_xml_test;
         }
+        mod strikethrough {
+            mod strikethrough_extension_test;
+            mod strikethrough_xml_test;
+        }
         mod table;
+        mod table_of_contents;
+        mod task_list {
+            mod task_list_xml_test;
+        }
     }
     mod cmark_regression_test;
     mod common_mark_js_regression_test;
@@ -78,6 +118,7 @@ mod functional {
 /// league/commonmark unit tests.
 mod unit {
     mod common_mark_converter_test;
+    mod github_flavored_markdown_converter_test;
     mod markdown_converter_test;
     mod extension {
         mod attributes {
@@ -98,6 +139,9 @@ mod unit {
                 mod description_term_renderer_test;
             }
         }
+        mod disallowed_raw_html {
+            mod disallowed_raw_html_renderer_test;
+        }
         mod embed {
             mod domain_filtering_adapter_test;
             mod embed_parser_test;
@@ -106,8 +150,36 @@ mod unit {
             mod embed_test;
             mod fake_adapter;
         }
+        mod external_link {
+            mod external_link_processor_test;
+        }
+        mod footnote {
+            mod parser {
+                mod footnote_start_parser_test;
+            }
+            mod renderer;
+        }
+        mod front_matter {
+            mod data {
+                mod symfony_yaml_front_matter_parser_test;
+            }
+            mod exception {
+                mod invalid_front_matter_exception_test;
+            }
+            mod front_matter_parser_test;
+            mod input {
+                mod markdown_input_with_front_matter_test;
+            }
+            mod output {
+                mod rendered_content_with_front_matter_test;
+            }
+        }
         mod heading_permalink {
             mod heading_permalink_processor_test;
+        }
+        mod highlight {
+            mod mark_renderer_test;
+            mod mark_test;
         }
         mod mention {
             mod generator {
@@ -116,11 +188,18 @@ mod unit {
             }
             mod mention_test;
         }
+        mod normalize_headings {
+            mod normalize_headings_processor_test;
+        }
         mod smart_punct {
             mod dash_parser_test;
             mod quote_processor_test;
             mod replace_unpaired_quotes_listener_test;
             mod smart_punct_extension_test;
+        }
+        mod strikethrough {
+            mod strikethrough_renderer_test;
+            mod strikethrough_test;
         }
         mod table {
             mod table_cell_renderer_test;
@@ -129,6 +208,11 @@ mod unit {
             mod table_row_renderer_test;
             mod table_section_renderer_test;
             mod table_section_test;
+        }
+        mod task_list {
+            mod task_list_extension_test;
+            mod task_list_item_marker_renderer_test;
+            mod task_list_item_marker_test;
         }
         mod common_mark {
             mod node {

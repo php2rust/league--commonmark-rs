@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2024"
 license = "MIT AND BSD-3-Clause"
 publish = false
-description = "Port of league/commonmark: the CommonMark core, the Table and HeadingPermalink extensions and the extension API"
+description = "Port of league/commonmark: the CommonMark core, the bundled extensions (not the embed/embed adapter) and the extension API"
 autotests = false
 
 [lib]
@@ -14,14 +14,21 @@ name = "commonmark"
 name = "integration"
 path = "tests/main.rs"
 
+[features]
+# SymfonyYamlFrontMatterParser (symfony/yaml, optional upstream too).
+symfony-yaml = ["dep:symfony-yaml"]
+
 [dependencies]
 php-value = { workspace = true }
 php2rust-regex = { workspace = true }
 icu_casemap = { workspace = true }
 icu_locale_core = { workspace = true }
 icu_properties = { workspace = true }
+symfony-yaml = { workspace = true, optional = true }
 
 [dev-dependencies]
+# The FrontMatter tests use symfony/yaml, as upstream's do.
+php2rust-league-commonmark = { path = ".", features = ["symfony-yaml"] }
 rstest = { workspace = true }
 serde_json = { workspace = true }
 

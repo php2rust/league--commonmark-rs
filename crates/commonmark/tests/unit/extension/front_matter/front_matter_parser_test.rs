@@ -1,0 +1,164 @@
+//! Upstream: league/commonmark tests/unit/Extension/FrontMatter/FrontMatterParserTest.php
+
+#![expect(
+    clippy::disallowed_types,
+    reason = "the data parsers are shared like PHP objects, as the parser takes them"
+)]
+
+use std::rc::Rc;
+
+use commonmark::exception::Result;
+use commonmark::extension::front_matter::data::{
+    FrontMatterDataParserInterface, SymfonyYamlFrontMatterParser,
+};
+use commonmark::extension::front_matter::{
+    FrontMatterParser, FrontMatterParserInterface, FrontMatterProviderInterface,
+};
+use commonmark::util::preg;
+use php_value::{PhpArray, Value};
+
+use crate::support::json;
+
+fn symfony_parser() -> FrontMatterParser {
+    FrontMatterParser::new(Rc::new(SymfonyYamlFrontMatterParser))
+}
+
+#[test]
+fn testWithFrontMatter() {
+    let markdown = "---\ntitle: Hello World!\npublished: true\n---\nYay\n---";
+
+    let parser = symfony_parser();
+
+    let parsed_data = parser.parse(markdown).unwrap();
+
+    assert_eq!(
+        parsed_data.get_front_matter(),
+        json(r#"{"title": "Hello World!", "published": true}"#)
+    );
+    assert_eq!(parsed_data.get_content(), "Yay\n---");
+}
+
+#[test]
+fn testWithFrontMatterThatsJustAString() {
+    let markdown = "---\nHello World!\n---\nYay\n---";
+
+    let parser = symfony_parser();
+
+    let parsed_data = parser.parse(markdown).unwrap();
+
+    assert_eq!(parsed_data.get_front_matter(), Value::from("Hello World!"));
+    assert_eq!(parsed_data.get_content(), "Yay\n---");
+}
+
+#[test]
+fn testWithNoFrontMatter() {
+    let markdown = "# Hello World!\n\n---\nThis is not front matter\n---";
+
+    let parser = symfony_parser();
+
+    let parsed_data = parser.parse(markdown).unwrap();
+
+    assert!(parsed_data.get_front_matter().is_null());
+    assert_eq!(parsed_data.get_content(), markdown);
+}
+
+#[test]
+fn testWithInvalidFrontMatterDelimiters() {
+    let markdown = "---\nThis is a heading\n-----------------";
+
+    let parser = symfony_parser();
+
+    let parsed_data = parser.parse(markdown).unwrap();
+
+    assert!(parsed_data.get_front_matter().is_null());
+    assert_eq!(parsed_data.get_content(), markdown);
+}
+
+#[test]
+fn testWithVeryLargeFrontMatter() {
+    let value = "a".repeat(1_100_000);
+    let markdown = format!("---\ntitle: \"{value}\"\n---\n\nbody");
+
+    let parsed_data = symfony_parser().parse(&markdown).unwrap();
+
+    let mut expected = PhpArray::new();
+    expected.insert("title", Value::from(value.as_str()));
+    assert_eq!(parsed_data.get_front_matter(), Value::Array(expected));
+    assert_eq!(parsed_data.get_content(), "body");
+}
+
+/// The anonymous data parser of the test: the front matter as it is.
+#[derive(Debug)]
+struct VerbatimDataParser;
+
+impl FrontMatterDataParserInterface for VerbatimDataParser {
+    fn parse(&self, front_matter: &str) -> Result<Value> {
+        Ok(Value::from(front_matter))
+    }
+}
+
+/// `provideDelimiterEdgeCases()`.
+fn provide_delimiter_edge_cases() -> Vec<String> {
+    let newlines = ["\n", "\r\n", "\r", "\u{b}", "\u{c}"];
+    let mut cases = Vec::new();
+    for a in newlines {
+        for b in newlines {
+            cases.push(format!("---{a}a{b}---{a}body"));
+            cases.push(format!("---{a}{b}---{b}body"));
+            cases.push(format!("---{a}a{b}---"));
+        }
+
+        cases.push(format!("---{a}"));
+    }
+
+    cases.extend(
+        [
+            "---\n---\nbody",
+            "---\n\n---\nbody",
+            "---\r\n---\r\nbody",
+            "---\na\n----\nb\n---\n\n\nbody",
+            "---\na---\nb\n---\nbody",
+            "---\na\n---b\n---\nbody",
+            "--\na\n---\nbody",
+            "---a\nb\n---\nbody",
+            " ---\na\n---\nbody",
+            "---\na\n---",
+            "---",
+            "",
+            "---\nÅ---\nbody",
+        ]
+        .map(str::to_owned),
+    );
+    cases
+}
+
+/// The scanner must find the delimiters exactly where
+/// `/\A---\R.*?\R---\R/s` does.
+#[test]
+fn testDelimitersAreFoundWhereTheOriginalRegexFoundThem() {
+    for markdown in provide_delimiter_edge_cases() {
+        let matched = preg::captures("/\\A---\\R.*?\\R---\\R/s", &markdown)
+            .unwrap()
+            .and_then(|matches| matches.into_iter().next().flatten());
+        let (expected_front_matter, expected_content) = matched.map_or_else(
+            || (Value::Null, markdown.clone()),
+            |matched| {
+                (
+                    Value::from(preg::replace("/---\\R$/", "", &matched).unwrap()),
+                    preg::replace("/\\A\\R+/", "", &markdown[matched.len()..]).unwrap(),
+                )
+            },
+        );
+
+        let parsed_data = FrontMatterParser::new(Rc::new(VerbatimDataParser))
+            .parse(&markdown)
+            .unwrap();
+
+        assert_eq!(
+            parsed_data.get_front_matter(),
+            expected_front_matter,
+            "{markdown:?}"
+        );
+        assert_eq!(parsed_data.get_content(), expected_content, "{markdown:?}");
+    }
+}

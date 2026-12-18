@@ -1,14 +1,10 @@
 //! Upstream: league/commonmark tests/functional/Extension/Attributes/LocalDataTest.php
-//!
-//! Upstream's environment has the `GithubFlavoredMarkdownExtension`, which
-//! is not ported yet; of its extensions the fixtures only use tables, so
-//! the `TableExtension` stands in for it.
 
 use commonmark::converter::MarkdownConverter;
 use commonmark::environment::Environment;
 use commonmark::extension::attributes::AttributesExtension;
 use commonmark::extension::common_mark::CommonMarkCoreExtension;
-use commonmark::extension::table::TableExtension;
+use commonmark::extension::github_flavored_markdown::GithubFlavoredMarkdownExtension;
 use commonmark::share;
 
 use crate::functional::extension::table::{local_data, strip_front_matter};
@@ -33,7 +29,7 @@ fn testWithLocalData() {
         environment
             .add_extension(share(CommonMarkCoreExtension))
             .unwrap();
-        environment.add_extension(share(TableExtension)).unwrap();
+        environment.add_extension(share(GithubFlavoredMarkdownExtension)).unwrap();
         environment
             .add_extension(share(AttributesExtension))
             .unwrap();

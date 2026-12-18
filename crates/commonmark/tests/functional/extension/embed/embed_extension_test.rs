@@ -1,12 +1,9 @@
 //! Upstream: league/commonmark tests/functional/Extension/Embed/EmbedExtensionTest.php
-//!
-//! The `embeds-with-autolinks-enabled` fixture needs the Autolink
-//! extension, which is not ported yet, so it is skipped, and this test
-//! does not claim `testWithLocalData` (its parity row stays pending).
 
 use commonmark::converter::MarkdownConverter;
 use commonmark::environment::Environment;
 use commonmark::exception::Result;
+use commonmark::extension::autolink::AutolinkExtension;
 use commonmark::extension::common_mark::CommonMarkCoreExtension;
 use commonmark::extension::embed::{
     Embed, EmbedAdapterInterface, EmbedAdapterObject, EmbedExtension,
@@ -47,6 +44,7 @@ fn front_matter(test_name: &str) -> &'static str {
         "disallowed_remove" => {
             r#"{"embed": {"allowed_domains": ["github.com"], "fallback": "remove"}}"#
         }
+        "embeds-with-autolinks-enabled" => r#"{"enable_autolinks": true}"#,
         _ => "{}",
     }
 }
@@ -63,24 +61,28 @@ fn create_converter(config: &str) -> MarkdownConverter {
     );
     config.insert("embed", Value::Array(embed));
 
+    let enable_autolink_extension = config
+        .remove(&"enable_autolinks".into())
+        .is_some_and(|enable| enable.is_truthy());
+
     let environment = Environment::new(&config).unwrap();
     environment
         .add_extension(share(CommonMarkCoreExtension))
         .unwrap();
     environment.add_extension(share(EmbedExtension)).unwrap();
 
+    if enable_autolink_extension {
+        environment.add_extension(share(AutolinkExtension)).unwrap();
+    }
+
     MarkdownConverter::new(environment)
 }
 
 #[test]
-fn with_local_data_except_autolinks() {
+fn testWithLocalData() {
     let tests = local_data("functional/extension/embed", ".html");
     assert_eq!(tests.len(), 5);
     for (test_name, input, html) in tests {
-        if test_name == "embeds-with-autolinks-enabled" {
-            continue;
-        }
-
         let (_, markdown) = strip_front_matter(&input);
         let actual_result = convert(&create_converter(front_matter(&test_name)), markdown);
 
