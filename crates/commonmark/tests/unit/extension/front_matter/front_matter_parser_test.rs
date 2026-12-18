@@ -1,5 +1,7 @@
 //! Upstream: league/commonmark tests/unit/Extension/FrontMatter/FrontMatterParserTest.php
 
+#![expect(clippy::disallowed_types, reason = "the data parsers are shared like PHP objects, as the parser takes them")]
+
 use std::rc::Rc;
 
 use commonmark::exception::Result;
@@ -132,15 +134,18 @@ fn provide_delimiter_edge_cases() -> Vec<String> {
 #[test]
 fn testDelimitersAreFoundWhereTheOriginalRegexFoundThem() {
     for markdown in provide_delimiter_edge_cases() {
-        let mut expected_front_matter = Value::Null;
-        let mut expected_content = markdown.clone();
-        if let Some(Some(matched)) = preg::captures("/\\A---\\R.*?\\R---\\R/s", &markdown)
+        let matched = preg::captures("/\\A---\\R.*?\\R---\\R/s", &markdown)
             .unwrap()
-            .and_then(|matches| matches.into_iter().next())
-        {
-            expected_front_matter = Value::from(preg::replace("/---\\R$/", "", &matched).unwrap());
-            expected_content = preg::replace("/\\A\\R+/", "", &markdown[matched.len()..]).unwrap();
-        }
+            .and_then(|matches| matches.into_iter().next().flatten());
+        let (expected_front_matter, expected_content) = matched.map_or_else(
+            || (Value::Null, markdown.clone()),
+            |matched| {
+                (
+                    Value::from(preg::replace("/---\\R$/", "", &matched).unwrap()),
+                    preg::replace("/\\A\\R+/", "", &markdown[matched.len()..]).unwrap(),
+                )
+            },
+        );
 
         let parsed_data = FrontMatterParser::new(Rc::new(VerbatimDataParser))
             .parse(&markdown)
