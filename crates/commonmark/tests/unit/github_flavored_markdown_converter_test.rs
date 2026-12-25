@@ -1,10 +1,10 @@
 //! Upstream: league/commonmark tests/unit/GithubFlavoredMarkdownConverterTest.php
 
-use commonmark::converter::GithubFlavoredMarkdownConverter;
-use commonmark::extension::common_mark::CommonMarkCoreExtension;
-use commonmark::extension::github_flavored_markdown::GithubFlavoredMarkdownExtension;
-use commonmark::util::html_filter;
-use php_value::{PhpArray, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_league_commonmark::converter::GithubFlavoredMarkdownConverter;
+use php2rs_league_commonmark::extension::common_mark::CommonMarkCoreExtension;
+use php2rs_league_commonmark::extension::github_flavored_markdown::GithubFlavoredMarkdownExtension;
+use php2rs_league_commonmark::util::html_filter;
 
 use crate::support::{assert_error, json_array};
 

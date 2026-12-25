@@ -6,7 +6,7 @@
 use std::fmt::Write as _;
 use std::str;
 
-use php_value::url::rawurlencode;
+use php2rs_compatibility_tools::value::url::rawurlencode;
 
 use crate::exception::{Error, Result};
 

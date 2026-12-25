@@ -1,16 +1,16 @@
 //! Upstream: league/commonmark tests/functional/Extension/Embed/EmbedExtensionTest.php
 
-use commonmark::converter::MarkdownConverter;
-use commonmark::environment::Environment;
-use commonmark::exception::Result;
-use commonmark::extension::autolink::AutolinkExtension;
-use commonmark::extension::common_mark::CommonMarkCoreExtension;
-use commonmark::extension::embed::{
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_league_commonmark::converter::MarkdownConverter;
+use php2rs_league_commonmark::environment::Environment;
+use php2rs_league_commonmark::exception::Result;
+use php2rs_league_commonmark::extension::autolink::AutolinkExtension;
+use php2rs_league_commonmark::extension::common_mark::CommonMarkCoreExtension;
+use php2rs_league_commonmark::extension::embed::{
     Embed, EmbedAdapterInterface, EmbedAdapterObject, EmbedExtension,
 };
-use commonmark::node::Node;
-use commonmark::share;
-use php_value::Value;
+use php2rs_league_commonmark::node::Node;
+use php2rs_league_commonmark::share;
 
 use crate::functional::extension::table::{local_data, strip_front_matter};
 use crate::support::{convert, json_array};
@@ -53,7 +53,7 @@ fn create_converter(config: &str) -> MarkdownConverter {
     let mut config = json_array(config);
     let mut embed = match config.get(&"embed".into()) {
         Some(Value::Array(embed)) => embed.clone(),
-        _ => php_value::PhpArray::new(),
+        _ => PhpArray::new(),
     };
     embed.insert(
         "adapter",

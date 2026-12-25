@@ -1,8 +1,8 @@
 //! Upstream: league/commonmark tests/unit/Normalizer/TextNormalizerTest.php
 
-use commonmark::normalizer::TextNormalizerInterface;
-use commonmark::normalizer::text_normalizer::TextNormalizer;
-use php_value::PhpArray;
+use php2rs_compatibility_tools::value::PhpArray;
+use php2rs_league_commonmark::normalizer::TextNormalizerInterface;
+use php2rs_league_commonmark::normalizer::text_normalizer::TextNormalizer;
 use rstest::rstest;
 
 #[rstest]

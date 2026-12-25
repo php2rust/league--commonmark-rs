@@ -1,12 +1,12 @@
 //! Upstream: league/commonmark tests/unit/Extension/CommonMark/Renderer/Block/HtmlBlockRendererTest.php
 
-use commonmark::environment::Aware;
-use commonmark::extension::common_mark::node::block::html_block::{
+use php2rs_league_commonmark::environment::Aware;
+use php2rs_league_commonmark::extension::common_mark::node::block::html_block::{
     HtmlBlock, TYPE_6_BLOCK_ELEMENT,
 };
-use commonmark::extension::common_mark::renderer::block::HtmlBlockRenderer;
-use commonmark::node::Node;
-use commonmark::renderer::NodeRendererInterface;
+use php2rs_league_commonmark::extension::common_mark::renderer::block::HtmlBlockRenderer;
+use php2rs_league_commonmark::node::Node;
+use php2rs_league_commonmark::renderer::NodeRendererInterface;
 
 use crate::support::assert_error;
 use crate::unit::renderer::fake_child_node_renderer::{

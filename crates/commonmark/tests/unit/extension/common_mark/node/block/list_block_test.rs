@@ -1,6 +1,8 @@
 //! Upstream: league/commonmark tests/unit/Extension/CommonMark/Node/Block/ListBlockTest.php
 
-use commonmark::extension::common_mark::node::block::{ListBlock, ListData, TYPE_ORDERED};
+use php2rs_league_commonmark::extension::common_mark::node::block::{
+    ListBlock, ListData, TYPE_ORDERED,
+};
 
 /// Stands in for `createMock(ListData::class)`: list data with values that
 /// no default has.

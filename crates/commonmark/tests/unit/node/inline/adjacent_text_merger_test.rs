@@ -1,8 +1,8 @@
 //! Upstream: league/commonmark tests/unit/Node/Inline/AdjacentTextMergerTest.php
 
-use commonmark::node::block::Paragraph;
-use commonmark::node::inline::{Newline, SOFTBREAK, Text};
-use commonmark::node::{Node, adjacent_text_merger};
+use php2rs_league_commonmark::node::block::Paragraph;
+use php2rs_league_commonmark::node::inline::{Newline, SOFTBREAK, Text};
+use php2rs_league_commonmark::node::{Node, adjacent_text_merger};
 
 /// The paragraph of both merge tests, and its first and fifth children.
 fn paragraph() -> (Node, Node, Node) {

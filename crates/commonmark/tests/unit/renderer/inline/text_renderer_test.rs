@@ -1,8 +1,8 @@
 //! Upstream: league/commonmark tests/unit/Renderer/Inline/TextRendererTest.php
 
-use commonmark::node::inline::Text;
-use commonmark::renderer::NodeRendererInterface;
-use commonmark::renderer::inline::TextRenderer;
+use php2rs_league_commonmark::node::inline::Text;
+use php2rs_league_commonmark::renderer::NodeRendererInterface;
+use php2rs_league_commonmark::renderer::inline::TextRenderer;
 
 use crate::support::assert_error;
 use crate::unit::renderer::fake_child_node_renderer::{

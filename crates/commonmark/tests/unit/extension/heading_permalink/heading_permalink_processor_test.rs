@@ -1,18 +1,18 @@
 //! Upstream: league/commonmark tests/unit/Extension/HeadingPermalink/HeadingPermalinkProcessorTest.php
 
-use commonmark::environment::{Environment, EnvironmentRef};
-use commonmark::event::DocumentParsedEvent;
-use commonmark::extension::common_mark::node::block::Heading;
-use commonmark::extension::heading_permalink::{
+use php2rs_compatibility_tools::value::object::Closure;
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_league_commonmark::environment::{Environment, EnvironmentRef};
+use php2rs_league_commonmark::event::DocumentParsedEvent;
+use php2rs_league_commonmark::extension::common_mark::node::block::Heading;
+use php2rs_league_commonmark::extension::heading_permalink::{
     HeadingPermalink, HeadingPermalinkExtension, HeadingPermalinkProcessor,
 };
-use commonmark::node::Node;
-use commonmark::node::block::Document;
-use commonmark::node::inline::Text;
-use commonmark::normalizer::{NormalizerObject, TextNormalizerInterface};
-use commonmark::share;
-use php_value::object::Closure;
-use php_value::{PhpArray, Value};
+use php2rs_league_commonmark::node::Node;
+use php2rs_league_commonmark::node::block::Document;
+use php2rs_league_commonmark::node::inline::Text;
+use php2rs_league_commonmark::normalizer::{NormalizerObject, TextNormalizerInterface};
+use php2rs_league_commonmark::share;
 
 use crate::support::{json, json_array};
 

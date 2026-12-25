@@ -2,7 +2,7 @@
 //!
 //! Upstream: league/commonmark src/Extension/CommonMark/Node/Block/HtmlBlock.php
 
-use php_value::Value;
+use php2rs_compatibility_tools::value::Value;
 
 use crate::node::{ABSTRACT_BLOCK, NodeValue, RAW_MARKUP_CONTAINER_INTERFACE};
 

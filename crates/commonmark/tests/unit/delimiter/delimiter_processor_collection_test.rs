@@ -1,10 +1,12 @@
 //! Upstream: league/commonmark tests/unit/Delimiter/DelimiterProcessorCollectionTest.php
 
-use commonmark::delimiter::processor::SharedDelimiterProcessor;
-use commonmark::delimiter::{Delimiter, DelimiterProcessorCollection, DelimiterProcessorInterface};
-use commonmark::environment::Aware;
-use commonmark::exception::Result;
-use commonmark::node::Node;
+use php2rs_league_commonmark::delimiter::processor::SharedDelimiterProcessor;
+use php2rs_league_commonmark::delimiter::{
+    Delimiter, DelimiterProcessorCollection, DelimiterProcessorInterface,
+};
+use php2rs_league_commonmark::environment::Aware;
+use php2rs_league_commonmark::exception::Result;
+use php2rs_league_commonmark::node::Node;
 
 use crate::support::assert_error;
 
@@ -41,7 +43,7 @@ impl DelimiterProcessorInterface for StubProcessor {
 }
 
 fn stub(opening: &'static str, closing: &'static str) -> SharedDelimiterProcessor {
-    commonmark::share(StubProcessor { opening, closing })
+    php2rs_league_commonmark::share(StubProcessor { opening, closing })
 }
 
 #[test]

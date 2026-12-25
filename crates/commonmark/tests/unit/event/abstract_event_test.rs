@@ -1,6 +1,6 @@
 //! Upstream: league/commonmark tests/unit/Event/AbstractEventTest.php
 
-use commonmark::event::Propagation;
+use php2rs_league_commonmark::event::Propagation;
 
 /// `AbstractEvent`'s propagation flag (upstream's `FakeEvent` adds
 /// nothing to it).

@@ -2,7 +2,7 @@
 //!
 //! Upstream: league/commonmark src/Extension/CommonMark/Renderer/Block/BlockQuoteRenderer.php src/Extension/CommonMark/Renderer/Block/FencedCodeRenderer.php src/Extension/CommonMark/Renderer/Block/HeadingRenderer.php src/Extension/CommonMark/Renderer/Block/HtmlBlockRenderer.php src/Extension/CommonMark/Renderer/Block/IndentedCodeRenderer.php src/Extension/CommonMark/Renderer/Block/ListBlockRenderer.php src/Extension/CommonMark/Renderer/Block/ListItemRenderer.php src/Extension/CommonMark/Renderer/Block/ThematicBreakRenderer.php
 
-use php_value::{Key, PhpArray, Value, ops};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value, ops};
 
 use crate::config::ReadOnlyConfiguration;
 use crate::environment::Aware;

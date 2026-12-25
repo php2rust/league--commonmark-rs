@@ -13,7 +13,7 @@ pub mod newline_parser;
 use std::fmt;
 use std::rc::Rc;
 
-use php2rust_regex::preg_quote;
+use php2rs_compatibility_tools::regex::preg_quote;
 
 use super::inline_parser_context::InlineParserContext;
 use crate::environment::Aware;

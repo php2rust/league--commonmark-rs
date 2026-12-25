@@ -1,6 +1,6 @@
 //! Upstream: league/commonmark tests/unit/Util/UrlEncoderTest.php
 
-use commonmark::util::url_encoder;
+use php2rs_league_commonmark::util::url_encoder;
 use rstest::rstest;
 
 use crate::support::assert_error;

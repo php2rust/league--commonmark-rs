@@ -19,11 +19,14 @@ they are not intended to be installed in an existing PHP application as
 package substitutes. Supported behavior is limited to each project's
 documented scope.
 
-An unofficial Rust port of [league/commonmark](https://github.com/thephpleague/commonmark),
-in progress: the CommonMark core, the Table and HeadingPermalink extensions and
-the extension API (block and inline parsers, renderers, events) that
-symfony--ux-rs's ux-toolkit crate uses. The upstream revisions are recorded in
-`parity/packages.tsv`; the current scope is in the [crate README](crates/commonmark/README.md).
+An unofficial Rust port of [league/commonmark](https://github.com/thephpleague/commonmark)
+2.11.5: the CommonMark core, all bundled extensions and the extension API
+(block and inline parsers, renderers, events). The crate is
+`php2rs-league-commonmark` in `crates/commonmark`; `old-names/` has its old
+name, for repositories that still use it. The upstream revisions are recorded
+in `parity/packages.tsv`, the scope is in the
+[crate README](crates/commonmark/README.md), and the known differences from
+PHP are in [docs/differences.md](docs/differences.md).
 
 Existing Rust Markdown crates (comrak, pulldown-cmark, markdown-rs) were
 checked first: none has league/commonmark's extension API (custom block start
@@ -40,8 +43,7 @@ python scripts/port_check.py
 ```
 
 It runs `cargo +nightly fmt --check` (rustfmt.toml has nightly-only options),
-clippy with `-D warnings` (the workspace has no optional features, so
-this covers `--all-features`), `cargo test --workspace --all-features`,
+clippy with `-D warnings` (with `--all-features`), `cargo test --workspace --all-features`,
 the script tests and the sources, parity and classes checks.
 It reuses `dev_check.py full`, which runs the same with
 the pinned toolchain's `cargo fmt`. Every check runs even after a

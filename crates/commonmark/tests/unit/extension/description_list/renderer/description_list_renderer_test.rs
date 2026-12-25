@@ -1,9 +1,9 @@
 //! Upstream: league/commonmark tests/unit/Extension/DescriptionList/Renderer/DescriptionListRendererTest.php
 
-use commonmark::extension::description_list::{
+use php2rs_league_commonmark::extension::description_list::{
     Description, DescriptionList, DescriptionListRenderer, DescriptionTerm,
 };
-use commonmark::renderer::NodeRendererInterface;
+use php2rs_league_commonmark::renderer::NodeRendererInterface;
 
 use crate::support::assert_error;
 use crate::unit::renderer::fake_child_node_renderer::{

@@ -1,6 +1,6 @@
 //! Upstream: league/commonmark tests/functional/Extension/CommonMark/CommonMarkCoreExtensionTest.php
 
-use commonmark::converter::CommonMarkConverter;
+use php2rs_league_commonmark::converter::CommonMarkConverter;
 use rstest::rstest;
 
 use crate::support::json_array;

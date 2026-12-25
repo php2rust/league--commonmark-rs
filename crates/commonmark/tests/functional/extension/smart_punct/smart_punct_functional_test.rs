@@ -1,12 +1,12 @@
 //! Upstream: league/commonmark tests/functional/Extension/SmartPunct/SmartPunctFunctionalTest.php
 
-use commonmark::converter::MarkdownConverter;
-use commonmark::environment::Environment;
-use commonmark::extension::common_mark::CommonMarkCoreExtension;
-use commonmark::extension::smart_punct::SmartPunctExtension;
-use commonmark::share;
-use commonmark::util::spec_reader;
-use php_value::PhpArray;
+use php2rs_compatibility_tools::value::PhpArray;
+use php2rs_league_commonmark::converter::MarkdownConverter;
+use php2rs_league_commonmark::environment::Environment;
+use php2rs_league_commonmark::extension::common_mark::CommonMarkCoreExtension;
+use php2rs_league_commonmark::extension::smart_punct::SmartPunctExtension;
+use php2rs_league_commonmark::share;
+use php2rs_league_commonmark::util::spec_reader;
 
 use crate::support::{convert, data_path};
 

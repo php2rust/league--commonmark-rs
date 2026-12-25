@@ -10,7 +10,8 @@
 use std::cell::Cell;
 use std::rc::Rc;
 
-use php_value::{PhpArray, Value, ops};
+use php2rs_compatibility_tools::regex;
+use php2rs_compatibility_tools::value::{PhpArray, Value, ops};
 
 use crate::config::{Configuration, Expect};
 use crate::environment::{Aware, Environment, ExtensionInterface};
@@ -267,7 +268,7 @@ impl UrlAutolinkParser {
         let quoted: Vec<String> = protocols
             .iter()
             .map(|protocol| {
-                let quoted = php2rust_regex::preg_quote(protocol.as_bytes(), Some(b'~'));
+                let quoted = regex::preg_quote(protocol.as_bytes(), Some(b'~'));
                 String::from_utf8_lossy(&quoted).into_owned()
             })
             .collect();
@@ -471,7 +472,7 @@ impl InlineParserInterface for UrlAutolinkParser {
             return Ok(false);
         }
 
-        // The remainder is borrowed: php2rust_regex anchors "A" at the start of the subject rather than at the
+        // The remainder is borrowed: php2rs_compatibility_tools::regex anchors "A" at the start of the subject rather than at the
         // offset (no copy, and the regexes have no lookbehind).
         let rest = cursor
             .get_line()

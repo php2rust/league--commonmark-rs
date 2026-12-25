@@ -1,12 +1,12 @@
 //! Upstream: league/commonmark tests/unit/Extension/CommonMark/Renderer/Block/ListBlockRendererTest.php
 
-use commonmark::extension::common_mark::node::block::{
+use php2rs_compatibility_tools::value::Value;
+use php2rs_league_commonmark::extension::common_mark::node::block::{
     ListBlock, ListData, TYPE_BULLET, TYPE_ORDERED,
 };
-use commonmark::extension::common_mark::renderer::block::ListBlockRenderer;
-use commonmark::node::Node;
-use commonmark::renderer::NodeRendererInterface;
-use php_value::Value;
+use php2rs_league_commonmark::extension::common_mark::renderer::block::ListBlockRenderer;
+use php2rs_league_commonmark::node::Node;
+use php2rs_league_commonmark::renderer::NodeRendererInterface;
 use rstest::rstest;
 
 use crate::support::assert_error;

@@ -2,6 +2,8 @@
 //!
 //! Upstream: league/commonmark src/Util/LinkParserHelper.php
 
+use php2rs_compatibility_tools::regex;
+
 use super::{mb, regex_helper, url_encoder};
 use crate::exception::Result;
 use crate::parser::cursor::Cursor;
@@ -68,7 +70,7 @@ pub fn parse_partial_link_title(
     // spec: a parenthesized title may only contain `(` or `)` if
     // backslash-escaped
     let quote = |s: &str| {
-        String::from_utf8_lossy(&php2rust_regex::preg_quote(s.as_bytes(), Some(b'/'))).into_owned()
+        String::from_utf8_lossy(&regex::preg_quote(s.as_bytes(), Some(b'/'))).into_owned()
     };
     let excluded = quote(if end_delimiter == ")" {
         "()"

@@ -1,6 +1,6 @@
 //! Upstream: league/commonmark tests/unit/Input/MarkdownInputTest.php
 
-use commonmark::input::MarkdownInput;
+use php2rs_league_commonmark::input::MarkdownInput;
 
 use crate::support::assert_error;
 

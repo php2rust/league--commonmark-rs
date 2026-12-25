@@ -2,7 +2,7 @@
 //!
 //! Upstream: league/commonmark src/Extension/TableOfContents/TableOfContentsPlaceholderRenderer.php src/Extension/TableOfContents/TableOfContentsReferenceRenderer.php src/Extension/TableOfContents/TableOfContentsRenderer.php
 
-use php_value::Value;
+use php2rs_compatibility_tools::value::Value;
 
 use super::node::{TABLE_OF_CONTENTS_REFERENCE, TableOfContentsReference};
 use crate::environment::Aware;

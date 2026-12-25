@@ -5,7 +5,7 @@
 
 use std::ops::Deref;
 
-use php_value::Value;
+use php2rs_compatibility_tools::value::Value;
 
 use super::FrontMatterProviderInterface;
 use crate::exception::Result;

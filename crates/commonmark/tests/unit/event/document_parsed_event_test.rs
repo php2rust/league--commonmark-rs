@@ -2,10 +2,12 @@
 
 use std::cell::Cell;
 
-use commonmark::event::{DOCUMENT_PARSED_EVENT, DocumentParsedEvent, EventInterface, Listener};
-use commonmark::node::block::Document;
-use commonmark::parser::MarkdownParser;
-use commonmark::share;
+use php2rs_league_commonmark::event::{
+    DOCUMENT_PARSED_EVENT, DocumentParsedEvent, EventInterface, Listener,
+};
+use php2rs_league_commonmark::node::block::Document;
+use php2rs_league_commonmark::parser::MarkdownParser;
+use php2rs_league_commonmark::share;
 
 use super::support::environment;
 

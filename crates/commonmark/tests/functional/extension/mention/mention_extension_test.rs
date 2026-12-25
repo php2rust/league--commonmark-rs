@@ -1,19 +1,19 @@
 //! Upstream: league/commonmark tests/functional/Extension/Mention/MentionExtensionTest.php
 
-use commonmark::converter::MarkdownConverter;
-use commonmark::environment::{Environment, EnvironmentRef};
-use commonmark::exception::Result;
-use commonmark::extension::common_mark::CommonMarkCoreExtension;
-use commonmark::extension::mention::generator::{
+use php2rs_compatibility_tools::value::{PhpArray, PhpObject, Value};
+use php2rs_league_commonmark::converter::MarkdownConverter;
+use php2rs_league_commonmark::environment::{Environment, EnvironmentRef};
+use php2rs_league_commonmark::exception::Result;
+use php2rs_league_commonmark::extension::common_mark::CommonMarkCoreExtension;
+use php2rs_league_commonmark::extension::mention::generator::{
     CallbackResult, MentionCallable, MentionGeneratorInterface, MentionGeneratorObject,
 };
-use commonmark::extension::mention::{Mention, MentionExtension};
-use commonmark::node::Node;
-use commonmark::parser::markdown_parser::MarkdownParser;
-use commonmark::renderer::DocumentRendererInterface;
-use commonmark::share;
-use commonmark::xml::XmlRenderer;
-use php_value::{PhpArray, PhpObject, Value};
+use php2rs_league_commonmark::extension::mention::{Mention, MentionExtension};
+use php2rs_league_commonmark::node::Node;
+use php2rs_league_commonmark::parser::markdown_parser::MarkdownParser;
+use php2rs_league_commonmark::renderer::DocumentRendererInterface;
+use php2rs_league_commonmark::share;
+use php2rs_league_commonmark::xml::XmlRenderer;
 
 use crate::support::convert;
 

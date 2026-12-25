@@ -1,6 +1,8 @@
 //! Upstream: league/commonmark tests/unit/Extension/CommonMark/Node/Block/ListItemTest.php
 
-use commonmark::extension::common_mark::node::block::{ListData, ListItem, TYPE_BULLET};
+use php2rs_league_commonmark::extension::common_mark::node::block::{
+    ListData, ListItem, TYPE_BULLET,
+};
 
 #[test]
 fn testConstructorAndGetListData() {

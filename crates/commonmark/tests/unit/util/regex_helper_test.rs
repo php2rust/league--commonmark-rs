@@ -1,8 +1,8 @@
 //! Upstream: league/commonmark tests/unit/Util/RegexHelperTest.php
 
-use commonmark::extension::common_mark::node::block::html_block;
-use commonmark::util::preg;
-use commonmark::util::regex_helper::{self as regex_helper, *};
+use php2rs_league_commonmark::extension::common_mark::node::block::html_block;
+use php2rs_league_commonmark::util::preg;
+use php2rs_league_commonmark::util::regex_helper::{self as regex_helper, *};
 use rstest::rstest;
 
 use crate::support::assert_error;

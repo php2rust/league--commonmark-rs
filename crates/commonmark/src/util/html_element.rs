@@ -5,7 +5,7 @@
 
 use std::fmt;
 
-use php_value::{PhpArray, Value, ops};
+use php2rs_compatibility_tools::value::{PhpArray, Value, ops};
 
 use super::xml;
 

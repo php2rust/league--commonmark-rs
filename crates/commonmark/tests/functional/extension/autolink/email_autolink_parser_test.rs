@@ -1,11 +1,11 @@
 //! Upstream: league/commonmark tests/functional/Extension/Autolink/EmailAutolinkParserTest.php
 
-use commonmark::converter::MarkdownConverter;
-use commonmark::environment::Environment;
-use commonmark::extension::autolink::AutolinkExtension;
-use commonmark::extension::common_mark::CommonMarkCoreExtension;
-use commonmark::share;
-use php_value::PhpArray;
+use php2rs_compatibility_tools::value::PhpArray;
+use php2rs_league_commonmark::converter::MarkdownConverter;
+use php2rs_league_commonmark::environment::Environment;
+use php2rs_league_commonmark::extension::autolink::AutolinkExtension;
+use php2rs_league_commonmark::extension::common_mark::CommonMarkCoreExtension;
+use php2rs_league_commonmark::share;
 
 use crate::support::{convert, trim};
 

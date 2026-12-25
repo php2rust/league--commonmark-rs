@@ -1,6 +1,6 @@
 //! Upstream: league/commonmark tests/unit/Util/HtmlFilterTest.php
 
-use commonmark::util::html_filter::{self, ALLOW, ESCAPE, STRIP};
+use php2rs_league_commonmark::util::html_filter::{self, ALLOW, ESCAPE, STRIP};
 
 use crate::support::assert_error;
 

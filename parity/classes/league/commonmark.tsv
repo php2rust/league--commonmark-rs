@@ -1,5 +1,5 @@
 # league/commonmark at e2a3df68b1ab87afda1929016432f63f9c429809: upstream file	classes	code lines	status	rust files
-.phpstorm.meta.php	-	93	pending	
+.phpstorm.meta.php	-	93	n/a: hints for the PhpStorm editor, no code that runs	
 src/CommonMarkConverter.php	CommonMarkConverter	18	ported	crates/commonmark/src/converter.rs
 src/ConverterInterface.php	ConverterInterface	9	ported	crates/commonmark/src/converter.rs
 src/Delimiter/Bracket.php	Bracket	51	ported	crates/commonmark/src/delimiter.rs
@@ -114,7 +114,7 @@ src/Extension/DescriptionList/Renderer/DescriptionRenderer.php	DescriptionRender
 src/Extension/DescriptionList/Renderer/DescriptionTermRenderer.php	DescriptionTermRenderer	15	ported	crates/commonmark/src/extension/description_list.rs
 src/Extension/DisallowedRawHtml/DisallowedRawHtmlExtension.php	DisallowedRawHtmlExtension	35	ported	crates/commonmark/src/extension/disallowed_raw_html.rs
 src/Extension/DisallowedRawHtml/DisallowedRawHtmlRenderer.php	DisallowedRawHtmlRenderer	36	ported	crates/commonmark/src/extension/disallowed_raw_html.rs
-src/Extension/Embed/Bridge/OscaroteroEmbedAdapter.php	OscaroteroEmbedAdapter	29	pending	
+src/Extension/Embed/Bridge/OscaroteroEmbedAdapter.php	OscaroteroEmbedAdapter	29	ported	crates/commonmark/src/extension/embed/oscarotero_embed_adapter.rs
 src/Extension/Embed/DomainFilteringAdapter.php	DomainFilteringAdapter	34	ported	crates/commonmark/src/extension/embed.rs
 src/Extension/Embed/Embed.php	Embed	30	ported	crates/commonmark/src/extension/embed.rs
 src/Extension/Embed/EmbedAdapterInterface.php	EmbedAdapterInterface	6	ported	crates/commonmark/src/extension/embed.rs

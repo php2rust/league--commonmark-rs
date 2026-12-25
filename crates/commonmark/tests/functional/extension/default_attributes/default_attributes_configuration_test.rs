@@ -1,13 +1,13 @@
 //! Upstream: league/commonmark tests/functional/Extension/DefaultAttributes/DefaultAttributesConfigurationTest.php
 
-use commonmark::config::Configuration;
-use commonmark::environment::ExtensionInterface;
-use commonmark::extension::common_mark::node::inline::LINK;
-use commonmark::extension::default_attributes::DefaultAttributesExtension;
-use commonmark::node::block::PARAGRAPH;
-use commonmark::util::preg;
-use php_value::Value;
-use php2rust_regex::preg_quote;
+use php2rs_compatibility_tools::regex::preg_quote;
+use php2rs_compatibility_tools::value::Value;
+use php2rs_league_commonmark::config::Configuration;
+use php2rs_league_commonmark::environment::ExtensionInterface;
+use php2rs_league_commonmark::extension::common_mark::node::inline::LINK;
+use php2rs_league_commonmark::extension::default_attributes::DefaultAttributesExtension;
+use php2rs_league_commonmark::node::block::PARAGRAPH;
+use php2rs_league_commonmark::util::preg;
 
 use crate::support::{json, json_array};
 

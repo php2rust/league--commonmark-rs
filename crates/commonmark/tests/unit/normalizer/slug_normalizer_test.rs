@@ -1,9 +1,9 @@
 //! Upstream: league/commonmark tests/unit/Normalizer/SlugNormalizerTest.php
 
-use commonmark::config::{Configuration, Expect, reader};
-use commonmark::normalizer::TextNormalizerInterface;
-use commonmark::normalizer::slug_normalizer::SlugNormalizer;
-use php_value::{PhpArray, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_league_commonmark::config::{Configuration, Expect, reader};
+use php2rs_league_commonmark::normalizer::TextNormalizerInterface;
+use php2rs_league_commonmark::normalizer::slug_normalizer::SlugNormalizer;
 use rstest::rstest;
 
 #[rstest]

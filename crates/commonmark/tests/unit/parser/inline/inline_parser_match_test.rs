@@ -1,6 +1,6 @@
 //! Upstream: league/commonmark tests/unit/Parser/Inline/InlineParserMatchTest.php
 
-use commonmark::parser::inline::InlineParserMatch;
+use php2rs_league_commonmark::parser::inline::InlineParserMatch;
 use rstest::rstest;
 
 use crate::support::assert_error;

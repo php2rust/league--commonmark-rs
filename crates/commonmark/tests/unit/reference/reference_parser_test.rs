@@ -1,6 +1,6 @@
 //! Upstream: league/commonmark tests/unit/Reference/ReferenceParserTest.php
 
-use commonmark::reference::ReferenceParser;
+use php2rs_league_commonmark::reference::ReferenceParser;
 
 /// `parse()` of each line.
 fn parser(lines: &[&str]) -> ReferenceParser {

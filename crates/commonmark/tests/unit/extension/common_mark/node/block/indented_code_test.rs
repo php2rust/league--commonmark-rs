@@ -1,7 +1,7 @@
 //! Upstream: league/commonmark tests/unit/Extension/CommonMark/Node/Block/IndentedCodeTest.php
 
-use commonmark::extension::common_mark::node::block::IndentedCode;
-use commonmark::node::Node;
+use php2rs_league_commonmark::extension::common_mark::node::block::IndentedCode;
+use php2rs_league_commonmark::node::Node;
 
 #[test]
 fn testGetAndSetLiteral() {

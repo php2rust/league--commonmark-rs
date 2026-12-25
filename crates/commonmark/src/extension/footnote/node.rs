@@ -2,7 +2,7 @@
 //!
 //! Upstream: league/commonmark src/Extension/Footnote/Node/Footnote.php src/Extension/Footnote/Node/FootnoteBackref.php src/Extension/Footnote/Node/FootnoteContainer.php src/Extension/Footnote/Node/FootnoteRef.php
 
-use php_value::{PhpArray, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Value};
 
 use crate::dot_access_data::Mode;
 use crate::node::{ABSTRACT_BLOCK, ABSTRACT_INLINE, Node, NodeValue};

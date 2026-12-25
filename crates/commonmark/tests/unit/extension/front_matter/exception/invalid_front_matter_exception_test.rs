@@ -1,7 +1,7 @@
 //! Upstream: league/commonmark tests/unit/Extension/FrontMatter/Exception/InvalidFrontMatterExceptionTest.php
 
-use commonmark::exception::Error;
-use commonmark::extension::front_matter::exception::wrap;
+use php2rs_league_commonmark::exception::Error;
+use php2rs_league_commonmark::extension::front_matter::exception::wrap;
 
 #[test]
 fn testWrap() {

@@ -1,6 +1,6 @@
 //! Upstream: league/commonmark tests/unit/Util/PrioritizedListTest.php
 
-use commonmark::util::prioritized_list::PrioritizedList;
+use php2rs_league_commonmark::util::prioritized_list::PrioritizedList;
 
 #[test]
 fn testAddSamePriorities() {

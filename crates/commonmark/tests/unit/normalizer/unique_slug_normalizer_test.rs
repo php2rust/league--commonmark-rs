@@ -1,9 +1,11 @@
 //! Upstream: league/commonmark tests/unit/Normalizer/UniqueSlugNormalizerTest.php
 
-use commonmark::normalizer::slug_normalizer::SlugNormalizer;
-use commonmark::normalizer::unique_slug_normalizer::UniqueSlugNormalizer;
-use commonmark::normalizer::{TextNormalizerInterface, UniqueSlugNormalizerInterface};
-use php_value::PhpArray;
+use php2rs_compatibility_tools::value::PhpArray;
+use php2rs_league_commonmark::normalizer::slug_normalizer::SlugNormalizer;
+use php2rs_league_commonmark::normalizer::unique_slug_normalizer::UniqueSlugNormalizer;
+use php2rs_league_commonmark::normalizer::{
+    TextNormalizerInterface, UniqueSlugNormalizerInterface,
+};
 
 fn normalizer(reserved: &[&str]) -> UniqueSlugNormalizer {
     UniqueSlugNormalizer::new(

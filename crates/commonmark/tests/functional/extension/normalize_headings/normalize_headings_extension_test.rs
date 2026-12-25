@@ -1,13 +1,13 @@
 //! Upstream: league/commonmark tests/functional/Extension/NormalizeHeadings/NormalizeHeadingsExtensionTest.php
 
-use commonmark::converter::MarkdownConverter;
-use commonmark::environment::Environment;
-use commonmark::extension::common_mark::CommonMarkCoreExtension;
-use commonmark::extension::heading_permalink::HeadingPermalinkExtension;
-use commonmark::extension::normalize_headings::NormalizeHeadingsExtension;
-use commonmark::extension::table_of_contents::TableOfContentsExtension;
-use commonmark::share;
-use php_value::PhpArray;
+use php2rs_compatibility_tools::value::PhpArray;
+use php2rs_league_commonmark::converter::MarkdownConverter;
+use php2rs_league_commonmark::environment::Environment;
+use php2rs_league_commonmark::extension::common_mark::CommonMarkCoreExtension;
+use php2rs_league_commonmark::extension::heading_permalink::HeadingPermalinkExtension;
+use php2rs_league_commonmark::extension::normalize_headings::NormalizeHeadingsExtension;
+use php2rs_league_commonmark::extension::table_of_contents::TableOfContentsExtension;
+use php2rs_league_commonmark::share;
 
 use crate::functional::extension::table::{local_data, strip_front_matter};
 use crate::support::json_array;

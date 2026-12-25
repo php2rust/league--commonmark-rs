@@ -1,9 +1,9 @@
 //! Upstream: league/commonmark tests/unit/Node/QueryTest.php
 
-use commonmark::node::Node;
-use commonmark::node::block::Paragraph;
-use commonmark::node::query::{Condition, Query};
-use php_value::Value;
+use php2rs_compatibility_tools::value::Value;
+use php2rs_league_commonmark::node::Node;
+use php2rs_league_commonmark::node::block::Paragraph;
+use php2rs_league_commonmark::node::query::{Condition, Query};
 
 use super::simple_node::SimpleNode;
 

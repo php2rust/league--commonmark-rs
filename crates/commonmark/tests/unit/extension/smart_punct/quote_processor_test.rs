@@ -1,14 +1,14 @@
 //! Upstream: league/commonmark tests/unit/Extension/SmartPunct/QuoteProcessorTest.php
 
-use commonmark::delimiter::Delimiter;
-use commonmark::delimiter::processor::DelimiterProcessorInterface;
-use commonmark::extension::smart_punct::{
+use php2rs_league_commonmark::delimiter::Delimiter;
+use php2rs_league_commonmark::delimiter::processor::DelimiterProcessorInterface;
+use php2rs_league_commonmark::extension::smart_punct::{
     DOUBLE_QUOTE_CLOSER, DOUBLE_QUOTE_OPENER, QuoteProcessor, SINGLE_QUOTE_CLOSER,
     SINGLE_QUOTE_OPENER,
 };
-use commonmark::node::Node;
-use commonmark::node::block::Paragraph;
-use commonmark::node::inline::Text;
+use php2rs_league_commonmark::node::Node;
+use php2rs_league_commonmark::node::block::Paragraph;
+use php2rs_league_commonmark::node::inline::Text;
 
 /// `$this->createMock(DelimiterInterface::class)`: any delimiter.
 fn mock_delimiter() -> Delimiter {

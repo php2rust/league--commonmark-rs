@@ -17,7 +17,7 @@ use crate::util::regex_helper::{PARTIAL_CLOSETAG, PARTIAL_OPENTAG};
 
 /// `TAG_REGEX`. Upstream starts it with `(*NO_START_OPT)`, which only
 /// turns off a PCRE start-of-match optimization and does not change what
-/// matches; php2rust-regex has no such optimization, so it is left out.
+/// matches; the regex port has no such optimization, so it is left out.
 static TAG_REGEX: LazyLock<String> =
     LazyLock::new(|| format!("/\\G(?:{PARTIAL_OPENTAG}|{PARTIAL_CLOSETAG})/"));
 

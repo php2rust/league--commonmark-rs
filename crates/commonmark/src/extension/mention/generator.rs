@@ -11,7 +11,7 @@ use std::fmt;
 use std::iter::{self, Peekable};
 use std::str::Chars;
 
-use php_value::{Object, PhpArray, PhpObject, Value, ops};
+use php2rs_compatibility_tools::value::{Object, PhpArray, PhpObject, Value, ops};
 
 use super::Mention;
 use crate::exception::{Error, Result};

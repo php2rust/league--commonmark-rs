@@ -1,13 +1,13 @@
 //! Upstream: league/commonmark tests/unit/Renderer/HtmlRendererTest.php
 
-use commonmark::environment::{Environment, EnvironmentRef};
-use commonmark::node::Node;
-use commonmark::node::block::{DOCUMENT, Document, PARAGRAPH, Paragraph};
-use commonmark::node::inline::{TEXT, Text};
-use commonmark::renderer::html_renderer::HtmlRenderer;
-use commonmark::renderer::{ChildNodeRendererInterface, DocumentRendererInterface};
-use commonmark::share;
-use php_value::PhpArray;
+use php2rs_compatibility_tools::value::PhpArray;
+use php2rs_league_commonmark::environment::{Environment, EnvironmentRef};
+use php2rs_league_commonmark::node::Node;
+use php2rs_league_commonmark::node::block::{DOCUMENT, Document, PARAGRAPH, Paragraph};
+use php2rs_league_commonmark::node::inline::{TEXT, Text};
+use php2rs_league_commonmark::renderer::html_renderer::HtmlRenderer;
+use php2rs_league_commonmark::renderer::{ChildNodeRendererInterface, DocumentRendererInterface};
+use php2rs_league_commonmark::share;
 
 use super::fake_child_node_renderer::StubRenderer;
 use crate::support::assert_error;

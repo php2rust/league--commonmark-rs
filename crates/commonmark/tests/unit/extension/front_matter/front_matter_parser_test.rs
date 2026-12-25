@@ -7,15 +7,15 @@
 
 use std::rc::Rc;
 
-use commonmark::exception::Result;
-use commonmark::extension::front_matter::data::{
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_league_commonmark::exception::Result;
+use php2rs_league_commonmark::extension::front_matter::data::{
     FrontMatterDataParserInterface, SymfonyYamlFrontMatterParser,
 };
-use commonmark::extension::front_matter::{
+use php2rs_league_commonmark::extension::front_matter::{
     FrontMatterParser, FrontMatterParserInterface, FrontMatterProviderInterface,
 };
-use commonmark::util::preg;
-use php_value::{PhpArray, Value};
+use php2rs_league_commonmark::util::preg;
 
 use crate::support::json;
 

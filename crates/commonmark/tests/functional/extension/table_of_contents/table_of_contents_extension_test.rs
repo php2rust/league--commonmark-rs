@@ -8,16 +8,18 @@
 use std::cell::Cell;
 use std::rc::Rc;
 
-use commonmark::converter::MarkdownConverter;
-use commonmark::environment::{Environment, EnvironmentRef};
-use commonmark::event::{
+use php2rs_compatibility_tools::value::PhpArray;
+use php2rs_league_commonmark::converter::MarkdownConverter;
+use php2rs_league_commonmark::environment::{Environment, EnvironmentRef};
+use php2rs_league_commonmark::event::{
     DOCUMENT_PARSED_EVENT, DOCUMENT_PRE_RENDER_EVENT, DocumentParsedEvent, DocumentPreRenderEvent,
 };
-use commonmark::extension::common_mark::CommonMarkCoreExtension;
-use commonmark::extension::heading_permalink::HeadingPermalinkExtension;
-use commonmark::extension::table_of_contents::{TABLE_OF_CONTENTS, TableOfContentsExtension};
-use commonmark::share;
-use php_value::PhpArray;
+use php2rs_league_commonmark::extension::common_mark::CommonMarkCoreExtension;
+use php2rs_league_commonmark::extension::heading_permalink::HeadingPermalinkExtension;
+use php2rs_league_commonmark::extension::table_of_contents::{
+    TABLE_OF_CONTENTS, TableOfContentsExtension,
+};
+use php2rs_league_commonmark::share;
 
 use super::super::table::{local_data, strip_front_matter};
 use super::front_matter;

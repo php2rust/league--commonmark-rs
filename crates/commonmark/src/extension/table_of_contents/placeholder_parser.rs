@@ -3,8 +3,8 @@
 //!
 //! Upstream: league/commonmark src/Extension/TableOfContents/TableOfContentsPlaceholderParser.php
 
-use php_value::Value;
-use php2rust_regex::preg_quote;
+use php2rs_compatibility_tools::regex::preg_quote;
+use php2rs_compatibility_tools::value::Value;
 
 use super::node::TableOfContentsPlaceholder;
 use crate::config::ReadOnlyConfiguration;

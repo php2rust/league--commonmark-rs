@@ -2,13 +2,13 @@
 
 use std::cell::Cell;
 
-use commonmark::event::{
+use php2rs_league_commonmark::event::{
     DOCUMENT_PRE_PARSED_EVENT, DocumentPreParsedEvent, EventInterface, Listener,
 };
-use commonmark::input::MarkdownInput;
-use commonmark::node::block::Document;
-use commonmark::parser::MarkdownParser;
-use commonmark::share;
+use php2rs_league_commonmark::input::MarkdownInput;
+use php2rs_league_commonmark::node::block::Document;
+use php2rs_league_commonmark::parser::MarkdownParser;
+use php2rs_league_commonmark::share;
 
 use super::support::environment;
 

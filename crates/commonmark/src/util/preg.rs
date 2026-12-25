@@ -1,5 +1,5 @@
 //! `preg_match()`, `preg_replace()` and `preg_replace_callback()` over
-//! php2rust-regex, with each pattern compiled once per thread.
+//! the regex port, with each pattern compiled once per thread.
 //!
 //! Upstream: none
 
@@ -7,7 +7,7 @@ use std::cell::RefCell;
 use std::collections::HashMap;
 use std::{mem, str};
 
-use php2rust_regex::{Groups, Pcre};
+use php2rs_compatibility_tools::regex::{Groups, MatchError, Pcre};
 
 use crate::exception::{Error, Result};
 
@@ -35,7 +35,7 @@ fn with_pattern<T>(pattern: &str, f: impl FnOnce(&Pcre) -> Result<T>) -> Result<
     f(&compiled)
 }
 
-fn match_error(e: &php2rust_regex::MatchError) -> Error {
+fn match_error(e: &MatchError) -> Error {
     Error::Php {
         class: "Error",
         message: e.0.clone(),

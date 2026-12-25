@@ -1,6 +1,6 @@
 //! Upstream: league/commonmark tests/functional/SpecTest.php tests/functional/AbstractSpecTestCase.php
 
-use commonmark::util::spec_reader;
+use php2rs_league_commonmark::util::spec_reader;
 
 use crate::support::{common_mark_converter, convert, data_path};
 

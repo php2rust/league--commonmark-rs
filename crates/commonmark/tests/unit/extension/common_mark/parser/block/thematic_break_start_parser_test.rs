@@ -1,8 +1,8 @@
 //! Upstream: league/commonmark tests/unit/Extension/CommonMark/Parser/Block/ThematicBreakStartParserTest.php
 
-use commonmark::extension::common_mark::parser::block::thematic_break::ThematicBreakStartParser;
-use commonmark::parser::Cursor;
-use commonmark::parser::block::BlockStartParserInterface;
+use php2rs_league_commonmark::extension::common_mark::parser::block::thematic_break::ThematicBreakStartParser;
+use php2rs_league_commonmark::parser::Cursor;
+use php2rs_league_commonmark::parser::block::BlockStartParserInterface;
 
 use super::list_block_start_parser_test::parser_state;
 

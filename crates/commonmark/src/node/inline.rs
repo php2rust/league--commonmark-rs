@@ -2,7 +2,7 @@
 //!
 //! Upstream: league/commonmark src/Node/Inline/AbstractStringContainer.php src/Node/Inline/Text.php src/Node/Inline/Newline.php
 
-use php_value::Value;
+use php2rs_compatibility_tools::value::Value;
 
 use super::{ABSTRACT_INLINE, Node, NodeValue, STRING_CONTAINER_INTERFACE};
 
@@ -34,7 +34,7 @@ impl Text {
     pub fn node_with_delim(contents: impl Into<String>) -> Node {
         let node = Self::node(contents);
         // Setting a top-level key cannot fail.
-        let _ = node.data_mut().set("delim", php_value::Value::Bool(true));
+        let _ = node.data_mut().set("delim", Value::Bool(true));
         node
     }
 

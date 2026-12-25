@@ -59,6 +59,9 @@ mod functional {
             mod disallowed_raw_html_extension_test;
         }
         mod embed {
+            mod bridge {
+                mod oscarotero_embed_adapter_test;
+            }
             mod embed_extension_test;
         }
         mod external_link {

@@ -1,6 +1,6 @@
 //! Upstream: league/commonmark tests/unit/Extension/CommonMark/Node/Inline/StrongTest.php
 
-use commonmark::extension::common_mark::node::inline::{Delimited, Strong};
+use php2rs_league_commonmark::extension::common_mark::node::inline::{Delimited, Strong};
 
 #[test]
 fn testEmptyConstructor() {

@@ -1,7 +1,7 @@
 //! Upstream: league/commonmark tests/unit/Util/LinkParserHelperTest.php
 
-use commonmark::parser::Cursor;
-use commonmark::util::link_parser_helper;
+use php2rs_league_commonmark::parser::Cursor;
+use php2rs_league_commonmark::util::link_parser_helper;
 use rstest::rstest;
 
 #[rstest]

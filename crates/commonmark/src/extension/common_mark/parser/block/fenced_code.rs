@@ -130,7 +130,7 @@ impl BlockStartParserInterface for FencedCodeStartParser {
 
         let indent = cursor.get_indent();
         // The lookahead is possessive so a long info string can't hit PCRE's
-        // backtrack limit. (php2rust-regex would still hit its limit on the
+        // backtrack limit. (the regex port would still hit its limit on the
         // lookahead `(?![^`]*+`)`, so that check is made on the rest of the
         // line instead: the quantifiers are possessive, so a failed
         // lookahead fails the whole match.)

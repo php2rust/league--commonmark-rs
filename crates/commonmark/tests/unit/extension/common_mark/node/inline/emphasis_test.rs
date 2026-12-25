@@ -1,6 +1,6 @@
 //! Upstream: league/commonmark tests/unit/Extension/CommonMark/Node/Inline/EmphasisTest.php
 
-use commonmark::extension::common_mark::node::inline::{Delimited, Emphasis};
+use php2rs_league_commonmark::extension::common_mark::node::inline::{Delimited, Emphasis};
 
 #[test]
 fn testEmptyConstructor() {

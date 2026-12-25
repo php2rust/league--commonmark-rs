@@ -1,13 +1,13 @@
 //! Upstream: league/commonmark tests/functional/Extension/Strikethrough/StrikethroughExtensionTest.php
 
-use commonmark::environment::Environment;
-use commonmark::extension::common_mark::CommonMarkCoreExtension;
-use commonmark::extension::strikethrough::StrikethroughExtension;
-use commonmark::parser::markdown_parser::MarkdownParser;
-use commonmark::renderer::DocumentRendererInterface;
-use commonmark::renderer::html_renderer::HtmlRenderer;
-use commonmark::share;
-use php_value::PhpArray;
+use php2rs_compatibility_tools::value::PhpArray;
+use php2rs_league_commonmark::environment::Environment;
+use php2rs_league_commonmark::extension::common_mark::CommonMarkCoreExtension;
+use php2rs_league_commonmark::extension::strikethrough::StrikethroughExtension;
+use php2rs_league_commonmark::parser::markdown_parser::MarkdownParser;
+use php2rs_league_commonmark::renderer::DocumentRendererInterface;
+use php2rs_league_commonmark::renderer::html_renderer::HtmlRenderer;
+use php2rs_league_commonmark::share;
 
 /// `dataForIntegrationTest()`.
 const DATA_FOR_INTEGRATION_TEST: &[(&str, &str)] = &[

@@ -1,11 +1,11 @@
 //! Upstream: league/commonmark tests/unit/Extension/CommonMark/Renderer/Block/IndentedCodeRendererTest.php
 
-use commonmark::extension::common_mark::node::block::IndentedCode;
-use commonmark::extension::common_mark::renderer::block::IndentedCodeRenderer;
-use commonmark::node::Node;
-use commonmark::node::block::Document;
-use commonmark::renderer::NodeRendererInterface;
-use php_value::Value;
+use php2rs_compatibility_tools::value::Value;
+use php2rs_league_commonmark::extension::common_mark::node::block::IndentedCode;
+use php2rs_league_commonmark::extension::common_mark::renderer::block::IndentedCodeRenderer;
+use php2rs_league_commonmark::node::Node;
+use php2rs_league_commonmark::node::block::Document;
+use php2rs_league_commonmark::renderer::NodeRendererInterface;
 
 use crate::support::assert_error;
 use crate::unit::renderer::fake_child_node_renderer::{
