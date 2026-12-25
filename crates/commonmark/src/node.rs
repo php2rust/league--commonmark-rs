@@ -119,7 +119,6 @@ impl<T: NodeValue + Clone + 'static> AsAnyNode for T {
 
 #[derive(Default)]
 struct Links {
-    depth: i64,
     parent: Weak<Inner>,
     previous: Weak<Inner>,
     next: Option<Node>,
@@ -315,9 +314,15 @@ impl Node {
         self.0.links.borrow().first_child.is_some()
     }
 
-    /// `getDepth()`.
+    /// `getDepth()`: counted on each call.
     pub fn depth(&self) -> i64 {
-        self.0.links.borrow().depth
+        let mut depth = 0;
+        let mut node = self.parent();
+        while let Some(parent) = node {
+            depth += 1;
+            node = parent.parent();
+        }
+        depth
     }
 
     /// `setParent($node)`: a block's parent must be a block.
@@ -336,10 +341,7 @@ impl Node {
             ));
         }
 
-        let depth = node.map_or(0, |p| p.depth() + 1);
-        let mut links = self.0.links.borrow_mut();
-        links.parent = node.map_or_else(Weak::new, |p| Rc::downgrade(&p.0));
-        links.depth = depth;
+        self.0.links.borrow_mut().parent = node.map_or_else(Weak::new, |p| Rc::downgrade(&p.0));
         Ok(())
     }
 
@@ -349,6 +351,10 @@ impl Node {
     ///
     /// A block inserted next to an inline (see [`Node::set_parent`]).
     pub fn insert_after(&self, sibling: &Self) -> Result<()> {
+        if sibling.ptr_eq(self) {
+            return Ok(());
+        }
+
         sibling.detach();
         let next = self.next();
         sibling.0.links.borrow_mut().next.clone_from(&next);
@@ -375,6 +381,10 @@ impl Node {
     ///
     /// A block inserted next to an inline (see [`Node::set_parent`]).
     pub fn insert_before(&self, sibling: &Self) -> Result<()> {
+        if sibling.ptr_eq(self) {
+            return Ok(());
+        }
+
         sibling.detach();
         let previous = self.previous();
         sibling.0.links.borrow_mut().previous = previous
@@ -403,6 +413,10 @@ impl Node {
     ///
     /// A block put in an inline's place (see [`Node::set_parent`]).
     pub fn replace_with(&self, replacement: &Self) -> Result<()> {
+        if replacement.ptr_eq(self) {
+            return Ok(());
+        }
+
         replacement.detach();
         self.insert_after(replacement)?;
         self.detach();
@@ -439,7 +453,6 @@ impl Node {
         links.parent = Weak::new();
         links.next = None;
         links.previous = Weak::new();
-        links.depth = 0;
     }
 
     /// `children()`.
@@ -489,7 +502,9 @@ impl Node {
         }
     }
 
-    /// `detachChildren()`: the children keep their sibling links.
+    /// `detachChildren()`: the children stay linked to each
+    /// other through `next()` and `previous()`; call `detach()` on each child
+    /// to clear those links too.
     pub fn detach_children(&self) {
         for child in self.children() {
             // Detaching to no parent never fails.

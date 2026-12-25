@@ -1,6 +1,7 @@
 //! Upstream: league/commonmark tests/unit/Util/RegexHelperTest.php
 
 use commonmark::extension::common_mark::node::block::html_block;
+use commonmark::util::preg;
 use commonmark::util::regex_helper::{self as regex_helper, *};
 use rstest::rstest;
 
@@ -421,9 +422,37 @@ fn testLinkTitle() {
     );
 }
 
+#[rstest]
+#[case::escaped_characters(r"foo(and\(bar\))", "foo(and(bar))")]
+#[case::character_that_cannot_be_escaped(r"\a", r"\a")]
+#[case::entities("&copy; &#42; &#x2A;", "© * *")]
+#[case::escaped_entity(r"\&copy; \&#42;", "&copy; &#42;")]
+#[case::entity_with_an_escaped_semicolon(r"&copy\;", "&copy;")]
+#[case::entity_after_an_escaped_backslash(r"\\&copy;", r"\©")]
+#[case::escaped_character_written_as_an_entity("&#92;*", r"\*")]
+fn testUnescape(#[case] input: &str, #[case] expected: &str) {
+    assert_eq!(unescape(input).unwrap(), expected);
+}
+
 #[test]
-fn testUnescape() {
-    assert_eq!(unescape(r"foo(and\(bar\))").unwrap(), "foo(and(bar))");
+fn testUnicodeWhitespaceCharacter() {
+    let matches = |character: &str| {
+        preg::find(REGEX_UNICODE_WHITESPACE_CHAR, character, 0)
+            .unwrap()
+            .is_some()
+    };
+
+    for character in [
+        " ", "\t", "\n", "\u{c}", "\r", "\u{a0}", "\u{1680}", "\u{2003}", "\u{202f}", "\u{3000}",
+    ] {
+        assert!(matches(character), "{character:?}");
+    }
+
+    for character in [
+        "a", "a ", "\u{b}", "\u{85}", "\u{200b}", "\u{2028}", "\u{2029}",
+    ] {
+        assert!(!matches(character), "{character:?}");
+    }
 }
 
 #[test]

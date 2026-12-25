@@ -110,6 +110,21 @@ const EXTRA: &[(&str, &str, &str)] = &[
         "..... . . . . a----b",
         "<p>….… . . a––b</p>\n",
     ),
+    (
+        "quote pair keeps an emphasis opener between its delimiters",
+        "'I *can't* believe it,' he said.",
+        "<p>‘I <em>can’t</em> believe it,’ he said.</p>\n",
+    ),
+    (
+        "emphasis crossing a double quote pair",
+        "\"*a\" b*",
+        "<p>“<em>a” b</em></p>\n",
+    ),
+    (
+        "quote pair keeps a quote opener of the other kind between its delimiters",
+        "\"'a\" b'",
+        "<p>“‘a” b’</p>\n",
+    ),
 ];
 
 /// `testSpecExample()` over commonmark.js 0.31.1 `test/smart_punct.txt`

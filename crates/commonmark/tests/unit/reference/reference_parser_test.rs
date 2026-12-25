@@ -64,3 +64,22 @@ fn testTextAfterDestinationOnSameLineIsNotADefinition() {
     assert_eq!(parser.get_references().len(), 0);
     assert_eq!(parser.get_paragraph_content(), "[foo]: /url [bar]: /other");
 }
+
+#[test]
+fn testDefinitionAfterParagraphTextRemainsLiteral() {
+    let mut parser = parser(&["Привет", "[foo]: /url"]);
+
+    assert_eq!(parser.get_references().len(), 0);
+    assert_eq!(parser.get_paragraph_content(), "Привет\n[foo]: /url");
+}
+
+#[test]
+fn testEmptyLineBeforeIndentedMultilineDefinition() {
+    let mut parser = parser(&["", " \t[foo]:", "/url", "\"title\""]);
+    let references = parser.get_references();
+
+    assert_eq!(references.len(), 1);
+    assert_eq!(references[0].get_destination(), "/url");
+    assert_eq!(references[0].get_title(), "title");
+    assert_eq!(parser.get_paragraph_content(), "");
+}

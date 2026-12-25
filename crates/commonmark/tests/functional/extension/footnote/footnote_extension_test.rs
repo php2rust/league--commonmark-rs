@@ -134,3 +134,14 @@ fn testFootnotesWithEmptySymbol() {
 
     assert_eq!(trim(&convert(&converter, input)), expected);
 }
+
+#[test]
+fn testRepeatedCaseVariantReferencesGetDistinctSuffixes() {
+    let html = convert(
+        &converter("[]"),
+        "A[^A] B[^A] C[^a] D[^a]\n\n[^A]: Upper\n\n[^a]: Lower",
+    );
+
+    assert_eq!(html.matches("id=\"fnref:a__2\"").count(), 1, "{html}");
+    assert_eq!(html.matches("id=\"fnref:a__3\"").count(), 1, "{html}");
+}

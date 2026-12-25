@@ -20,6 +20,7 @@ use crate::environment::Aware;
 use crate::event::{DocumentParsedEvent, DocumentPreRenderEvent};
 use crate::exception::Result;
 use crate::extension::common_mark::node::block::{Heading, ListItem};
+use crate::extension::common_mark::node::inline::Link;
 use crate::extension::heading_permalink::HeadingPermalink;
 use crate::node::Node;
 use crate::node::node_iterator::FLAG_BLOCKS_ONLY;
@@ -31,6 +32,10 @@ pub const POSITION_TOP: &str = "top";
 pub const POSITION_BEFORE_HEADINGS: &str = "before-headings";
 /// `TableOfContentsBuilder::POSITION_PLACEHOLDER`.
 pub const POSITION_PLACEHOLDER: &str = "placeholder";
+
+/// Copies averaging more than this many bytes per entry are charged for their
+/// size instead.
+const BYTES_PER_ENTRY: usize = 500;
 
 const CLASS: &str = "League\\CommonMark\\Extension\\TableOfContents\\TableOfContentsBuilder";
 
@@ -125,7 +130,7 @@ impl TableOfContentsBuilder {
             value => Some(ops::to_int(&value)),
         };
         let per_copy = if max_entries.is_some() {
-            Self::count_entries(toc)
+            Self::get_cost_per_copy(toc)
         } else {
             0
         };
@@ -194,11 +199,21 @@ impl TableOfContentsBuilder {
         Ok(())
     }
 
-    fn count_entries(toc: &Node) -> i64 {
-        let count = toc
-            .iterator(FLAG_BLOCKS_ONLY)
-            .filter(Node::is::<ListItem>)
-            .count();
-        i64::try_from(count).unwrap_or(i64::MAX)
+    /// Counts the entries, unless they're so long that counting them wouldn't
+    /// bound the size of the output.
+    fn get_cost_per_copy(toc: &Node) -> i64 {
+        let mut entries = 0;
+        let mut bytes = 0;
+        for node in toc.iterator(0) {
+            if node.is::<ListItem>() {
+                entries += 1;
+            } else if let Some(link) = node.downcast::<Link>() {
+                bytes += link.url.len();
+            } else if node.is_string_container() {
+                bytes += node.literal().map_or(0, |literal| literal.len());
+            }
+        }
+
+        i64::try_from(bytes.div_ceil(BYTES_PER_ENTRY).max(entries)).unwrap_or(i64::MAX)
     }
 }

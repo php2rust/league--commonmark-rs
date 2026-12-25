@@ -64,18 +64,19 @@ impl BlockStartParserInterface for ThematicBreakStartParser {
             return Ok(BlockStart::none());
         }
 
+        let marker = match cursor.get_next_non_space_character() {
+            Some("*") => b'*',
+            Some("-") => b'-',
+            Some("_") => b'_',
+            _ => return Ok(BlockStart::none()),
+        };
+
         // No regex here: a line of markers can be long enough to hit PCRE's
         // limits
         let rest = cursor
             .get_line()
             .get(cursor.get_byte_position()..)
-            .unwrap_or("")
-            .trim_start_matches([' ', '\t']);
-        let marker = rest.bytes().next().unwrap_or(0);
-        if !matches!(marker, b'*' | b'-' | b'_') {
-            return Ok(BlockStart::none());
-        }
-
+            .unwrap_or("");
         if !rest.bytes().all(|b| b == marker || b == b' ' || b == b'\t')
             || rest.bytes().filter(|&b| b == marker).count() < 3
         {

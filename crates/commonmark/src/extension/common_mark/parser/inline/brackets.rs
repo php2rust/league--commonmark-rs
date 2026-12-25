@@ -205,14 +205,14 @@ impl CloseBracketParser {
         let previous_state = cursor.save_state();
 
         cursor.advance_by(1, false);
-        cursor.advance_to_next_non_space_or_newline();
+        skip_spaces_tabs_and_newline(cursor);
         let Some(dest) = link_parser_helper::parse_link_destination(cursor)? else {
             cursor.restore_state(previous_state);
 
             return Ok(None);
         };
 
-        cursor.advance_to_next_non_space_or_newline();
+        skip_spaces_tabs_and_newline(cursor);
         let previous_character = cursor.peek(-1).unwrap_or("").to_owned();
 
         // make sure there's a space before the title:
@@ -222,7 +222,7 @@ impl CloseBracketParser {
             String::new()
         };
 
-        cursor.advance_to_next_non_space_or_newline();
+        skip_spaces_tabs_and_newline(cursor);
 
         if cursor.get_current_character() != Some(")") {
             cursor.restore_state(previous_state);
@@ -300,5 +300,15 @@ impl CloseBracketParser {
         }
 
         Ok(inline)
+    }
+}
+
+/// Skips the spaces, tabs, and up to one newline that may separate the
+/// components of an inline link.
+fn skip_spaces_tabs_and_newline(cursor: &mut Cursor) {
+    cursor.advance_to_next_non_space_or_tab();
+    if cursor.get_current_character() == Some("\n") {
+        cursor.advance();
+        cursor.advance_to_next_non_space_or_tab();
     }
 }

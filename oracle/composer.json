@@ -1,7 +1,7 @@
 {
     "description": "The PHP oracle's packages: league/commonmark and the versions of its dependencies this port follows (installed by scripts/record.sh into upstream/oracle-vendor).",
     "require": {
-        "league/commonmark": "2.10.12",
+        "league/commonmark": "2.11.5",
         "league/config": "1.2.0",
         "dflydev/dot-access-data": "3.0.3",
         "nette/schema": "1.4.0",

@@ -2,7 +2,9 @@
 //!
 //! Upstream: league/commonmark src/Extension/Table/TableParser.php src/Extension/Table/TableStartParser.php
 
-use std::mem;
+use std::{iter, mem};
+
+use php_value::{Value, ops};
 
 use super::node::{
     ALIGN_CENTER, ALIGN_LEFT, ALIGN_RIGHT, TYPE_BODY, TYPE_DATA, TYPE_HEAD, TYPE_HEADER, Table,
@@ -22,6 +24,9 @@ use crate::util::mb;
 /// `TableParser::DEFAULT_MAX_AUTOCOMPLETED_CELLS`.
 pub const DEFAULT_MAX_AUTOCOMPLETED_CELLS: i64 = 10_000;
 
+/// The data key of the document that counts the cells added to its tables.
+const AUTOCOMPLETED_CELLS: &str = "table_extension/autocompleted_cells";
+
 /// `TableParser`.
 #[derive(Debug)]
 #[expect(
@@ -34,7 +39,7 @@ pub struct TableParser {
     columns: Vec<Option<&'static str>>,
     header_cells: Vec<String>,
     next_is_separator_line: bool,
-    remaining_autocompleted_cells: i64,
+    max_autocompleted_cells: i64,
     can_have_lazy_continuation_lines: bool,
 }
 
@@ -51,7 +56,7 @@ impl TableParser {
             columns,
             header_cells,
             next_is_separator_line: true,
-            remaining_autocompleted_cells,
+            max_autocompleted_cells: remaining_autocompleted_cells,
             can_have_lazy_continuation_lines: false,
         }
     }
@@ -163,6 +168,14 @@ impl BlockContinueParserInterface for TableParser {
             header_row.append_child(&table_cell)?;
         }
 
+        // The limit applies to the whole document; otherwise many small tables
+        // could each use all of it
+        let root = iter::successors(Some(self.block.clone()), Node::parent)
+            .last()
+            .unwrap_or_else(|| self.block.clone());
+        let mut autocompleted_cells =
+            ops::to_int(&root.data().get_or(AUTOCOMPLETED_CELLS, Value::Int(0))?);
+
         let mut body: Option<Node> = None;
         let body_lines = mem::take(&mut self.body_lines);
         for row_line in &body_lines {
@@ -174,13 +187,11 @@ impl BlockContinueParserInterface for TableParser {
                 // It can have less columns though, in which case we'll
                 // autocomplete the empty ones (up to some limit)
                 if cells.get(i).is_none() {
-                    let remaining = self.remaining_autocompleted_cells;
-                    self.remaining_autocompleted_cells -= 1;
-                    if remaining <= 0 {
-                        // Too many cells were auto-completed, so we'll just
-                        // stop here
-                        self.body_lines = body_lines;
-                        return Ok(());
+                    autocompleted_cells += 1;
+                    if autocompleted_cells > self.max_autocompleted_cells {
+                        // Too many cells were auto-completed, so leave this
+                        // row short rather than dropping its content
+                        break;
                     }
                 }
 
@@ -204,7 +215,8 @@ impl BlockContinueParserInterface for TableParser {
         }
         self.body_lines = body_lines;
 
-        Ok(())
+        let used = autocompleted_cells.min(self.max_autocompleted_cells);
+        root.data_mut().set(AUTOCOMPLETED_CELLS, Value::Int(used))
     }
 }
 
@@ -237,6 +249,8 @@ impl TableStartParser {
 
         let mut columns = Vec::new();
         let mut pipes = 0;
+        // Need at least one pipe or colon: a row of only dashes is a setext
+        // heading underline or a thematic break
         let mut valid = false;
 
         let mut i = 0;
@@ -250,7 +264,6 @@ impl TableStartParser {
                         return Vec::new();
                     }
 
-                    // Need at least one pipe, even for a one-column table
                     valid = true;
                 }
                 c @ (b'-' | b':') => {
@@ -264,6 +277,7 @@ impl TableStartParser {
                     let mut right = false;
                     if c == b':' {
                         left = true;
+                        valid = true;
                         i += 1;
                     }
 
@@ -277,6 +291,7 @@ impl TableStartParser {
 
                     if line.get(i) == Some(&b':') {
                         right = true;
+                        valid = true;
                         i += 1;
                     }
 
@@ -362,12 +377,17 @@ impl BlockStartParserInterface for TableStartParser {
         cursor.advance_to_end();
 
         let mut parsers: Vec<SharedBlockContinueParser> = Vec::new();
-
-        if let Some(at) = last_line_break {
+        let line_offsets = if let Some(at) = last_line_break {
             let mut p = ParagraphParser::new();
             p.add_line(&paragraph[..at])?;
             parsers.push(shared(p));
-        }
+
+            // The paragraph keeps its start, but the table only takes over its
+            // last line
+            vec![None, Some(1)]
+        } else {
+            Vec::new()
+        };
 
         parsers.push(shared(TableParser::new(
             columns,
@@ -378,7 +398,8 @@ impl BlockStartParserInterface for TableStartParser {
         Ok(Some(
             BlockStart::of(parsers)
                 .at(cursor)
-                .replace_active_block_parser(),
+                .replace_active_block_parser()
+                .with_line_offsets(line_offsets),
         ))
     }
 }

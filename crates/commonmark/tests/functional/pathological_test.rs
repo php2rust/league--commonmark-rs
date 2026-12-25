@@ -1,0 +1,233 @@
+//! The inputs of upstream's pathological script that versions 2.11.0 to
+//! 2.11.5 added: each must be converted in about linear time.
+//!
+//! The sizes are large enough that quadratic work exceeds the time limit in
+//! a debug build.
+//!
+//! Upstream: league/commonmark tests/pathological/test.php
+
+use std::fmt::Write;
+use std::time::{Duration, Instant};
+
+use commonmark::converter::MarkdownConverter;
+use commonmark::environment::{Environment, EnvironmentRef};
+use commonmark::extension::autolink::AutolinkExtension;
+use commonmark::extension::common_mark::CommonMarkCoreExtension;
+use commonmark::extension::footnote::FootnoteExtension;
+use commonmark::extension::heading_permalink::HeadingPermalinkExtension;
+use commonmark::extension::table::TableExtension;
+use commonmark::extension::table_of_contents::TableOfContentsExtension;
+use commonmark::share;
+use rstest::rstest;
+
+use crate::support::{convert, json_array, trim};
+
+const TIME_LIMIT: Duration = Duration::from_secs(30);
+
+fn environment(config: &str) -> EnvironmentRef {
+    let environment = Environment::new(&json_array(config)).unwrap();
+    environment
+        .add_extension(share(CommonMarkCoreExtension))
+        .unwrap();
+    environment
+}
+
+#[track_caller]
+fn convert_in_time(environment: EnvironmentRef, input: &str) -> String {
+    let converter = MarkdownConverter::new(environment);
+    let start = Instant::now();
+    let html = convert(&converter, input);
+    let elapsed = start.elapsed();
+    assert!(elapsed < TIME_LIMIT, "too slow: {elapsed:?}");
+    html
+}
+
+/// `assertSame($expected, $actual)`, with only the first difference of the
+/// long outputs in the message.
+#[track_caller]
+fn assert_same(expected: &str, actual: &str) {
+    let difference = expected
+        .chars()
+        .zip(actual.chars())
+        .position(|(e, a)| e != a)
+        .unwrap_or_else(|| expected.chars().count().min(actual.chars().count()));
+    let context = |s: &str| {
+        s.chars()
+            .skip(difference.saturating_sub(40))
+            .take(120)
+            .collect::<String>()
+    };
+    assert!(
+        expected == actual,
+        "different at character {difference}:\n{}\n{}",
+        context(expected),
+        context(actual)
+    );
+}
+
+/// The output is not checked upstream when `expected` is empty.
+#[rstest]
+#[case::email_autolink_followed_by_many_trailing_periods(
+    format!("a@b.com{}", ".".repeat(100_000)),
+    format!("<p><a href=\"mailto:a@b.com\">a@b.com</a>{}</p>", ".".repeat(100_000)),
+)]
+#[case::email_autolink_candidate_ending_in_many_periods(
+    format!("a@b.{}", ".".repeat(100_000)),
+    format!("<p>a@b.{}</p>", ".".repeat(100_000)),
+)]
+#[case::email_autolink_with_many_domain_labels(
+    format!("a@b{} contact@example.com", ".a".repeat(100_000)),
+    format!(
+        "<p><a href=\"mailto:a@b{0}\">a@b{0}</a> <a href=\"mailto:contact@example.com\">contact@example.com</a></p>",
+        ".a".repeat(100_000)
+    ),
+)]
+#[case::rejected_email_autolink_with_many_domain_labels(
+    format!("a@b{}.1 contact@example.com", ".a".repeat(100_000)),
+    format!(
+        "<p>a@b{}.1 <a href=\"mailto:contact@example.com\">contact@example.com</a></p>",
+        ".a".repeat(100_000)
+    ),
+)]
+#[case::email_autolink_candidates_without_a_domain(
+    format!("{}contact@example.com", "a@ ".repeat(50_000)),
+    format!(
+        "<p>{}<a href=\"mailto:contact@example.com\">contact@example.com</a></p>",
+        "a@ ".repeat(50_000)
+    ),
+)]
+#[case::email_autolink_candidates_each_followed_by_another_at(
+    format!("{} contact@example.com", "a.1@".repeat(50_000)),
+    format!(
+        "<p>{} <a href=\"mailto:contact@example.com\">contact@example.com</a></p>",
+        "a.1@".repeat(50_000)
+    ),
+)]
+#[case::email_autolink_candidates_without_a_domain_dot(
+    format!("{} contact@example.com", "a@b+".repeat(50_000)),
+    format!(
+        "<p>{} <a href=\"mailto:contact@example.com\">contact@example.com</a></p>",
+        "a@b+".repeat(50_000)
+    ),
+)]
+#[case::email_autolink_with_a_long_xmpp_resource(
+    format!("xmpp:a@b.c/{}a", "a.".repeat(100_000)),
+    format!("<p><a href=\"xmpp:a@b.c/{0}a\">xmpp:a@b.c/{0}a</a></p>", "a.".repeat(100_000)),
+)]
+#[case::rejected_email_autolinks_with_an_empty_xmpp_resource(
+    format!("{}a", "xmpp:a@b.c2/... ".repeat(20_000)),
+    format!("<p>{}a</p>", "xmpp:a@b.c2/... ".repeat(20_000)),
+)]
+#[case::repeated_email_autolink_schemes(
+    "mailto:xmpp:".repeat(20_000),
+    format!("<p>{}</p>", "mailto:xmpp:".repeat(20_000)),
+)]
+#[case::rejected_url_autolink_hosts_followed_by_long_paths("(http://a_b/".repeat(20_000), String::new())]
+#[case::rejected_www_autolink_hosts_followed_by_long_paths("(www.a_b.c/".repeat(20_000), String::new())]
+#[case::url_autolink_hosts_starting_with_punctuation("(http://-a.b/".repeat(20_000), String::new())]
+#[case::non_ascii_url_autolink_hosts(format!("www.{}", "é".repeat(100_000)), String::new())]
+#[case::overlapping_www_autolink_prefixes_in_one_long_host("_www.a".repeat(20_000), String::new())]
+#[case::overlapping_www_autolink_prefixes_with_long_labels(
+    format!("_www.{}", "a".repeat(100)).repeat(5_000),
+    String::new(),
+)]
+#[case::rejected_www_autolink_hosts_followed_by_symbols("~www.a_a+".repeat(20_000), String::new())]
+fn autolinks_are_found_in_linear_time(#[case] input: String, #[case] expected: String) {
+    let environment = environment("{}");
+    environment.add_extension(share(AutolinkExtension)).unwrap();
+
+    let html = convert_in_time(environment, &input);
+
+    if !expected.is_empty() {
+        assert_same(&expected, trim(&html));
+    }
+}
+
+/// GHSA-3jp3-hwvj-8g9p, test 1.
+#[test]
+fn many_tables_with_auto_completed_cells() {
+    let environment = environment("{}");
+    environment.add_extension(share(TableExtension)).unwrap();
+    let n = 20;
+    // Each table is missing exactly 10,000 cells, so the first one uses the whole default limit
+    let table = format!(
+        "{}|\n{}|\n{}\n",
+        "|a".repeat(101),
+        "|-".repeat(101),
+        "a\n".repeat(100)
+    );
+
+    let html = convert_in_time(environment, &table.repeat(n));
+
+    let head = format!(
+        "<table>\n<thead>\n<tr>\n{}</tr>\n</thead>\n<tbody>\n",
+        "<th>a</th>\n".repeat(101)
+    );
+    let full_row = format!("<tr>\n<td>a</td>\n{}</tr>\n", "<td></td>\n".repeat(100));
+    let first = format!("{head}{}</tbody>\n</table>\n", full_row.repeat(100));
+    let other = format!(
+        "{head}{}</tbody>\n</table>\n",
+        "<tr>\n<td>a</td>\n</tr>\n".repeat(100)
+    );
+    let expected = format!("{first}{}", other.repeat(n - 1));
+    assert_same(&expected, &html);
+}
+
+/// GHSA-3jp3-hwvj-8g9p, test 2.
+#[test]
+fn long_heading_repeated_by_table_of_contents_placeholders() {
+    let environment = environment(
+        r#"{"table_of_contents": {"position": "placeholder", "placeholder": "[TOC]", "max_placeholder_entries": 1000}}"#,
+    );
+    environment
+        .add_extension(share(HeadingPermalinkExtension))
+        .unwrap();
+    environment
+        .add_extension(share(TableOfContentsExtension))
+        .unwrap();
+    let input = format!(
+        "# x{}\n\n{}",
+        "\"".repeat(16_000),
+        "[TOC]\n\n".repeat(1_000)
+    );
+
+    let html = convert_in_time(environment, &input);
+
+    // The budget bounds the output: without it, each of the 1,000
+    // placeholders would repeat the heading (96,000 bytes when escaped)
+    assert!(html.len() < 20_000_000, "{} bytes", html.len());
+}
+
+#[test]
+fn many_tables_inside_deeply_nested_lists() {
+    let environment = environment("{}");
+    environment.add_extension(share(TableExtension)).unwrap();
+    let n = 50;
+    let tabs = "\t".repeat(n);
+
+    convert_in_time(
+        environment,
+        &format!(
+            "{}x\n\n{}",
+            "- ".repeat(2 * n),
+            format!("{tabs}a|b\n{tabs}-|-\n\n").repeat(n)
+        ),
+    );
+}
+
+#[test]
+fn repeated_footnote_references_with_case_variant_labels() {
+    let environment = environment("{}");
+    environment.add_extension(share(FootnoteExtension)).unwrap();
+    let mut references = String::new();
+    let mut definitions = String::new();
+    for i in 0..4_000 {
+        let label: String = (0..16)
+            .map(|bit| if (i >> bit) & 1 == 1 { 'A' } else { 'a' })
+            .collect();
+        write!(references, "x[^{label}] y[^{label}] ").unwrap();
+        write!(definitions, "[^{label}]: z\n\n").unwrap();
+    }
+
+    convert_in_time(environment, &format!("{references}\n\n{definitions}"));
+}

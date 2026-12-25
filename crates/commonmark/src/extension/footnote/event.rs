@@ -176,23 +176,34 @@ impl AnonymousFootnotesListener {
 
 /// `FixOrphanedFootnotesAndRefsListener`: removes the footnotes nothing
 /// uses and turns references to missing footnotes back into text.
-#[derive(Debug, Default, Clone, Copy)]
-pub struct FixOrphanedFootnotesAndRefsListener;
+#[derive(Debug, Default)]
+pub struct FixOrphanedFootnotesAndRefsListener {
+    config: ConfigurationSlot,
+}
 
-impl Aware for FixOrphanedFootnotesAndRefsListener {}
+const FIX_ORPHANED_LISTENER: &str =
+    "League\\CommonMark\\Extension\\Footnote\\Event\\FixOrphanedFootnotesAndRefsListener";
+
+impl Aware for FixOrphanedFootnotesAndRefsListener {
+    fn set_configuration(&self, configuration: &ReadOnlyConfiguration) -> Result<()> {
+        self.config.set(configuration);
+        Ok(())
+    }
+}
 
 impl FixOrphanedFootnotesAndRefsListener {
     /// `onDocumentParsed($event)`.
     ///
     /// # Errors
     ///
-    /// When the tree cannot be changed.
-    pub fn on_document_parsed(event: &DocumentParsedEvent) -> Result<()> {
+    /// When an option cannot be read or the tree cannot be changed.
+    pub fn on_document_parsed(&self, event: &DocumentParsedEvent) -> Result<()> {
         let document = event.get_document();
 
         // Footnotes are numbered from 1 in the order the walk finds them; 0
         // stands for "no footnote" (the body).
-        // First definition of each label
+        // First definition of each label, which is matched like ReferenceMap
+        // does
         let mut definitions: HashMap<String, usize> = HashMap::new();
         // References, by ID of the innermost enclosing footnote (0 for none)
         let mut refs_in: HashMap<usize, Vec<Node>> = HashMap::new();
@@ -215,7 +226,7 @@ impl FixOrphanedFootnotesAndRefsListener {
                 footnotes.push(node.clone());
                 if let Some(reference) = reference_of(node) {
                     definitions
-                        .entry(reference.get_label().to_owned())
+                        .entry(TextNormalizer::normalize_text(reference.get_label()))
                         .or_insert(id);
                 }
             } else if node.is::<FootnoteRef>() && walker_event.is_entering() {
@@ -236,10 +247,30 @@ impl FixOrphanedFootnotesAndRefsListener {
                     continue;
                 };
                 let label = reference.get_label();
-                let Some(&footnote_id) = definitions.get(label) else {
+                let Some(&footnote_id) = definitions.get(&TextNormalizer::normalize_text(label))
+                else {
                     footnote_ref.replace_with(&Text::node(format!("[^{label}]")))?;
                     continue;
                 };
+
+                // The other listeners compare labels exactly, so give the
+                // reference the label of its definition
+                let definition = footnotes.get(footnote_id - 1).and_then(reference_of);
+                if let Some(definition) = definition.filter(|d| d.get_label() != label) {
+                    let defined_label = definition.get_label();
+                    let prefix = config_string(
+                        &self.config,
+                        FIX_ORPHANED_LISTENER,
+                        "footnote/footnote_id_prefix",
+                    )?;
+                    if let Some(mut footnote_ref) = footnote_ref.downcast_mut::<FootnoteRef>() {
+                        footnote_ref.set_reference(Reference::new(
+                            defined_label,
+                            &format!("#{prefix}{defined_label}"),
+                            defined_label,
+                        ));
+                    }
+                }
 
                 if !used.insert(footnote_id) {
                     continue;
@@ -363,8 +394,8 @@ impl GatherFootnotesListener {
             container.append_child(footnote)?;
         }
 
-        // Backrefs go on a footnote's last child, so nested footnotes must
-        // have been moved out first
+        // Where backrefs go depends on a footnote's last child, so nested
+        // footnotes must have been moved out first
         let footnote_id_prefix = config_string(
             &self.config,
             GATHER_FOOTNOTES_LISTENER,
@@ -393,9 +424,13 @@ impl GatherFootnotesListener {
     /// `createBackrefs($node, $backrefs)`: a backref for each of the
     /// references (`Reference` objects) pointing to the footnote.
     fn create_backrefs(&self, node: &Node, backrefs: &PhpArray) -> Result<()> {
-        // Backrefs should be added to the child paragraph
-        // This should never happen, but you never know
-        let target = node.last_child().unwrap_or_else(|| node.clone());
+        // Backrefs go at the end of the footnote's last paragraph. When the
+        // footnote ends with another block, such as a list or a code block,
+        // they go after that block instead, as in cmark-gfm.
+        let target = node
+            .last_child()
+            .filter(Node::is::<Paragraph>)
+            .unwrap_or_else(|| node.clone());
 
         let ref_id_prefix = config_string(
             &self.config,
@@ -421,7 +456,7 @@ impl GatherFootnotesListener {
 }
 
 /// `NumberFootnotesListener`: numbers the references, in document order;
-/// a label used again gets the same number and a `__N` suffix.
+/// a label used again gets the same number and a free `__N` suffix.
 #[derive(Debug, Default, Clone, Copy)]
 pub struct NumberFootnotesListener;
 
@@ -436,31 +471,46 @@ impl NumberFootnotesListener {
     pub fn on_document_parsed(event: &DocumentParsedEvent) -> Result<()> {
         let document = event.get_document();
         let reference_map = reference_map(document);
-        let mut next_counter: i64 = 1;
-        let mut used_labels: HashMap<String, i64> = HashMap::new();
-        let mut used_counters: HashMap<String, i64> = HashMap::new();
+        let mut refs: Vec<(Node, Reference, String)> = Vec::new();
+        let mut reserved: HashSet<String> = HashSet::new();
+        let mut counters: HashMap<String, usize> = HashMap::new();
+        let mut suffixes: HashMap<String, i64> = HashMap::new();
         let mut backrefs = PhpArray::new();
 
+        // Reserve even labels which appear later, using the same
+        // normalization as ReferenceMap.
         for node in document.iterator(0) {
-            let Some(existing_reference) = node
+            let Some(reference) = node
                 .downcast::<FootnoteRef>()
                 .map(|footnote_ref| footnote_ref.get_reference().clone())
             else {
                 continue;
             };
 
-            let mut label = existing_reference.get_label().to_owned();
-            let mut counter = next_counter;
-            let used = used_labels.get_mut(&label);
-            let can_increment_counter = used.is_none();
+            let key = TextNormalizer::normalize_text(reference.get_label());
+            reserved.insert(key.clone());
+            refs.push((node, reference, key));
+        }
 
-            if let Some(used) = used {
-                // Reference is used again, we need to point to the same
-                // footnote. But with a different ID
-                counter = used_counters.get(&label).copied().unwrap_or_default();
-                *used += 1;
-                label = format!("{label}__{used}");
-            }
+        for (node, existing_reference, key) in refs {
+            let mut label = existing_reference.get_label().to_owned();
+            // Labels which normalize the same share a suffix counter so they
+            // don't re-scan each other's suffixes
+            let suffix = suffixes.entry(key).or_insert(1);
+            let counter = if let Some(&counter) = counters.get(&label) {
+                label = loop {
+                    *suffix += 1;
+                    let candidate = format!("{label}__{suffix}");
+                    if reserved.insert(TextNormalizer::normalize_text(&candidate)) {
+                        break candidate;
+                    }
+                };
+                counter
+            } else {
+                let counter = counters.len() + 1;
+                counters.insert(label.clone(), counter);
+                counter
+            };
 
             // rewrite reference title to use a numeric link
             let new_reference = Reference::new(
@@ -490,13 +540,6 @@ impl NumberFootnotesListener {
             };
             let _ = list.push(Value::new_object(new_reference));
             backrefs.insert(key, Value::Array(list));
-
-            used_labels.insert(label.clone(), 1);
-            used_counters.insert(label, next_counter);
-
-            if can_increment_counter {
-                next_counter += 1;
-            }
         }
 
         document

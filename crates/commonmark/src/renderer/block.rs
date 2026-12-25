@@ -7,6 +7,7 @@ use php_value::Value;
 use super::{ChildNodeRendererInterface, NodeRendererInterface, XmlNodeRendererInterface};
 use crate::environment::Aware;
 use crate::exception::Result;
+use crate::extension::description_list::Description;
 use crate::node::Node;
 use crate::node::block::{DOCUMENT, PARAGRAPH};
 use crate::util::html_element::{Closing, Html, HtmlElement, attributes_from_array};
@@ -60,12 +61,14 @@ impl ParagraphRenderer {
     fn in_tight_list(node: &Node) -> bool {
         // Only check up to two (2) levels above this for tightness
         let mut current = node.parent();
-        for _ in 0..2 {
+        for level in 0..2 {
             let Some(parent) = current else {
                 return false;
             };
             if let Some(tight) = parent.value().tight() {
-                return tight;
+                // Unlike a list, a description directly contains its
+                // paragraphs, so those of a nested block aren't its own
+                return tight && !(level == 1 && parent.is::<Description>());
             }
             current = parent.parent();
         }

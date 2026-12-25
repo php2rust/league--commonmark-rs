@@ -90,12 +90,25 @@ impl ReferenceParser {
 
         self.paragraph.push_str(line);
 
+        if line.is_empty() {
+            return Ok(());
+        }
+
+        // Definitions can only precede paragraph text and must start with '['
+        // after indentation. Lines continuing a definition still need the
+        // cursor, regardless of their first character.
+        if self.state == State::Paragraph
+            || (self.state == State::StartDefinition
+                && !line.trim_start_matches([' ', '\t']).starts_with('['))
+        {
+            self.state = State::Paragraph;
+
+            return Ok(());
+        }
+
         let mut cursor = Cursor::new(line);
         while !cursor.is_at_end() {
             let result = match self.state {
-                // We're in a paragraph now. Link reference definitions can
-                // only appear at the beginning, so once we're in a paragraph,
-                // there's no going back.
                 State::Paragraph => return Ok(()),
                 State::StartDefinition => self.parse_start_definition(&mut cursor),
                 State::Label => self.parse_label(&mut cursor)?,
@@ -254,10 +267,10 @@ impl ReferenceParser {
             return Ok(false);
         };
 
-        // Did we find the end delimiter?
-        let mut end_delimiter_found = false;
-        if !delimiter.is_empty() && title.ends_with(delimiter.as_str()) {
-            end_delimiter_found = true;
+        // Did we find the end delimiter? The source must be checked, as the
+        // title can end with an escaped delimiter or an entity.
+        let end_delimiter_found = ends_with_unescaped(cursor.get_previous_text(), &delimiter);
+        if end_delimiter_found {
             // Chop it off
             title.truncate(title.len() - delimiter.len());
         }
@@ -308,4 +321,12 @@ impl ReferenceParser {
         self.title.clear();
         self.title_delimiter = None;
     }
+}
+
+/// Whether `text` ends with `delimiter` after an even number of backslashes.
+fn ends_with_unescaped(text: &str, delimiter: &str) -> bool {
+    !delimiter.is_empty()
+        && text.strip_suffix(delimiter).is_some_and(|before| {
+            (before.len() - before.trim_end_matches('\\').len()).is_multiple_of(2)
+        })
 }

@@ -55,3 +55,46 @@ fn testConfiguration(#[case] markdown: &str, #[case] config: &str, #[case] expec
 
     assert_eq!(converter.convert(markdown).unwrap().to_string(), expected);
 }
+
+#[rstest]
+#[case::space(" ", true)]
+#[case::tab("\t", true)]
+#[case::form_feed("\u{c}", true)]
+#[case::no_break_space("\u{a0}", true)]
+#[case::ideographic_space("\u{3000}", true)]
+#[case::vertical_tab("\u{b}", false)]
+#[case::next_line("\u{85}", false)]
+#[case::line_separator("\u{2028}", false)]
+#[case::paragraph_separator("\u{2029}", false)]
+fn testOnlyUnicodeWhitespaceFromTheSpecAllowsUnderscoreToOpenEmphasis(
+    #[case] character: &str,
+    #[case] is_whitespace: bool,
+) {
+    let converter = CommonMarkConverter::new(&json_array("{}")).unwrap();
+
+    let expected = if is_whitespace {
+        format!("<p>x{character}<em>a</em></p>\n")
+    } else {
+        format!("<p>x{character}_a_</p>\n")
+    };
+    assert_eq!(
+        converter
+            .convert(format!("x{character}_a_"))
+            .unwrap()
+            .to_string(),
+        expected
+    );
+}
+
+#[rstest]
+#[case::end_of_paragraph("a \u{c}", "<p>a</p>\n")]
+#[case::last_line_of_paragraph("a\n\u{c}", "<p>a</p>\n")]
+#[case::after_a_hard_line_break("a  \n\u{c}", "<p>a</p>\n")]
+#[case::mixed_with_other_whitespace("a\u{c} \u{c}\t", "<p>a</p>\n")]
+#[case::heading("# a \u{c}", "<h1>a</h1>\n")]
+#[case::start_and_middle_are_kept_as_in_cmark("\u{c}a\u{c}b", "<p>\u{c}a\u{c}b</p>\n")]
+fn testTrailingFormFeedsAreTrimmed(#[case] markdown: &str, #[case] expected: &str) {
+    let converter = CommonMarkConverter::new(&json_array("{}")).unwrap();
+
+    assert_eq!(converter.convert(markdown).unwrap().to_string(), expected);
+}

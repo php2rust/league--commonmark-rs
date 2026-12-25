@@ -44,8 +44,9 @@ impl FrontMatterParser {
     /// `findFrontMatter($content)`: the leading `---` block, including its
     /// closing `---` line, or `None` if there isn't one.
     ///
-    /// Matches exactly what `/\A---\R.*?\R---\R/s` would, without the
-    /// backtrack limit that regex hits at about 1MB.
+    /// Matches exactly what `/\A---\R.*?\R---(?:\R|\z)/s` would if `\R`
+    /// excluded `\x85` (see `newline_length_at()`), without the backtrack
+    /// limit that regex hits at about 1MB.
     fn find_front_matter(content: &str) -> Option<&str> {
         let bytes = content.as_bytes();
         let mut body_start = Self::newline_length_at(bytes, 3);
@@ -68,7 +69,7 @@ impl FrontMatterParser {
             }
 
             let closing_newline = Self::newline_length_at(bytes, pos + 3);
-            if closing_newline > 0 {
+            if closing_newline > 0 || pos + 3 == bytes.len() {
                 return content.get(..pos + 3 + closing_newline);
             }
         }
@@ -76,8 +77,11 @@ impl FrontMatterParser {
         None
     }
 
-    /// `newlineLengthAt($content, $offset)`: how many bytes PCRE's `\R`
-    /// would match at the given offset (0 if none).
+    /// `newlineLengthAt($content, $offset)`: the length in bytes of
+    /// the newline at the given offset (0 if none).
+    ///
+    /// Newlines are whatever PCRE's `\R` matches, except for `\x85`: in
+    /// UTF-8 that's only ever part of a longer character.
     fn newline_length_at(content: &[u8], offset: usize) -> usize {
         match content.get(offset) {
             Some(b'\r') => {
@@ -87,14 +91,14 @@ impl FrontMatterParser {
                     1
                 }
             }
-            Some(b'\n' | 0x0b | 0x0c | 0x85) => 1,
+            Some(b'\n' | 0x0b | 0x0c) => 1,
             _ => 0,
         }
     }
 }
 
 impl FrontMatterParser {
-    /// `preg_match_all('/\R/', $content)`, counted without the regex:
+    /// `preg_match_all('/(?!\x85)\R/', $content)`, counted without the regex:
     /// on a large front matter the regex hits the backtracking limit of
     /// php2rust-regex, which PCRE does not.
     fn count_newlines(content: &[u8]) -> usize {
@@ -133,11 +137,11 @@ impl FrontMatterParserInterface for FrontMatterParser {
 
         cursor.advance_by(mb::strlen(front_matter), false);
 
-        // Trim the last line (ending ---s and newline); the regex can only
+        // Trim the last line (ending ---s and newline, if any); the regex can only
         // match in that line, so it runs on that line alone (on the whole
         // front matter it would hit the regex limits of large ones)
         let last_line = front_matter.rfind("---").unwrap_or_default();
-        let Ok(trimmed) = preg::replace("/---\\R$/", "", &front_matter[last_line..]) else {
+        let Ok(trimmed) = preg::replace("/---\\R?$/", "", &front_matter[last_line..]) else {
             return MarkdownInputWithFrontMatter::new(markdown_content, 0, Value::Null);
         };
         let front_matter = format!("{}{trimmed}", &front_matter[..last_line]);

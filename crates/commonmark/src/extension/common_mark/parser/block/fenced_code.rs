@@ -41,6 +41,18 @@ impl BlockContinueParserInterface for FencedCodeParser {
         self.block.clone()
     }
 
+    fn try_continue_without_cursor(&mut self, line: &str) -> bool {
+        // An indented fence strips up to its offset from each line, which
+        // needs the cursor's column tracking. Only lines containing the fence
+        // character could close the block.
+        if self.fence_offset != 0 || line.contains(self.fence_char.as_str()) {
+            return false;
+        }
+
+        self.strings.push(line.to_owned());
+        true
+    }
+
     fn try_continue(
         &mut self,
         cursor: &mut Cursor,

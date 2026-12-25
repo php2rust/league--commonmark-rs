@@ -3,6 +3,7 @@
 //! Upstream: league/commonmark src/Extension/CommonMark/Parser/Block/ListBlockParser.php src/Extension/CommonMark/Parser/Block/ListBlockStartParser.php src/Extension/CommonMark/Parser/Block/ListItemParser.php
 
 use std::cell::RefCell;
+use std::collections::HashSet;
 
 use php_value::{Value, ops};
 
@@ -12,13 +13,14 @@ use crate::exception::Result;
 use crate::extension::common_mark::node::block::{
     DELIM_PAREN, DELIM_PERIOD, ListBlock, ListData, ListItem, TYPE_BULLET, TYPE_ORDERED,
 };
+use crate::extension::description_list;
 use crate::node::Node;
 use crate::parser::block::{
     BlockContinue, BlockContinueParserInterface, BlockStart, BlockStartParserInterface,
     ParagraphParser, SharedBlockContinueParser, shared,
 };
 use crate::parser::{Cursor, MarkdownParserState};
-use crate::util::{preg, regex_helper};
+use crate::util::regex_helper;
 
 /// `ListBlockParser`.
 #[derive(Debug)]
@@ -36,7 +38,12 @@ impl ListBlockParser {
 
     fn ends_with_blank_line(block: &Node) -> bool {
         block.next().is_some_and(|next| {
-            next.is_block() && block.end_line() != Some(next.start_line().unwrap_or(0) - 1)
+            next.is_block()
+                && block.end_line() != Some(next.start_line().unwrap_or(0) - 1)
+                // Neighboring descriptions end up in the same list, so the
+                // blank line is inside that list
+                && !(description_list::is_description(block)
+                    && description_list::is_description(&next))
         })
     }
 }
@@ -100,7 +107,7 @@ impl BlockContinueParserInterface for ListBlockParser {
 #[derive(Debug, Default)]
 pub struct ListBlockStartParser {
     config: RefCell<Option<ReadOnlyConfiguration>>,
-    list_marker_regex: RefCell<Option<String>>,
+    bullet_markers: RefCell<Option<HashSet<char>>>,
 }
 
 impl Aware for ListBlockStartParser {
@@ -158,21 +165,32 @@ impl ListBlockStartParser {
     fn parse_list(&self, cursor: &mut Cursor, in_paragraph: bool) -> Result<Option<ListData>> {
         let indent = cursor.get_indent();
 
-        let mut tmp_cursor = cursor.clone();
-        tmp_cursor.advance_to_next_non_space_or_tab();
-        let rest = tmp_cursor.get_remainder();
+        // Match in place to avoid copying the rest of the line at each nesting
+        // level. Each skipped space or tab occupies one byte, regardless of its
+        // column width.
+        let position = cursor.get_next_non_space_position();
+        let offset = cursor.get_byte_position()
+            + usize::try_from(position - cursor.get_position()).unwrap_or(0);
+        let marker = cursor
+            .get_next_non_space_character()
+            .and_then(|c| c.chars().next());
+        let rest = cursor.get_line().get(offset..).unwrap_or("");
 
         let mut data = ListData {
             marker_offset: indent,
             ..ListData::default()
         };
         let marker_length;
-        if preg::is_match(&self.list_marker_regex()?, &rest)? {
+        let marker_bytes;
+        if let Some(marker) = marker
+            && self.is_bullet_marker(marker)?
+        {
             TYPE_BULLET.clone_into(&mut data.r#type);
             data.delimiter = None;
-            data.bullet_char = rest.get(..1).map(str::to_owned);
+            data.bullet_char = Some(marker.to_string());
             marker_length = 1;
-        } else if let Some(matches) = regex_helper::match_first("/^(\\d{1,9})([.)])/", &rest, 0)?
+            marker_bytes = marker.len_utf8();
+        } else if let Some(matches) = regex_helper::match_first("/^(\\d{1,9})([.)])/", rest, 0)?
             .filter(|m| !in_paragraph || m[1].parse::<i64>().ok() == Some(1))
         {
             TYPE_ORDERED.clone_into(&mut data.r#type);
@@ -186,21 +204,24 @@ impl ListBlockStartParser {
                 .to_owned(),
             );
             data.bullet_char = None;
-            marker_length = i64::try_from(matches[0].len()).unwrap_or(i64::MAX);
+            marker_bytes = matches[0].len();
+            marker_length = i64::try_from(marker_bytes).unwrap_or(i64::MAX);
         } else {
             return Ok(None);
         }
 
         // Make sure we have spaces after
-        let next_char = tmp_cursor.peek(marker_length);
+        let next_char = cursor.get_character(Some(position + marker_length));
         if !matches!(next_char, None | Some("\t" | " ")) {
             return Ok(None);
         }
 
-        // If it interrupts paragraph, make sure first line isn't blank
+        // An empty list item cannot interrupt a paragraph.
         if in_paragraph
-            && regex_helper::match_at(regex_helper::REGEX_NON_SPACE, &rest, marker_length)?
-                .is_none_or(|position| position == 0)
+            && rest
+                .bytes()
+                .skip(marker_bytes)
+                .all(|b| matches!(b, b' ' | b'\t' | b'\x0c' | b'\x0b' | b'\r' | b'\n'))
         {
             return Ok(None);
         }
@@ -235,29 +256,28 @@ impl ListBlockStartParser {
         marker_length + spaces_after_marker
     }
 
-    fn list_marker_regex(&self) -> Result<String> {
-        if let Some(regex) = self.list_marker_regex.borrow().as_ref() {
-            return Ok(regex.clone());
+    /// Whether `marker` starts a bullet list item. Each configured string
+    /// contributes every character it contains.
+    fn is_bullet_marker(&self, marker: char) -> Result<bool> {
+        if let Some(markers) = self.bullet_markers.borrow().as_ref() {
+            return Ok(markers.contains(&marker));
         }
 
-        // No configuration given - use the defaults
-        let regex = match self.config.borrow().as_ref() {
-            None => "/^[*+-]/".to_owned(),
-            Some(config) => {
-                let markers: Vec<u8> = match config.get("commonmark/unordered_list_markers")? {
-                    Value::Array(markers) => markers
-                        .iter()
-                        .filter_map(|(_, marker)| ops::to_string(marker).ok())
-                        .flat_map(|marker| marker.as_bytes().to_vec())
-                        .collect(),
-                    _ => Vec::new(),
-                };
-                let quoted = php2rust_regex::preg_quote(&markers, Some(b'/'));
-                format!("/^[{}]/", String::from_utf8_lossy(&quoted))
-            }
+        let markers: HashSet<char> = match self.config.borrow().as_ref() {
+            // No configuration given - use the defaults
+            None => HashSet::from(['*', '+', '-']),
+            Some(config) => match config.get("commonmark/unordered_list_markers")? {
+                Value::Array(markers) => markers
+                    .iter()
+                    .filter_map(|(_, marker)| ops::to_string(marker).ok())
+                    .flat_map(|marker| marker.to_string_lossy().chars().collect::<Vec<_>>())
+                    .collect(),
+                _ => HashSet::new(),
+            },
         };
-        *self.list_marker_regex.borrow_mut() = Some(regex.clone());
-        Ok(regex)
+        let is_marker = markers.contains(&marker);
+        *self.bullet_markers.borrow_mut() = Some(markers);
+        Ok(is_marker)
     }
 }
 

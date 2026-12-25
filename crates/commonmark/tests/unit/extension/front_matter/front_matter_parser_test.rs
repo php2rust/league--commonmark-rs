@@ -39,6 +39,19 @@ fn testWithFrontMatter() {
 }
 
 #[test]
+fn testWithFrontMatterOnlyAndNoTrailingNewline() {
+    let parsed_data = symfony_parser()
+        .parse("---\ntitle: Hello World!\nlayout: home\n---")
+        .unwrap();
+
+    assert_eq!(
+        parsed_data.get_front_matter(),
+        json(r#"{"title": "Hello World!", "layout": "home"}"#)
+    );
+    assert_eq!(parsed_data.get_content(), "");
+}
+
+#[test]
 fn testWithFrontMatterThatsJustAString() {
     let markdown = "---\nHello World!\n---\nYay\n---";
 
@@ -126,6 +139,9 @@ fn provide_delimiter_edge_cases() -> Vec<String> {
             "---",
             "",
             "---\nÅ---\nbody",
+            "---\nÅ---\nb\n---\nbody",
+            "---\nÅ\n---\n\nÅ",
+            "---\na\u{85}---\nbody",
         ]
         .map(str::to_owned),
     );
@@ -133,18 +149,21 @@ fn provide_delimiter_edge_cases() -> Vec<String> {
 }
 
 /// The scanner must find the delimiters exactly where
-/// `/\A---\R.*?\R---\R/s` does.
+/// `/\A---\R.*?\R---(?:\R|\z)/s` would if `\R` excluded U+0085.
 #[test]
-fn testDelimitersAreFoundWhereTheOriginalRegexFoundThem() {
+fn testDelimitersAreFoundWhereTheEquivalentRegexFindsThem() {
     for markdown in provide_delimiter_edge_cases() {
-        let matched = preg::captures("/\\A---\\R.*?\\R---\\R/s", &markdown)
-            .unwrap()
-            .and_then(|matches| matches.into_iter().next().flatten());
+        let matched = preg::captures(
+            "/\\A---(?!\\x85)\\R.*?(?!\\x85)\\R---(?:(?!\\x85)\\R|\\z)/su",
+            &markdown,
+        )
+        .unwrap()
+        .and_then(|matches| matches.into_iter().next().flatten());
         let (expected_front_matter, expected_content) = matched.map_or_else(
             || (Value::Null, markdown.clone()),
             |matched| {
                 (
-                    Value::from(preg::replace("/---\\R$/", "", &matched).unwrap()),
+                    Value::from(preg::replace("/---\\R?$/", "", &matched).unwrap()),
                     preg::replace("/\\A\\R+/", "", &markdown[matched.len()..]).unwrap(),
                 )
             },
@@ -161,4 +180,29 @@ fn testDelimitersAreFoundWhereTheOriginalRegexFoundThem() {
         );
         assert_eq!(parsed_data.get_content(), expected_content, "{markdown:?}");
     }
+}
+
+#[test]
+fn testDelimiterInTheMiddleOfALineDoesNotCloseFrontMatter() {
+    // provideDelimitersAfterMultibyteCharacters(): the last byte of these
+    // letters is \x85
+    for markdown in ["---\na: х---\n", "---\na: х---", "---\na: Å---\nbody"] {
+        let parsed_data = symfony_parser().parse(markdown).unwrap();
+
+        assert!(parsed_data.get_front_matter().is_null(), "{markdown}");
+        assert_eq!(parsed_data.get_content(), markdown);
+    }
+}
+
+#[test]
+fn testMultibyteCharactersAreNotCountedAsNewlines() {
+    let parsed_data = symfony_parser()
+        .parse("---\ntitle: хх\nname: Å\nsize: ⅓\n---\n\n# H")
+        .unwrap();
+
+    assert_eq!(
+        parsed_data.get_front_matter(),
+        json(r#"{"title": "хх", "name": "Å", "size": "⅓"}"#)
+    );
+    assert_eq!(parsed_data.get_lines(), [(7, "# H")]);
 }
