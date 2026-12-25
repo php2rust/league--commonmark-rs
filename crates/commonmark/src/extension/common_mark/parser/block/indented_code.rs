@@ -42,6 +42,20 @@ impl BlockContinueParserInterface for IndentedCodeParser {
         self.block.clone()
     }
 
+    fn try_continue_without_cursor(&mut self, line: &str) -> bool {
+        // Anything but four literal spaces (tabs, shorter indents, the line
+        // ending the block) goes through the cursor
+        let Some(code) = line
+            .strip_prefix("    ")
+            .or_else(|| line.is_empty().then_some(""))
+        else {
+            return false;
+        };
+
+        self.strings.push(code.to_owned());
+        true
+    }
+
     fn try_continue(
         &mut self,
         cursor: &mut Cursor,

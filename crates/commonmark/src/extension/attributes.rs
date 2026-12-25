@@ -17,6 +17,8 @@ use crate::environment::{Aware, Environment, ExtensionInterface};
 use crate::event::{DOCUMENT_PARSED_EVENT, DocumentParsedEvent};
 use crate::exception::Result;
 use crate::extension::common_mark::node::block::{FencedCode, ListBlock, ListItem};
+use crate::extension::description_list::Description;
+use crate::node::block::Paragraph;
 use crate::node::{ABSTRACT_BLOCK, ABSTRACT_INLINE, Node, NodeValue, STRING_CONTAINER_INTERFACE};
 use crate::parser::block::{
     BlockContinue, BlockContinueParserInterface, BlockStart, BlockStartParserInterface,
@@ -748,6 +750,17 @@ impl AttributesListener {
                         .parent()
                         .and_then(|list| list.downcast::<ListBlock>().map(|l| l.tight))
                         .unwrap_or(false)
+                {
+                    target = parent;
+                }
+
+                // The paragraphs of a tight description are rendered without
+                // their <p> tags
+                if target.is::<Paragraph>()
+                    && let Some(parent) = target.parent()
+                    && parent
+                        .downcast::<Description>()
+                        .is_some_and(|description| description.is_tight())
                 {
                     target = parent;
                 }

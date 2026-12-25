@@ -54,7 +54,26 @@ impl InlineParserEngine {
     ///
     /// When a parser or a delimiter processor fails.
     pub fn parse(&self, contents: &str, block: &Node) -> Result<()> {
-        let contents = contents.trim_matches([' ', '\t', '\n', '\r', '\0', '\u{b}']);
+        // Unlike the other whitespace, form feeds are only trimmed from the
+        // end, as in cmark
+        let contents = contents
+            .trim_end_matches([' ', '\t', '\n', '\r', '\0', '\u{b}', '\u{c}'])
+            .trim_start_matches([' ', '\t', '\n', '\r', '\0', '\u{b}']);
+
+        // Have all parsers look at the line to determine what they might
+        // want to parse and what positions they exist at
+        let candidates = self.match_parsers(contents);
+
+        // Without candidates there are no delimiters to process, so the
+        // result is just the text
+        if candidates.is_empty() {
+            if !contents.is_empty() {
+                Self::add_plain_text(contents, block)?;
+            }
+            adjacent_text_merger::merge_child_nodes(block);
+            return Ok(());
+        }
+
         let cursor = Cursor::new(contents);
         let max = ops::to_int(
             &self
@@ -65,11 +84,9 @@ impl InlineParserEngine {
         let mut context =
             InlineParserContext::new(cursor, block.clone(), self.reference_map.clone(), max);
 
-        // Have all parsers look at the line to determine what they might
-        // want to parse and what positions they exist at
         let mut last_position = -1;
         let mut parsed = true;
-        for (key, sets) in self.match_parsers(contents) {
+        for (key, sets) in candidates {
             let match_position = key.div_euclid(self.slot_count);
             if match_position != last_position {
                 if !parsed {

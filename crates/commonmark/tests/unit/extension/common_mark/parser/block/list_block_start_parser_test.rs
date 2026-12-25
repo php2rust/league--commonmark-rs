@@ -8,7 +8,7 @@ use commonmark::extension::common_mark::node::block::{
 use commonmark::extension::common_mark::parser::block::list::ListBlockStartParser;
 use commonmark::parser::Cursor;
 use commonmark::parser::block::document_block_parser::DocumentBlockParser;
-use commonmark::parser::block::{BlockStart, BlockStartParserInterface, shared};
+use commonmark::parser::block::{BlockStart, BlockStartParserInterface, ParagraphParser, shared};
 use commonmark::parser::markdown_parser::MarkdownParserState;
 use commonmark::reference::shared_reference_map;
 
@@ -16,17 +16,29 @@ use crate::unit::renderer::fake_child_node_renderer::create_configuration;
 
 /// Stands in for `createMock(MarkdownParserStateInterface::class)`: the
 /// mock's parsers are neither a paragraph nor a list.
-fn parser_state() -> MarkdownParserState {
+pub fn parser_state() -> MarkdownParserState {
     let document = shared(DocumentBlockParser::new(shared_reference_map()));
     MarkdownParserState::new(document.clone(), document)
 }
 
 fn try_start(line: &str, config: &str) -> Result<Option<BlockStart>> {
-    let mut cursor = Cursor::new(line);
+    try_start_at(&mut Cursor::new(line), config, &parser_state())
+}
 
+fn try_start_at(
+    cursor: &mut Cursor,
+    config: &str,
+    state: &MarkdownParserState,
+) -> Result<Option<BlockStart>> {
     let parser = ListBlockStartParser::default();
     parser.set_configuration(&create_configuration(config))?;
-    parser.try_start(&mut cursor, &parser_state())
+    parser.try_start(cursor, state)
+}
+
+/// The mock whose `getLastMatchedBlockParser()` is a paragraph parser.
+fn paragraph_state() -> MarkdownParserState {
+    let paragraph = shared(ParagraphParser::new());
+    MarkdownParserState::new(paragraph.clone(), paragraph)
 }
 
 /// The list block and the list item that the start holds.
@@ -135,4 +147,94 @@ fn testInvalidListMarkerConfiguration() {
         "{error}"
     );
     assert!(error.message().contains("expects to be list"), "{error}");
+}
+
+#[test]
+fn testCustomMarkerAfterMultibytePrefixAndTab() {
+    let mut cursor = Cursor::new("é\t^ item");
+    cursor.advance();
+
+    let start = try_start_at(
+        &mut cursor,
+        r#"{"commonmark": {"unordered_list_markers": ["^"]}}"#,
+        &parser_state(),
+    )
+    .unwrap();
+
+    let (block, _) = list_and_item(start);
+    assert_eq!(block.list_data.bullet_char.as_deref(), Some("^"));
+    assert_eq!(block.list_data.marker_offset, 3);
+    assert_eq!(cursor.get_remainder(), "item");
+}
+
+#[test]
+fn testEmptyMultibyteBulletCannotInterruptParagraph() {
+    let mut cursor = Cursor::new("•");
+
+    let start = try_start_at(
+        &mut cursor,
+        r#"{"commonmark": {"unordered_list_markers": ["•"]}}"#,
+        &paragraph_state(),
+    )
+    .unwrap();
+
+    assert!(start.is_none());
+    assert_eq!(cursor.get_position(), 0);
+}
+
+#[test]
+fn testMultibyteBulletCharIsTheFullCharacter() {
+    let mut cursor = Cursor::new("é\t• item");
+    cursor.advance();
+
+    let start = try_start_at(
+        &mut cursor,
+        r#"{"commonmark": {"unordered_list_markers": ["-", "•"]}}"#,
+        &parser_state(),
+    )
+    .unwrap();
+
+    let (block, _) = list_and_item(start);
+    assert_eq!(block.list_data.bullet_char.as_deref(), Some("•"));
+    assert_eq!(block.list_data.marker_offset, 3);
+    assert_eq!(block.list_data.padding, 2);
+    assert_eq!(cursor.get_remainder(), "item");
+}
+
+#[test]
+fn testMultibyteBulletDoesNotMatchCharactersSharingItsLeadByte() {
+    for line in ["– item", "€ item"] {
+        let mut cursor = Cursor::new(line);
+        let start = try_start_at(
+            &mut cursor,
+            r#"{"commonmark": {"unordered_list_markers": ["-", "•"]}}"#,
+            &parser_state(),
+        )
+        .unwrap();
+
+        assert!(start.is_none(), "{line}");
+        assert_eq!(cursor.get_position(), 0);
+    }
+}
+
+#[test]
+fn testEmptyOrderedItemAfterPrefixCannotInterruptParagraph() {
+    let mut cursor = Cursor::new("é 1) \t");
+    cursor.advance();
+
+    let start = try_start_at(&mut cursor, "{}", &paragraph_state()).unwrap();
+
+    assert!(start.is_none());
+    assert_eq!(cursor.get_position(), 1);
+}
+
+#[test]
+fn testDoesNotSearchAheadForListMarkers() {
+    let mut cursor = Cursor::new("> x 1. - item");
+    cursor.advance_by(2, false);
+
+    let start = try_start_at(&mut cursor, "{}", &parser_state()).unwrap();
+
+    assert!(start.is_none());
+    assert_eq!(cursor.get_position(), 2);
 }

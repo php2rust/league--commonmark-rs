@@ -8,13 +8,16 @@
     reason = "the parser and the renderer are shared like PHP objects by the environment"
 )]
 
+use std::iter;
 use std::rc::Rc;
 
 use php_value::Value;
 
 use crate::environment::{Aware, Environment, ExtensionInterface};
 use crate::exception::Result;
+use crate::extension::attributes::Attributes;
 use crate::extension::common_mark::node::block::ListItem;
+use crate::extension::footnote::node::Footnote;
 use crate::node::block::Paragraph;
 use crate::node::{ABSTRACT_INLINE, Node, NodeValue};
 use crate::parser::InlineParserContext;
@@ -99,13 +102,22 @@ impl InlineParserInterface for TaskListItemMarkerParser {
     fn parse(&self, inline_context: &mut InlineParserContext) -> Result<bool> {
         let container = inline_context.get_container().clone();
 
-        // Checkbox must come at the beginning of the first paragraph of the list item
+        // The first block of the list item must be a paragraph starting with
+        // the marker
         if container.has_children()
             || !(container.is::<Paragraph>()
                 && container
                     .parent()
                     .is_some_and(|parent| parent.is::<ListItem>()))
         {
+            return Ok(false);
+        }
+
+        // Attributes and footnote definitions are moved out of the item after
+        // parsing.
+        let first_block = iter::successors(container.previous(), Node::previous)
+            .all(|previous| previous.is::<Attributes>() || previous.is::<Footnote>());
+        if !first_block {
             return Ok(false);
         }
 

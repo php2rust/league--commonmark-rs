@@ -94,16 +94,16 @@ impl ExtensionInterface for FootnoteExtension {
                 0,
             )?;
 
+        let fix_orphaned = Rc::new(FixOrphanedFootnotesAndRefsListener::default());
+        let target = Rc::clone(&fix_orphaned);
         environment.add_event_listener_on(
             DOCUMENT_PARSED_EVENT,
-            Rc::new(|event| {
+            Rc::new(move |event| {
                 event
                     .downcast_mut::<DocumentParsedEvent>()
-                    .map_or(Ok(()), |event| {
-                        FixOrphanedFootnotesAndRefsListener::on_document_parsed(event)
-                    })
+                    .map_or(Ok(()), |event| target.on_document_parsed(event))
             }),
-            &FixOrphanedFootnotesAndRefsListener,
+            fix_orphaned.as_ref(),
             30,
         )?;
         environment.add_event_listener_on(

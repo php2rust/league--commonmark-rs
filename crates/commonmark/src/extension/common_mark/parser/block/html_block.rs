@@ -141,10 +141,12 @@ impl HtmlBlockStartParser {
             return false;
         }
 
-        // Even lazy ones
+        // Even lazy ones. Other blocks that accept lazy continuation lines,
+        // such as tables, are not paragraphs, so they can be interrupted.
         !parser_state
             .get_active_block_parser()
             .borrow()
-            .can_have_lazy_continuation_lines()
+            .get_block()
+            .is::<Paragraph>()
     }
 }

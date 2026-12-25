@@ -1,7 +1,7 @@
 //! Block parsing: the parsers that start blocks and the parsers that
 //! continue them.
 //!
-//! Upstream: league/commonmark src/Parser/Block/BlockStart.php src/Parser/Block/BlockContinue.php src/Parser/Block/BlockStartParserInterface.php src/Parser/Block/BlockContinueParserInterface.php src/Parser/Block/BlockContinueParserWithInlinesInterface.php src/Parser/Block/AbstractBlockContinueParser.php
+//! Upstream: league/commonmark src/Parser/Block/BlockStart.php src/Parser/Block/BlockContinue.php src/Parser/Block/BlockStartParserInterface.php src/Parser/Block/BlockContinueParserInterface.php src/Parser/Block/BlockContinueParserWithInlinesInterface.php src/Parser/Block/BlockContinueParserWithFastPathInterface.php src/Parser/Block/AbstractBlockContinueParser.php
 
 #![expect(
     clippy::disallowed_types,
@@ -27,7 +27,8 @@ use crate::exception::Result;
 use crate::node::Node;
 
 /// `BlockContinueParserInterface` (with the optional
-/// `BlockContinueParserWithInlinesInterface`). The defaults are
+/// `BlockContinueParserWithInlinesInterface` and
+/// `BlockContinueParserWithFastPathInterface`). The defaults are
 /// `AbstractBlockContinueParser`'s.
 pub trait BlockContinueParserInterface: AsAnyParser + fmt::Debug {
     /// `getBlock()`.
@@ -69,6 +70,21 @@ pub trait BlockContinueParserInterface: AsAnyParser + fmt::Debug {
     fn add_line(&mut self, line: &str) -> Result<()> {
         let _ = line;
         Ok(())
+    }
+
+    /// `tryContinueWithoutCursor($line)` of a
+    /// `BlockContinueParserWithFastPathInterface`: adds the full line to the
+    /// block and returns true, or changes nothing and returns false.
+    ///
+    /// The `MarkdownParser` only calls this when this parser's block is the
+    /// only open block besides the document. Accepting a line must have the
+    /// same effect as `try_continue()` with a result that is not finalizing,
+    /// followed by `add_line()` with the rest of the line. It also skips the
+    /// block start parsers, so it is for leaf blocks without lazy
+    /// continuation lines only.
+    fn try_continue_without_cursor(&mut self, line: &str) -> bool {
+        let _ = line;
+        false
     }
 
     /// `closeBlock()`.
@@ -152,6 +168,7 @@ pub struct BlockStart {
     cursor_state: Option<CursorState>,
     replace_active_block_parser: bool,
     is_aborting: bool,
+    line_offsets: Vec<Option<i64>>,
 }
 
 impl BlockStart {
@@ -187,6 +204,23 @@ impl BlockStart {
     pub const fn replace_active_block_parser(mut self) -> Self {
         self.replace_active_block_parser = true;
         self
+    }
+
+    /// `withLineOffsets(...$lineOffsets)`: how many lines before the current
+    /// one each new block starts, in the same order as the parsers.
+    ///
+    /// This is for block starts that split up the paragraph they replace.
+    /// Without an offset, a block starts where the replaced block did, or on
+    /// the current line if nothing is replaced.
+    #[must_use]
+    pub fn with_line_offsets(mut self, line_offsets: Vec<Option<i64>>) -> Self {
+        self.line_offsets = line_offsets;
+        self
+    }
+
+    /// `getLineOffsets()`.
+    pub fn get_line_offsets(&self) -> &[Option<i64>] {
+        &self.line_offsets
     }
 
     /// `BlockStart::none()`.

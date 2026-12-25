@@ -17,6 +17,7 @@ use crate::parser::block::{
     BlockContinue, BlockContinueParserInterface, BlockStart, BlockStartParserInterface,
     SharedBlockContinueParser, shared,
 };
+use crate::parser::cursor::INDENT_LEVEL;
 use crate::parser::inline::{InlineParserInterface, InlineParserMatch};
 use crate::parser::{Cursor, InlineParserContext, MarkdownParserState};
 use crate::reference::Reference;
@@ -83,7 +84,11 @@ impl AnonymousFootnoteRefParser {
 
 impl InlineParserInterface for AnonymousFootnoteRefParser {
     fn get_match_definition(&self) -> InlineParserMatch {
-        InlineParserMatch::regex("\\^\\[([^\\]]+)\\]")
+        // The note may contain bracket pairs, such as links or citations;
+        // otherwise it ends at the first "]". Looking for pairs stops at the
+        // next "^[" so that many unclosed notes aren't each scanned to the
+        // end.
+        InlineParserMatch::regex(r"\^\[((?:[^\[\]^]++|\^(?!\[)|\[[^\[\]]*+\])++|[^\]]+)\]")
     }
 
     fn parse(&self, inline_context: &mut InlineParserContext) -> Result<bool> {
@@ -108,7 +113,6 @@ impl InlineParserInterface for AnonymousFootnoteRefParser {
 #[derive(Debug)]
 pub struct FootnoteParser {
     block: Node,
-    indentation: Option<i64>,
 }
 
 impl FootnoteParser {
@@ -116,7 +120,6 @@ impl FootnoteParser {
     pub fn new(reference: Reference) -> Self {
         Self {
             block: Footnote::node(reference),
-            indentation: None,
         }
     }
 }
@@ -136,8 +139,7 @@ impl BlockContinueParserInterface for FootnoteParser {
         }
 
         if cursor.is_indented() {
-            let indentation = *self.indentation.get_or_insert_with(|| cursor.get_indent());
-            cursor.advance_by(indentation, true);
+            cursor.advance_by(INDENT_LEVEL, true);
 
             return Ok(Some(BlockContinue::at(cursor)));
         }
@@ -210,7 +212,7 @@ impl InlineParserInterface for FootnoteRefParser {
 }
 
 /// `FootnoteStartParser::REGEX_DEFINITION`.
-const REGEX_DEFINITION: &str = "/^\\[\\^([^\\s^\\]]+)\\]\\:(?:\\s|$)/";
+const REGEX_DEFINITION: &str = "/^\\[\\^([^\\s^\\]]+)\\]\\:\\s?/";
 
 /// `FootnoteStartParser`: `[^label]:` starts a footnote definition.
 #[derive(Debug, Default, Clone, Copy)]

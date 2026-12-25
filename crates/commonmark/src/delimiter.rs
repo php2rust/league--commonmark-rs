@@ -335,6 +335,22 @@ impl DelimiterStack {
         self.remove_delimiter(delimiter);
     }
 
+    /// `nearestOpenerOnStack($openers)`: the last of the given openers that
+    /// is still on the stack; the ones after it are dropped.
+    fn nearest_opener_on_stack(&self, openers: &mut Vec<DelimiterId>) -> Option<DelimiterId> {
+        while let Some(&opener) = openers.last() {
+            // remove_delimiter() clears both links, and a delimiter still on
+            // the stack without either is the top
+            let delimiter = &self.delimiters[opener];
+            if delimiter.previous.is_some() || delimiter.next.is_some() || self.top == Some(opener)
+            {
+                return Some(opener);
+            }
+            openers.pop();
+        }
+        None
+    }
+
     /// `removeDelimitersBetween($opener, $closer)` (private in PHP;
     /// upstream's tests call it).
     pub fn remove_delimiters_between(&mut self, opener: DelimiterId, closer: DelimiterId) {
@@ -400,6 +416,36 @@ impl DelimiterStack {
         opener
     }
 
+    /// The search of `processDelimiters()` for the opener of `closer`, from
+    /// `nearest` down to `lowest_position`: the opener with the number of
+    /// delimiters to use, and whether there was a potential opener.
+    fn find_opener(
+        &mut self,
+        nearest: Option<DelimiterId>,
+        closer: DelimiterId,
+        lowest_position: i64,
+        delimiter_processor: &dyn DelimiterProcessorInterface,
+    ) -> Result<(Option<(DelimiterId, i64)>, bool)> {
+        let opening_delimiter_char = delimiter_processor.get_opening_character();
+        let mut potential_opener_found = false;
+        let mut opener = nearest;
+        while let Some(o) = opener
+            && self.get_index(Some(o)) >= lowest_position
+        {
+            let delimiter = &self.delimiters[o];
+            if delimiter.can_open && delimiter.char == opening_delimiter_char {
+                potential_opener_found = true;
+                let use_delims =
+                    delimiter_processor.get_delimiter_use(delimiter, &self.delimiters[closer])?;
+                if use_delims > 0 {
+                    return Ok((Some((o, use_delims)), true));
+                }
+            }
+            opener = delimiter.previous;
+        }
+        Ok((None, potential_opener_found))
+    }
+
     /// `processDelimiters($stackBottom, $processors)`.
     ///
     /// # Errors
@@ -411,6 +457,9 @@ impl DelimiterStack {
         processors: &DelimiterProcessorCollection,
     ) -> Result<()> {
         let mut openers_bottom: HashMap<String, i64> = HashMap::new();
+        // Potential openers for processors that never move the nodes between
+        // a pair, by character
+        let mut non_wrapping_openers: HashMap<String, Vec<DelimiterId>> = HashMap::new();
         let stack_bottom_position = self.bottom_position(stack_bottom);
 
         // Find first closer above stackBottom
@@ -420,12 +469,21 @@ impl DelimiterStack {
         while let Some(c) = closer {
             let closing_delimiter_char = self.delimiters[c].char.clone();
             let delimiter_processor = processors.get_delimiter_processor(&closing_delimiter_char);
-            let Some(delimiter_processor) =
-                delimiter_processor.filter(|_| self.delimiters[c].can_close)
-            else {
+            let Some(delimiter_processor) = delimiter_processor else {
                 closer = self.delimiters[c].next;
                 continue;
             };
+            let non_wrapping = delimiter_processor.is_non_wrapping();
+            if !self.delimiters[c].can_close {
+                if non_wrapping && self.delimiters[c].can_open {
+                    non_wrapping_openers
+                        .entry(closing_delimiter_char)
+                        .or_default()
+                        .push(c);
+                }
+                closer = self.delimiters[c].next;
+                continue;
+            }
 
             let cache_key = delimiter_processor.get_cache_key(&self.delimiters[c]);
             let cacheable = cache_key.is_some();
@@ -433,35 +491,25 @@ impl DelimiterStack {
                 cache_key.unwrap_or_else(|| closing_delimiter_char.clone());
 
             let opening_delimiter_char = delimiter_processor.get_opening_character();
-            let mut use_delims = 0;
-            let mut opener_found = false;
-            let mut potential_opener_found = false;
-            let mut opener = self.delimiters[c].previous;
-            while let Some(o) = opener {
-                let opener_position = self.get_index(Some(o));
-                if !(opener_position > stack_bottom_position
-                    && opener_position
-                        >= openers_bottom
-                            .get(&openers_bottom_cache_key)
-                            .copied()
-                            .unwrap_or(0))
-                {
-                    break;
-                }
-                if self.delimiters[o].can_open && self.delimiters[o].char == opening_delimiter_char
-                {
-                    potential_opener_found = true;
-                    use_delims = delimiter_processor
-                        .get_delimiter_use(&self.delimiters[o], &self.delimiters[c])?;
-                    if use_delims > 0 {
-                        opener_found = true;
-                        break;
-                    }
-                }
-                opener = self.delimiters[o].previous;
-            }
+            let nearest = if non_wrapping {
+                // Pairs of these leave the delimiters between them on the
+                // stack, so start from the nearest opener of this kind instead
+                // of walking back over those delimiters for every closer
+                non_wrapping_openers
+                    .get_mut(&opening_delimiter_char)
+                    .and_then(|openers| self.nearest_opener_on_stack(openers))
+            } else {
+                self.delimiters[c].previous
+            };
+            let lowest_position = openers_bottom
+                .get(&openers_bottom_cache_key)
+                .copied()
+                .unwrap_or(0)
+                .max(stack_bottom_position + 1);
+            let (opener, potential_opener_found) =
+                self.find_opener(nearest, c, lowest_position, &*delimiter_processor)?;
 
-            let (Some(o), true) = (opener, opener_found) else {
+            let Some((o, use_delims)) = opener else {
                 // Set lower bound for future searches
                 if !potential_opener_found || cacheable {
                     let index = self.get_index(Some(c));
@@ -475,6 +523,12 @@ impl DelimiterStack {
                     self.remove_delimiter(c);
                     closer = next;
                 } else {
+                    if non_wrapping && self.delimiters[c].can_open {
+                        non_wrapping_openers
+                            .entry(closing_delimiter_char)
+                            .or_default()
+                            .push(c);
+                    }
                     closer = self.delimiters[c].next;
                 }
 
@@ -495,12 +549,15 @@ impl DelimiterStack {
                 node.set_literal(literal.get(..keep).unwrap_or_default());
             }
 
-            self.remove_delimiters_between(o, c);
-            // The delimiter processor can re-parent the nodes between opener
-            // and closer, so make sure they're contiguous already. Exclusive
-            // because we want to keep opener/closer themselves. Not needed
-            // when the processor never moves the nodes between them.
-            if !delimiter_processor.is_non_wrapping() {
+            // A processor that never moves the nodes between opener and closer
+            // leaves the delimiters between them on the stack, so they can
+            // still pair with delimiters outside (as in commonmark.js and
+            // cmark)
+            if !non_wrapping {
+                self.remove_delimiters_between(o, c);
+                // The delimiter processor can re-parent the nodes between
+                // opener and closer, so make sure they're contiguous already.
+                // Exclusive because we want to keep opener/closer themselves.
                 adjacent_text_merger::merge_text_nodes_between_exclusive(
                     &opener_node,
                     &closer_node,

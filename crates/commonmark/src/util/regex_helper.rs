@@ -83,7 +83,7 @@ pub const REGEX_NON_SPACE: &str = r"/[^ \t\f\v\r\n]/";
 /// `RegexHelper::REGEX_WHITESPACE_CHAR`.
 pub const REGEX_WHITESPACE_CHAR: &str = r"/^[ \t\n\x0b\x0c\x0d]/";
 /// `RegexHelper::REGEX_UNICODE_WHITESPACE_CHAR`.
-pub const REGEX_UNICODE_WHITESPACE_CHAR: &str = r"/^\pZ|\s/u";
+pub const REGEX_UNICODE_WHITESPACE_CHAR: &str = r"/^[\p{Zs}\t\n\f\r]/u";
 /// `RegexHelper::REGEX_THEMATIC_BREAK`.
 pub const REGEX_THEMATIC_BREAK: &str =
     r"/^(?:(?:\*[ \t]*+){3,}+|(?:_[ \t]*+){3,}+|(?:-[ \t]*+){3,}+)$/";
@@ -157,25 +157,28 @@ pub fn match_first(pattern: &str, subject: &str, offset: usize) -> Result<Option
     })
 }
 
-/// `unescape($string)`: backslash escapes, then entities.
+/// `unescape($string)`: backslash escapes and entities.
+///
+/// Both are replaced in one pass, so the `&` of an escaped entity such as
+/// `\&copy;` does not start a new entity.
 pub fn unescape(string: &str) -> Result<String> {
-    let all_escaped_char = format!("/\\\\({PARTIAL_ESCAPABLE})/");
-
-    // Neither pattern can match without its first character, and
+    // The pattern cannot match without one of these characters, and
     // php2rust-regex counts backtracking over the whole subject, so long
-    // strings without one are not searched.
-    let escaped = if string.contains('\\') {
-        preg::replace(&all_escaped_char, "$1", string)?
-    } else {
-        string.to_owned()
-    };
-    if !escaped.contains('&') {
-        return Ok(escaped);
+    // strings without them are not searched.
+    if !string.contains(['\\', '&']) {
+        return Ok(string.to_owned());
     }
 
-    preg::replace_callback(&format!("/{PARTIAL_ENTITY}/i"), &escaped, |e| {
-        Html5EntityDecoder::decode(e[0].unwrap_or(""))
-    })
+    preg::replace_callback(
+        &format!("/\\\\({PARTIAL_ESCAPABLE})|{PARTIAL_ENTITY}/i"),
+        string,
+        |matches| {
+            matches.get(1).copied().flatten().map_or_else(
+                || Html5EntityDecoder::decode(matches[0].unwrap_or("")),
+                ToOwned::to_owned,
+            )
+        },
+    )
 }
 
 /// `getHtmlBlockOpenRegex($type)`.
@@ -187,7 +190,7 @@ pub fn get_html_block_open_regex(r#type: i64) -> Result<&'static str> {
         html_block::TYPE_4 => r"/^<![A-Z]/i",
         html_block::TYPE_5_CDATA => r"/^<!\[CDATA\[/i",
         html_block::TYPE_6_BLOCK_ELEMENT => {
-            r"%^</?+(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[123456]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|section|source|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?:\s++|[/]?+[>]|$)%i"
+            r"%^</?+(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[123456]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?:\s++|[/]?+[>]|$)%i"
         }
         html_block::TYPE_7_MISC_ELEMENT => {
             r#"/^(?:<[A-Za-z][A-Za-z0-9-]*+(?:\s+[A-Za-z_:][A-Za-z0-9:._-]*(?:\s*=\s*(?:[^"'=<>`\x00-\x20]+|'[^']*'|"[^"]*"))?)*+\s*+\/?+>|<\/[A-Za-z][A-Za-z0-9-]*+\s*+[>])\s*$/i"#

@@ -2,7 +2,9 @@
 
 use commonmark::converter::MarkdownConverter;
 use commonmark::environment::Environment;
+use commonmark::extension::attributes::AttributesExtension;
 use commonmark::extension::common_mark::CommonMarkCoreExtension;
+use commonmark::extension::footnote::FootnoteExtension;
 use commonmark::extension::task_list::TaskListExtension;
 use commonmark::share;
 use php_value::PhpArray;
@@ -106,4 +108,32 @@ And another which does not render the checkbox:
     let converter = MarkdownConverter::new(environment);
 
     assert_eq!(convert(&converter, input), expected);
+}
+
+#[test]
+fn testTaskMarkersAfterAttributesAndFootnoteDefinitions() {
+    let environment = Environment::new(&PhpArray::new()).unwrap();
+    environment
+        .add_extension(share(CommonMarkCoreExtension))
+        .unwrap();
+    environment.add_extension(share(TaskListExtension)).unwrap();
+    environment
+        .add_extension(share(AttributesExtension))
+        .unwrap();
+    environment.add_extension(share(FootnoteExtension)).unwrap();
+
+    let converter = MarkdownConverter::new(environment);
+
+    let html = convert(&converter, "- {.done}\n  [x] Ship it");
+    assert!(
+        html.contains(
+            r#"<li class="done"><input checked="" disabled="" type="checkbox"> Ship it</li>"#
+        ),
+        "{html}"
+    );
+    let html = convert(&converter, "- [^1]: note\n\n  [x] bar\n\n[^1]");
+    assert!(
+        html.contains(r#"<li><input checked="" disabled="" type="checkbox"> bar</li>"#),
+        "{html}"
+    );
 }

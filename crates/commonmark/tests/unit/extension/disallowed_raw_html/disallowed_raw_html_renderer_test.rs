@@ -8,6 +8,7 @@ use commonmark::extension::disallowed_raw_html::{
 use commonmark::node::inline::Text;
 use commonmark::renderer::NodeRendererInterface;
 use commonmark::share;
+use php2rust_regex::ini_set;
 
 use crate::support::json_array;
 use crate::unit::renderer::fake_child_node_renderer::{
@@ -108,4 +109,19 @@ fn testWithCustomSettings() {
             "{input}"
         );
     }
+}
+
+#[test]
+fn testRegexErrorIsNotTreatedAsNoMatch() {
+    // The settings are the thread's, and each test has its own thread. A tag list no other test uses, so the
+    // regex is compiled fresh under them
+    ini_set("pcre.jit", "0").unwrap();
+    ini_set("pcre.backtrack_limit", "1").unwrap();
+
+    let output = render(
+        "<script>alert(1)</script>",
+        r#"{"disallowed_raw_html": {"disallowed_tags": ["script", "regex-error-test"]}}"#,
+    );
+
+    assert_eq!(output, "&lt;script&gt;alert(1)&lt;/script&gt;");
 }

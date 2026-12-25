@@ -106,6 +106,14 @@ impl MarkdownParser {
         // replace NUL characters for security
         let line = line.replace('\0', "\u{FFFD}");
 
+        // Only a top-level block may skip the cursor; nested blocks need
+        // their containers to consume prefixes first.
+        if let [_, parser] = self.active_block_parsers.as_slice()
+            && parser.borrow_mut().try_continue_without_cursor(&line)
+        {
+            return Ok(());
+        }
+
         self.cursor = Cursor::new(&line);
 
         let Some(matches) = self.parse_block_continuation()? else {
@@ -114,6 +122,9 @@ impl MarkdownParser {
 
         let mut unmatched_blocks = self.active_block_parsers.len() - matches;
         let mut block_parser = Rc::clone(&self.active_block_parsers[matches - 1]);
+        // Active blocks are nested in each other, so this avoids walking up
+        // the tree for every new block
+        let mut nesting_level = matches - 1;
         let mut started_new_block = false;
 
         // Unless last matched container is a code block, try new container
@@ -129,7 +140,7 @@ impl MarkdownParser {
                 break;
             }
 
-            if block_parser.borrow().get_block().depth() >= self.max_nesting_level {
+            if i64::try_from(nesting_level).unwrap_or(i64::MAX) >= self.max_nesting_level {
                 break;
             }
 
@@ -158,10 +169,20 @@ impl MarkdownParser {
                 None
             };
 
-            for new_block_parser in block_start.get_block_parsers() {
-                block_parser = self.add_child(Rc::clone(new_block_parser), old_block_line_start)?;
+            let line_offsets = block_start.get_line_offsets();
+            for (i, new_block_parser) in block_start.get_block_parsers().iter().enumerate() {
+                let start_line = line_offsets
+                    .get(i)
+                    .copied()
+                    .flatten()
+                    .map_or(old_block_line_start, |offset| {
+                        Some(self.line_number - offset)
+                    });
+                block_parser = self.add_child(Rc::clone(new_block_parser), start_line)?;
                 try_block_starts = new_block_parser.borrow().is_container();
             }
+
+            nesting_level = self.active_block_parsers.len() - 1;
         }
 
         // What remains at the offset is a text line. Add the text to the

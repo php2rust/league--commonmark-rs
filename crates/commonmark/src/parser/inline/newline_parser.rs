@@ -20,19 +20,33 @@ impl InlineParserInterface for NewlineParser {
     }
 
     fn parse(&self, inline_context: &mut InlineParserContext) -> Result<bool> {
-        inline_context.get_cursor().advance_by(1, false);
-
         // Check previous inline for trailing spaces
         let mut spaces = 0;
         if let Some(last_inline) = inline_context.get_container().last_child()
             && let Some(mut text) = last_inline.downcast_mut::<Text>()
         {
-            let trimmed = text.literal.trim_end_matches(' ').to_owned();
-            spaces = text.literal.len() - trimmed.len();
-            if spaces > 0 {
-                text.literal = trimmed;
+            let mut keep = text.literal.trim_end_matches(' ').len();
+            spaces = text.literal.len() - keep;
+
+            // The text can end with a space from an entity such as `&#32;`
+            // followed by the typed ones, but only the typed spaces count
+            // towards a hard break and get removed
+            let cursor = inline_context.get_cursor();
+            let trailing = i64::try_from(spaces).unwrap_or(i64::MAX);
+            if spaces > 0 && cursor.peek(-trailing) != Some(" ") {
+                let typed = (1..trailing)
+                    .take_while(|&back| cursor.peek(-back) == Some(" "))
+                    .count();
+                if typed > 0 {
+                    keep += spaces - typed;
+                    spaces = typed;
+                }
             }
+
+            text.literal.truncate(keep);
         }
+
+        inline_context.get_cursor().advance_by(1, false);
 
         let break_type = if spaces >= 2 { HARDBREAK } else { SOFTBREAK };
         inline_context

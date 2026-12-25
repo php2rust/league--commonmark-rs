@@ -234,3 +234,42 @@ fn testMultibyteDetectionRegressionFromIssue951() {
     );
     assert_eq!(link.downcast::<Link>().unwrap().url, "https://url");
 }
+
+#[test]
+fn testNoMatchesWithAnEmptyOrPlainCell() {
+    let environment = environment();
+    environment
+        .add_inline_parser(
+            share(FakeInlineParser::new(InlineParserMatch::string("!"))),
+            0,
+        )
+        .unwrap();
+    let engine = InlineParserEngine::new(environment, shared_reference_map()).unwrap();
+    let paragraph = Node::new(Paragraph::default());
+
+    engine.parse(" \t ", &paragraph).unwrap();
+    assert!(!paragraph.has_children());
+
+    engine.parse("  café 中文  ", &paragraph).unwrap();
+    assert_eq!(paragraph.children().len(), 1);
+    assert_eq!(
+        paragraph.first_child().unwrap().literal().as_deref(),
+        Some("café 中文")
+    );
+}
+
+#[test]
+fn testNoMatchesStillMergesExistingText() {
+    let paragraph = Node::new(Paragraph::default());
+    paragraph.append_child(&Text::node("a")).unwrap();
+    paragraph.append_child(&Text::node("b")).unwrap();
+
+    let engine = InlineParserEngine::new(environment(), shared_reference_map()).unwrap();
+    engine.parse("c", &paragraph).unwrap();
+
+    assert_eq!(paragraph.children().len(), 1);
+    assert_eq!(
+        paragraph.first_child().unwrap().literal().as_deref(),
+        Some("abc")
+    );
+}

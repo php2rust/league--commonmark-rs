@@ -31,7 +31,7 @@ fn create_converter(config: &PhpArray) -> MarkdownToXmlConverter {
 #[test]
 fn testWithLocalData() {
     let tests = local_data("functional/extension/table_of_contents/xml", ".xml");
-    assert_eq!(tests.len(), 17);
+    assert_eq!(tests.len(), 18);
 
     let failures: Vec<String> = tests
         .iter()

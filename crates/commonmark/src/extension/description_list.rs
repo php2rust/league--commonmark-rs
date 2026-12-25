@@ -7,6 +7,7 @@
     reason = "parsers, listeners and renderers are shared like PHP objects by the environment"
 )]
 
+use std::iter;
 use std::rc::Rc;
 
 use php_value::Value;
@@ -24,7 +25,7 @@ use crate::parser::block::{
 };
 use crate::parser::{Cursor, InlineParserEngine, MarkdownParserState};
 use crate::renderer::{ChildNodeRendererInterface, NodeRendererInterface};
-use crate::util::html_element::{Closing, Html, HtmlElement};
+use crate::util::html_element::{Closing, Html, HtmlElement, attributes_from_array};
 
 /// `League\CommonMark\Extension\DescriptionList\Node\DescriptionList`.
 pub const DESCRIPTION_LIST: &str =
@@ -179,10 +180,17 @@ impl BlockStartParserInterface for DescriptionStartParser {
             return Ok(BlockStart::none());
         }
 
+        let start = cursor.get_position();
+
         cursor.advance_to_next_non_space_or_tab();
         if cursor.match_in_place(r"/\G:[ \t]+/")?.is_none() {
             return Ok(BlockStart::none());
         }
+
+        // Relative to the containing block, whose own markers or indentation
+        // come before `start`
+        let indentation = cursor.get_position() - start;
+        let description = |tight| shared(DescriptionContinueParser::new(tight, indentation));
 
         let terms = parser_state.get_paragraph_content();
 
@@ -193,14 +201,19 @@ impl BlockStartParserInterface for DescriptionStartParser {
             // we will replace
             let mut parsers = vec![shared(DescriptionListContinueParser::new())];
             parsers.extend(Self::split_terms(&terms));
-            parsers.push(shared(DescriptionContinueParser::new(
-                true,
-                cursor.get_position(),
-            )));
+            parsers.push(description(true));
+
+            // The list starts where the paragraph did, each term is on its
+            // own line, and the description is on this line
+            let offsets = i64::try_from(parsers.len() - 2).unwrap_or(i64::MAX);
+            let line_offsets = iter::once(None)
+                .chain((0..=offsets).rev().map(Some))
+                .collect();
             return Ok(Some(
                 BlockStart::of(parsers)
                     .at(cursor)
-                    .replace_active_block_parser(),
+                    .replace_active_block_parser()
+                    .with_line_offsets(line_offsets),
             ));
         }
 
@@ -211,13 +224,7 @@ impl BlockStartParserInterface for DescriptionStartParser {
         {
             // Additional description in the same list as the parent
             // description
-            return Ok(Some(
-                BlockStart::of(vec![shared(DescriptionContinueParser::new(
-                    true,
-                    cursor.get_position(),
-                ))])
-                .at(cursor),
-            ));
+            return Ok(Some(BlockStart::of(vec![description(true)]).at(cursor)));
         }
 
         if active_block
@@ -226,13 +233,20 @@ impl BlockStartParserInterface for DescriptionStartParser {
         {
             // New description; loose; term(s) sitting in previous closed
             // paragraph block
-            return Ok(Some(
-                BlockStart::of(vec![shared(DescriptionContinueParser::new(
-                    false,
-                    cursor.get_position(),
-                ))])
-                .at(cursor),
-            ));
+            return Ok(Some(BlockStart::of(vec![description(false)]).at(cursor)));
+        }
+
+        let last_matched = parser_state
+            .get_last_matched_block_parser()
+            .borrow()
+            .get_block();
+        if last_matched
+            .last_child()
+            .is_some_and(|last| last.is::<Description>())
+        {
+            // Additional description after one that ends with another kind of
+            // block, such as a list
+            return Ok(Some(BlockStart::of(vec![description(true)]).at(cursor)));
         }
 
         // No preceding terms
@@ -280,6 +294,13 @@ impl BlockContinueParserInterface for DescriptionListContinueParser {
 
     fn can_contain(&self, child_block: &Node) -> bool {
         child_block.is::<DescriptionTerm>() || child_block.is::<Description>()
+    }
+
+    fn close_block(&mut self) -> Result<()> {
+        if let Some(last_child) = self.block.last_child().filter(Node::is_block) {
+            self.block.set_end_line(last_child.end_line());
+        }
+        Ok(())
     }
 }
 
@@ -331,13 +352,31 @@ impl BlockContinueParserInterface for DescriptionContinueParser {
     }
 
     fn close_block(&mut self) -> Result<()> {
-        // A blank line between two blocks of the description makes it
-        // loose, as in Markdown Extra
+        // Leave out trailing blank lines, as looseness checks compare the line
+        // numbers of neighboring blocks
+        self.block
+            .set_end_line(match self.block.last_child().filter(Node::is_block) {
+                Some(last_child) => last_child.end_line(),
+                None => self.block.start_line(),
+            });
+
+        // A blank line before an additional description, or between two of its
+        // blocks, makes it loose, as in Markdown Extra
+        if let Some(previous) = self.block.previous().filter(Node::is::<Description>)
+            && previous.end_line() != Some(self.block.start_line().unwrap_or(0) - 1)
+        {
+            self.block.value_mut().set_tight(false);
+
+            return Ok(());
+        }
+
         let mut child = self.block.first_child().filter(Node::is_block);
         while let Some(c) = child {
             let next = c.next();
             if let Some(n) = next.as_ref().filter(|n| n.is_block())
                 && c.end_line() != Some(n.start_line().unwrap_or(0) - 1)
+                // Neighboring descriptions end up in the same list
+                && !(is_description(&c) && is_description(n))
             {
                 self.block.value_mut().set_tight(false);
 
@@ -424,8 +463,11 @@ impl LooseDescriptionHandler {
                 .is_some_and(|parent| parent.is::<DescriptionList>())
             {
                 let list = DescriptionList::node();
+                list.set_start_line(description.start_line());
+                list.set_end_line(description.end_line());
                 // Taking any preceding paragraphs with it
                 if let Some(paragraph) = description.previous().filter(Node::is::<Paragraph>) {
+                    list.set_start_line(paragraph.start_line());
                     list.append_child(&paragraph)?;
                 }
 
@@ -486,14 +528,22 @@ impl ConsecutiveDescriptionListMerger {
                 prev.append_child(&child)?;
             }
 
+            prev.set_end_line(node.end_line());
             node.detach();
         }
         Ok(())
     }
 }
 
-fn element(tag: &str, contents: String) -> Html {
-    HtmlElement::new(tag, Vec::new(), contents, Closing::Normal).into()
+/// Whether `block` is a description or a description list.
+pub(crate) fn is_description(block: &Node) -> bool {
+    block.is::<Description>() || block.is::<DescriptionList>()
+}
+
+/// The element of `node`, with the node's attributes.
+fn element(tag: &str, node: &Node, contents: String) -> Html {
+    let attributes = attributes_from_array(&node.attributes());
+    HtmlElement::new(tag, attributes, contents, Closing::Normal).into()
 }
 
 /// `DescriptionListRenderer`.
@@ -515,6 +565,7 @@ impl NodeRendererInterface for DescriptionListRenderer {
         let children = child_renderer.render_nodes(&node.children())?;
         Ok(Some(element(
             "dl",
+            node,
             format!("{separator}{children}{separator}"),
         )))
     }
@@ -536,6 +587,7 @@ impl NodeRendererInterface for DescriptionRenderer {
 
         Ok(Some(element(
             "dd",
+            node,
             child_renderer.render_nodes(&node.children())?,
         )))
     }
@@ -557,6 +609,7 @@ impl NodeRendererInterface for DescriptionTermRenderer {
 
         Ok(Some(element(
             "dt",
+            node,
             child_renderer.render_nodes(&node.children())?,
         )))
     }

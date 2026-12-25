@@ -48,7 +48,7 @@ fn create_converter(config: &PhpArray) -> MarkdownConverter {
 #[test]
 fn testWithLocalData() {
     let tests = local_data("functional/extension/table_of_contents/md", ".html");
-    assert_eq!(tests.len(), 18);
+    assert_eq!(tests.len(), 19);
 
     let failures: Vec<String> = tests
         .iter()

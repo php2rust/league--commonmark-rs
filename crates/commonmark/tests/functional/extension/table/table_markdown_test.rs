@@ -36,7 +36,7 @@ fn front_matter(test_name: &str) -> &'static str {
 #[test]
 fn testWithLocalData() {
     let tests = local_data("functional/extension/table/md", ".html");
-    assert_eq!(tests.len(), 24);
+    assert_eq!(tests.len(), 26);
 
     let failures: Vec<String> = tests
         .iter()
@@ -79,4 +79,63 @@ fn testStartEndLinesProperlySet() {
     assert!(table.is::<Table>());
     assert_eq!(table.start_line(), Some(4));
     assert_eq!(table.end_line(), Some(7));
+}
+
+/// `getBodyRows($html)`: the text of the `<td>` cells of each row that has
+/// them.
+fn get_body_rows(html: &str) -> Vec<Vec<&str>> {
+    html.split("<tr>\n")
+        .skip(1)
+        .filter_map(|row| row.split_once("</tr>").map(|(row, _)| row))
+        .map(|row| {
+            row.lines()
+                .filter_map(|line| line.strip_prefix("<td>")?.strip_suffix("</td>"))
+                .collect::<Vec<_>>()
+        })
+        .filter(|cells| !cells.is_empty())
+        .collect()
+}
+
+fn converter_with_limit(max_autocompleted_cells: i64) -> MarkdownConverter {
+    create_converter(&json_array(&format!(
+        r#"{{"table": {{"max_autocompleted_cells": {max_autocompleted_cells}}}}}"#
+    )))
+}
+
+#[test]
+fn testAutocompletedCellLimitIsSharedByAllTablesInTheDocument() {
+    // The first table uses two of the three cells, leaving one for the table inside the block quote
+    let html = convert(
+        &converter_with_limit(3),
+        "a|b|c\n-|-|-\n1\n\n> a|b|c\n> -|-|-\n> 2\n> 3|4|5\n\na|b\n-|-\n6\n7|8\n",
+    );
+
+    assert_eq!(
+        get_body_rows(&html),
+        [
+            vec!["1", "", ""],
+            vec!["2", ""],
+            vec!["3", "4", "5"],
+            vec!["6"],
+            vec!["7", "8"],
+        ]
+    );
+}
+
+#[test]
+fn testAutocompletedCellLimitStartsOverForEachDocument() {
+    let converter = converter_with_limit(1);
+    let markdown = "a|b\n-|-\n1\n2\n";
+
+    for _ in 0..2 {
+        let html = convert(&converter, markdown);
+        assert_eq!(get_body_rows(&html), [vec!["1", ""], vec!["2"]]);
+    }
+}
+
+#[test]
+fn testNoCellsAreAutocompletedWhenTheLimitIsZero() {
+    let html = convert(&converter_with_limit(0), "a|b\n-|-\n1\n2|3\n");
+
+    assert_eq!(get_body_rows(&html), [vec!["1"], vec!["2", "3"]]);
 }

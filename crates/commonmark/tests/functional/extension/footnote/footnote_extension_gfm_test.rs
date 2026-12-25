@@ -37,7 +37,7 @@ fn front_matter(test_name: &str) -> &'static str {
 #[test]
 fn testWithLocalData() {
     let tests = local_data("functional/extension/footnote/md", ".html");
-    assert_eq!(tests.len(), 20);
+    assert_eq!(tests.len(), 27);
 
     let failures: Vec<String> = tests
         .iter()

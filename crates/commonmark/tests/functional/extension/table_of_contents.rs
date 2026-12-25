@@ -10,7 +10,7 @@ mod table_of_contents_xml_test;
 pub fn front_matter(test_name: &str) -> &'static str {
     match test_name {
         "custom-class" => r#"{"table_of_contents": {"html_class": "markdown-toc"}}"#,
-        "max-placeholder-entries" => {
+        "max-placeholder-entries" | "max-placeholder-entries-long-heading" => {
             r#"{"table_of_contents": {"position": "placeholder", "placeholder": "[TOC]", "max_placeholder_entries": 4}}"#
         }
         "min-max" => r#"{"table_of_contents": {"min_heading_level": 2, "max_heading_level": 5}}"#,
