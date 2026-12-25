@@ -4,7 +4,7 @@
 
 pub mod html_block;
 
-use php_value::Value;
+use php2rs_compatibility_tools::value::Value;
 
 pub use self::html_block::HtmlBlock;
 use crate::node::{

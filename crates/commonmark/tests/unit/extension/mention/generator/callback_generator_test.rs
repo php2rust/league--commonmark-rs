@@ -1,14 +1,14 @@
 //! Upstream: league/commonmark tests/unit/Extension/Mention/Generator/CallbackGeneratorTest.php
 
-use commonmark::exception::{Error, Result};
-use commonmark::extension::common_mark::node::inline::Emphasis;
-use commonmark::extension::mention::Mention;
-use commonmark::extension::mention::generator::{
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_league_commonmark::exception::{Error, Result};
+use php2rs_league_commonmark::extension::common_mark::node::inline::Emphasis;
+use php2rs_league_commonmark::extension::mention::Mention;
+use php2rs_league_commonmark::extension::mention::generator::{
     CallbackGenerator, CallbackResult, MentionGeneratorInterface,
 };
-use commonmark::node::Node;
-use commonmark::node::inline::Text;
-use php_value::Value;
+use php2rs_league_commonmark::node::Node;
+use php2rs_league_commonmark::node::inline::Text;
 
 fn generate(generator: &CallbackGenerator) -> Result<Option<Node>> {
     generator.generate_mention(&Mention::node("test", "@", "colinodell", None).unwrap())
@@ -113,9 +113,7 @@ fn testWithNewMentionButNoUrlReturn() {
 fn testWithInvalidReturn() {
     let generator = CallbackGenerator::new(|_mention| {
         // something that is not a string or null
-        Ok(CallbackResult::Value(Value::Array(
-            php_value::PhpArray::new(),
-        )))
+        Ok(CallbackResult::Value(Value::Array(PhpArray::new())))
     });
 
     assert_logic_exception(generate(&generator));

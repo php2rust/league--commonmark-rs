@@ -1,7 +1,7 @@
 //! Upstream: league/commonmark tests/unit/Extension/Strikethrough/StrikethroughTest.php
 
-use commonmark::extension::common_mark::node::inline::Delimited;
-use commonmark::extension::strikethrough::Strikethrough;
+use php2rs_league_commonmark::extension::common_mark::node::inline::Delimited;
+use php2rs_league_commonmark::extension::strikethrough::Strikethrough;
 
 #[test]
 fn testEmptyConstructor() {

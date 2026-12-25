@@ -1,14 +1,16 @@
 //! Upstream: league/commonmark tests/functional/Extension/HeadingPermalink/HeadingPermalinkExtensionTest.php
 
-use commonmark::converter::MarkdownConverter;
-use commonmark::environment::{Environment, EnvironmentRef};
-use commonmark::extension::attributes::AttributesExtension;
-use commonmark::extension::common_mark::CommonMarkCoreExtension;
-use commonmark::extension::heading_permalink::{DEFAULT_SYMBOL, HeadingPermalinkExtension};
-use commonmark::parser::markdown_parser::MarkdownParser;
-use commonmark::renderer::DocumentRendererInterface;
-use commonmark::share;
-use commonmark::xml::XmlRenderer;
+use php2rs_league_commonmark::converter::MarkdownConverter;
+use php2rs_league_commonmark::environment::{Environment, EnvironmentRef};
+use php2rs_league_commonmark::extension::attributes::AttributesExtension;
+use php2rs_league_commonmark::extension::common_mark::CommonMarkCoreExtension;
+use php2rs_league_commonmark::extension::heading_permalink::{
+    DEFAULT_SYMBOL, HeadingPermalinkExtension,
+};
+use php2rs_league_commonmark::parser::markdown_parser::MarkdownParser;
+use php2rs_league_commonmark::renderer::DocumentRendererInterface;
+use php2rs_league_commonmark::share;
+use php2rs_league_commonmark::xml::XmlRenderer;
 use rstest::rstest;
 
 use crate::support::{convert, json_array, trim};

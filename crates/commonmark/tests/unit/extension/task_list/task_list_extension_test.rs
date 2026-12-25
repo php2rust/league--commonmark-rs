@@ -1,13 +1,13 @@
 //! Upstream: league/commonmark tests/unit/Extension/TaskList/TaskListExtensionTest.php
 
-use commonmark::converter::MarkdownConverter;
-use commonmark::environment::Environment;
-use commonmark::extension::attributes::AttributesExtension;
-use commonmark::extension::common_mark::CommonMarkCoreExtension;
-use commonmark::extension::footnote::FootnoteExtension;
-use commonmark::extension::task_list::TaskListExtension;
-use commonmark::share;
-use php_value::PhpArray;
+use php2rs_compatibility_tools::value::PhpArray;
+use php2rs_league_commonmark::converter::MarkdownConverter;
+use php2rs_league_commonmark::environment::Environment;
+use php2rs_league_commonmark::extension::attributes::AttributesExtension;
+use php2rs_league_commonmark::extension::common_mark::CommonMarkCoreExtension;
+use php2rs_league_commonmark::extension::footnote::FootnoteExtension;
+use php2rs_league_commonmark::extension::task_list::TaskListExtension;
+use php2rs_league_commonmark::share;
 
 use crate::support::convert;
 

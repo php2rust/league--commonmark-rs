@@ -3,17 +3,17 @@
 //! Other inline parsers must get the same chances to parse inside runs of
 //! periods, hyphens and backticks as before.
 
-use commonmark::converter::MarkdownConverter;
-use commonmark::environment::{Aware, Environment};
-use commonmark::exception::Result;
-use commonmark::extension::common_mark::CommonMarkCoreExtension;
-use commonmark::extension::mention::MentionParser;
-use commonmark::extension::smart_punct::SmartPunctExtension;
-use commonmark::node::inline::Text;
-use commonmark::parser::inline::{InlineParserInterface, InlineParserMatch};
-use commonmark::parser::inline_parser_context::InlineParserContext;
-use commonmark::share;
-use php_value::PhpArray;
+use php2rs_compatibility_tools::value::PhpArray;
+use php2rs_league_commonmark::converter::MarkdownConverter;
+use php2rs_league_commonmark::environment::{Aware, Environment};
+use php2rs_league_commonmark::exception::Result;
+use php2rs_league_commonmark::extension::common_mark::CommonMarkCoreExtension;
+use php2rs_league_commonmark::extension::mention::MentionParser;
+use php2rs_league_commonmark::extension::smart_punct::SmartPunctExtension;
+use php2rs_league_commonmark::node::inline::Text;
+use php2rs_league_commonmark::parser::inline::{InlineParserInterface, InlineParserMatch};
+use php2rs_league_commonmark::parser::inline_parser_context::InlineParserContext;
+use php2rs_league_commonmark::share;
 use rstest::rstest;
 
 use crate::support::convert;

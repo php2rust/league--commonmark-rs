@@ -1,6 +1,6 @@
 //! Upstream: dflydev/dot-access-data tests/UtilTest.php
 
-use commonmark::dot_access_data::{Mode, is_assoc, merge_assoc_array};
+use php2rs_league_commonmark::dot_access_data::{Mode, is_assoc, merge_assoc_array};
 use rstest::rstest;
 
 use crate::support::{json, json_array};

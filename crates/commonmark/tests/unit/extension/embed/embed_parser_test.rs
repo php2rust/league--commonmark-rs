@@ -1,7 +1,7 @@
 //! Upstream: league/commonmark tests/unit/Extension/Embed/EmbedParserTest.php
 
-use commonmark::extension::embed::{Embed, EmbedParser};
-use commonmark::parser::block::BlockContinueParserInterface;
+use php2rs_league_commonmark::extension::embed::{Embed, EmbedParser};
+use php2rs_league_commonmark::parser::block::BlockContinueParserInterface;
 
 use crate::unit::renderer::fake_child_node_renderer::other_block;
 

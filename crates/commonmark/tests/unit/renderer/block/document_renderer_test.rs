@@ -1,9 +1,9 @@
 //! Upstream: league/commonmark tests/unit/Renderer/Block/DocumentRendererTest.php
 
-use commonmark::extension::common_mark::node::block::ThematicBreak;
-use commonmark::node::block::Document;
-use commonmark::renderer::NodeRendererInterface;
-use commonmark::renderer::block::DocumentRenderer;
+use php2rs_league_commonmark::extension::common_mark::node::block::ThematicBreak;
+use php2rs_league_commonmark::node::block::Document;
+use php2rs_league_commonmark::renderer::NodeRendererInterface;
+use php2rs_league_commonmark::renderer::block::DocumentRenderer;
 
 use crate::support::assert_error;
 use crate::unit::renderer::fake_child_node_renderer::{FakeChildNodeRenderer, other_block, string};

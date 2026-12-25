@@ -1,10 +1,10 @@
 //! Upstream: league/commonmark tests/unit/Xml/MarkdownToXmlConverterTest.php
 
-use commonmark::environment::Environment;
-use commonmark::extension::common_mark::CommonMarkCoreExtension;
-use commonmark::share;
-use commonmark::xml::MarkdownToXmlConverter;
-use php_value::PhpArray;
+use php2rs_compatibility_tools::value::PhpArray;
+use php2rs_league_commonmark::environment::Environment;
+use php2rs_league_commonmark::extension::common_mark::CommonMarkCoreExtension;
+use php2rs_league_commonmark::share;
+use php2rs_league_commonmark::xml::MarkdownToXmlConverter;
 
 use crate::support::json_array;
 

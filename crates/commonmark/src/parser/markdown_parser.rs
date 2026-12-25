@@ -11,7 +11,7 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
-use php_value::ops;
+use php2rs_compatibility_tools::value::ops;
 
 use super::block::{
     BlockStart, DocumentBlockParser, ParagraphParser, SharedBlockContinueParser, shared,

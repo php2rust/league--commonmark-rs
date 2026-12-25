@@ -2,9 +2,8 @@
 //! oEmbed adapter finds for it.
 //!
 //! The adapter is an [`EmbedAdapterInterface`]; as the `embed/adapter`
-//! option (a PHP value) it is an [`EmbedAdapterObject`]. Upstream's
-//! `OscaroteroEmbedAdapter` wraps the embed/embed PHP library and is not
-//! ported.
+//! option (a PHP value) it is an [`EmbedAdapterObject`].
+//! [`OscaroteroEmbedAdapter`] is the adapter for an embed library.
 //!
 //! Upstream: league/commonmark src/Extension/Embed/EmbedExtension.php src/Extension/Embed/Embed.php src/Extension/Embed/EmbedAdapterInterface.php src/Extension/Embed/DomainFilteringAdapter.php src/Extension/Embed/EmbedParser.php src/Extension/Embed/EmbedStartParser.php src/Extension/Embed/EmbedProcessor.php src/Extension/Embed/EmbedRenderer.php
 
@@ -13,12 +12,15 @@
     reason = "adapters, parsers and renderers are shared like PHP objects by the environment"
 )]
 
+mod oscarotero_embed_adapter;
+
 use std::fmt;
 use std::rc::Rc;
 
-use php_value::url::parse_url;
-use php_value::{Object, PhpArray, PhpObject, Value, ops};
+use php2rs_compatibility_tools::value::url::parse_url;
+use php2rs_compatibility_tools::value::{Object, PhpArray, PhpObject, Value, ops};
 
+pub use self::oscarotero_embed_adapter::{EmbedLibrary, OscaroteroEmbedAdapter};
 use crate::config::{Configuration, Expect};
 use crate::environment::{Aware, Environment, ExtensionInterface};
 use crate::event::{DOCUMENT_PARSED_EVENT, DocumentParsedEvent};

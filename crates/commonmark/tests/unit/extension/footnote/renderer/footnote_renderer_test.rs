@@ -1,12 +1,12 @@
 //! Upstream: league/commonmark tests/unit/Extension/Footnote/Renderer/FootnoteRendererTest.php
 
-use commonmark::environment::Aware;
-use commonmark::extension::footnote::{Footnote, FootnoteRenderer};
-use commonmark::node::Node;
-use commonmark::reference::Reference;
-use commonmark::renderer::NodeRendererInterface;
-use commonmark::util::html_element::HtmlElement;
-use php_value::Value;
+use php2rs_compatibility_tools::value::Value;
+use php2rs_league_commonmark::environment::Aware;
+use php2rs_league_commonmark::extension::footnote::{Footnote, FootnoteRenderer};
+use php2rs_league_commonmark::node::Node;
+use php2rs_league_commonmark::reference::Reference;
+use php2rs_league_commonmark::renderer::NodeRendererInterface;
+use php2rs_league_commonmark::util::html_element::HtmlElement;
 
 use super::create_configuration;
 use crate::unit::renderer::fake_child_node_renderer::{FakeChildNodeRenderer, attribute, element};

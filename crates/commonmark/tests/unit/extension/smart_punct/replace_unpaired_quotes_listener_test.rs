@@ -1,11 +1,11 @@
 //! Upstream: league/commonmark tests/unit/Extension/SmartPunct/ReplaceUnpairedQuotesListenerTest.php
 
-use commonmark::event::DocumentParsedEvent;
-use commonmark::extension::common_mark::node::inline::Strong;
-use commonmark::extension::smart_punct::{Quote, ReplaceUnpairedQuotesListener};
-use commonmark::node::Node;
-use commonmark::node::block::{Document, Paragraph};
-use commonmark::node::inline::Text;
+use php2rs_league_commonmark::event::DocumentParsedEvent;
+use php2rs_league_commonmark::extension::common_mark::node::inline::Strong;
+use php2rs_league_commonmark::extension::smart_punct::{Quote, ReplaceUnpairedQuotesListener};
+use php2rs_league_commonmark::node::Node;
+use php2rs_league_commonmark::node::block::{Document, Paragraph};
+use php2rs_league_commonmark::node::inline::Text;
 use rstest::rstest;
 
 #[rstest]

@@ -243,26 +243,24 @@ dependencies = [
 ]
 
 [[package]]
-name = "php2rust-league-commonmark"
-version = "0.1.0"
+name = "php2rs-league-commonmark"
+version = "0.1.0+2.11.5"
 dependencies = [
  "icu_casemap",
  "icu_locale_core",
  "icu_properties",
- "php2rust-league-commonmark",
- "php2rust-regex",
- "php2rust-value",
+ "php2rs-compatibility-tools",
+ "php2rs-league-commonmark",
  "rstest",
  "serde_json",
  "symfony-yaml",
 ]
 
 [[package]]
-name = "php2rust-regex"
+name = "php2rust-league-commonmark"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?branch=main#9c22f0b3fd234a56b0e730c5f63917718284b735"
 dependencies = [
- "php2rs-compatibility-tools",
+ "php2rs-league-commonmark",
 ]
 
 [[package]]

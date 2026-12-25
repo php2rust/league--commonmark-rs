@@ -1,7 +1,7 @@
 //! Upstream: league/commonmark tests/unit/Extension/Highlight/MarkTest.php
 
-use commonmark::extension::common_mark::node::inline::Delimited;
-use commonmark::extension::highlight::Mark;
+use php2rs_league_commonmark::extension::common_mark::node::inline::Delimited;
+use php2rs_league_commonmark::extension::highlight::Mark;
 
 #[test]
 fn testEmptyConstructor() {

@@ -1,6 +1,6 @@
 //! Upstream: league/commonmark tests/unit/Extension/TaskList/TaskListItemMarkerTest.php
 
-use commonmark::extension::task_list::TaskListItemMarker;
+use php2rs_league_commonmark::extension::task_list::TaskListItemMarker;
 
 #[test]
 fn testIt() {

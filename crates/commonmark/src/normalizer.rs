@@ -9,7 +9,7 @@ pub mod unique_slug_normalizer;
 use std::fmt;
 use std::sync::Mutex;
 
-use php_value::{PhpArray, PhpObject};
+use php2rs_compatibility_tools::value::{PhpArray, PhpObject};
 
 pub use self::slug_normalizer::SlugNormalizer;
 pub use self::text_normalizer::TextNormalizer;

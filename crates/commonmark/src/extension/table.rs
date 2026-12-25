@@ -13,7 +13,7 @@ pub mod renderer;
 
 use std::rc::Rc;
 
-use php_value::{PhpArray, Value, ops};
+use php2rs_compatibility_tools::value::{PhpArray, Value, ops};
 
 use self::node::{TABLE, TABLE_CELL, TABLE_ROW, TABLE_SECTION};
 pub use self::node::{Table, TableCell, TableRow, TableSection};

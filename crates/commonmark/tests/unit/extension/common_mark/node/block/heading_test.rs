@@ -1,6 +1,6 @@
 //! Upstream: league/commonmark tests/unit/Extension/CommonMark/Node/Block/HeadingTest.php
 
-use commonmark::extension::common_mark::node::block::Heading;
+use php2rs_league_commonmark::extension::common_mark::node::block::Heading;
 
 #[test]
 fn testConstructorAndGetLevel() {

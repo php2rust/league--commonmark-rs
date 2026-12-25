@@ -1,9 +1,9 @@
 //! Upstream: league/commonmark tests/unit/Extension/Strikethrough/StrikethroughRendererTest.php
 
-use commonmark::extension::strikethrough::{Strikethrough, StrikethroughRenderer};
-use commonmark::node::inline::Text;
-use commonmark::renderer::NodeRendererInterface;
-use php_value::Value;
+use php2rs_compatibility_tools::value::Value;
+use php2rs_league_commonmark::extension::strikethrough::{Strikethrough, StrikethroughRenderer};
+use php2rs_league_commonmark::node::inline::Text;
+use php2rs_league_commonmark::renderer::NodeRendererInterface;
 
 use crate::support::assert_error;
 use crate::unit::renderer::fake_child_node_renderer::{FakeChildNodeRenderer, attributes, element};

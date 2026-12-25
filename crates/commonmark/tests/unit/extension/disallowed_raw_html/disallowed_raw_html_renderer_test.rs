@@ -1,14 +1,14 @@
 //! Upstream: league/commonmark tests/unit/Extension/DisallowedRawHtml/DisallowedRawHtmlRendererTest.php
 
-use commonmark::config::{ReadOnlyConfiguration, reader};
-use commonmark::environment::{Aware, Environment, ExtensionInterface};
-use commonmark::extension::disallowed_raw_html::{
+use php2rs_compatibility_tools::regex::ini_set;
+use php2rs_league_commonmark::config::{ReadOnlyConfiguration, reader};
+use php2rs_league_commonmark::environment::{Aware, Environment, ExtensionInterface};
+use php2rs_league_commonmark::extension::disallowed_raw_html::{
     DisallowedRawHtmlExtension, DisallowedRawHtmlRenderer,
 };
-use commonmark::node::inline::Text;
-use commonmark::renderer::NodeRendererInterface;
-use commonmark::share;
-use php2rust_regex::ini_set;
+use php2rs_league_commonmark::node::inline::Text;
+use php2rs_league_commonmark::renderer::NodeRendererInterface;
+use php2rs_league_commonmark::share;
 
 use crate::support::json_array;
 use crate::unit::renderer::fake_child_node_renderer::{

@@ -1,12 +1,12 @@
 //! Upstream: league/commonmark tests/unit/Extension/Footnote/Parser/FootnoteStartParserTest.php
 
-use commonmark::extension::footnote::Footnote;
-use commonmark::extension::footnote::parser::FootnoteStartParser;
-use commonmark::parser::Cursor;
-use commonmark::parser::block::document_block_parser::DocumentBlockParser;
-use commonmark::parser::block::{BlockStartParserInterface, shared};
-use commonmark::parser::markdown_parser::MarkdownParserState;
-use commonmark::reference::shared_reference_map;
+use php2rs_league_commonmark::extension::footnote::Footnote;
+use php2rs_league_commonmark::extension::footnote::parser::FootnoteStartParser;
+use php2rs_league_commonmark::parser::Cursor;
+use php2rs_league_commonmark::parser::block::document_block_parser::DocumentBlockParser;
+use php2rs_league_commonmark::parser::block::{BlockStartParserInterface, shared};
+use php2rs_league_commonmark::parser::markdown_parser::MarkdownParserState;
+use php2rs_league_commonmark::reference::shared_reference_map;
 
 /// Stands in for `createStub(MarkdownParserStateInterface::class)`: the
 /// stub's parsers have no lazy continuation lines.

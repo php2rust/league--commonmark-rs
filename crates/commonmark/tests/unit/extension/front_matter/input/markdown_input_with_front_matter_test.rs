@@ -1,7 +1,7 @@
 //! Upstream: league/commonmark tests/unit/Extension/FrontMatter/Input/MarkdownInputWithFrontMatterTest.php
 
-use commonmark::extension::front_matter::FrontMatterProviderInterface;
-use commonmark::extension::front_matter::input::MarkdownInputWithFrontMatter;
+use php2rs_league_commonmark::extension::front_matter::FrontMatterProviderInterface;
+use php2rs_league_commonmark::extension::front_matter::input::MarkdownInputWithFrontMatter;
 
 use crate::support::json;
 

@@ -1,6 +1,6 @@
 //! Upstream: league/commonmark tests/unit/Util/HtmlElementTest.php
 
-use commonmark::util::html_element::{AttributeValue, Closing, Html, HtmlElement};
+use php2rs_league_commonmark::util::html_element::{AttributeValue, Closing, Html, HtmlElement};
 
 /// An attribute list, as `new HtmlElement()` takes it.
 fn attrs(list: &[(&str, AttributeValue)]) -> Vec<(String, AttributeValue)> {

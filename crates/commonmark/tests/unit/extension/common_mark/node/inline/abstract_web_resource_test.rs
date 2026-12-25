@@ -3,7 +3,7 @@
 //! Rust has no anonymous subclass of `AbstractWebResource`; [`Link`] holds
 //! the shared `$url` property, so the tests use a link with no label.
 
-use commonmark::extension::common_mark::node::inline::Link;
+use php2rs_league_commonmark::extension::common_mark::node::inline::Link;
 
 /// Tests the URL constructor parameter and `getUrl()`.
 #[test]

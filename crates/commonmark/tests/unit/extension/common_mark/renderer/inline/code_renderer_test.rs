@@ -1,9 +1,9 @@
 //! Upstream: league/commonmark tests/unit/Extension/CommonMark/Renderer/Inline/CodeRendererTest.php
 
-use commonmark::extension::common_mark::node::inline::Code;
-use commonmark::extension::common_mark::renderer::inline::CodeRenderer;
-use commonmark::renderer::NodeRendererInterface;
-use php_value::Value;
+use php2rs_compatibility_tools::value::Value;
+use php2rs_league_commonmark::extension::common_mark::node::inline::Code;
+use php2rs_league_commonmark::extension::common_mark::renderer::inline::CodeRenderer;
+use php2rs_league_commonmark::renderer::NodeRendererInterface;
 
 use crate::support::assert_error;
 use crate::unit::renderer::fake_child_node_renderer::{

@@ -3,10 +3,10 @@
 use std::any::Any;
 use std::cell::RefCell;
 
-use commonmark::config::ReadOnlyConfiguration;
-use commonmark::environment::{Aware, WeakEnvironment};
-use commonmark::event::{ABSTRACT_EVENT, EventInterface, Propagation};
-use commonmark::exception::Result;
+use php2rs_league_commonmark::config::ReadOnlyConfiguration;
+use php2rs_league_commonmark::environment::{Aware, WeakEnvironment};
+use php2rs_league_commonmark::event::{ABSTRACT_EVENT, EventInterface, Propagation};
+use php2rs_league_commonmark::exception::Result;
 
 /// `League\CommonMark\Tests\Unit\Event\FakeEventParent`.
 pub const FAKE_EVENT_PARENT: &str = "League\\CommonMark\\Tests\\Unit\\Event\\FakeEventParent";

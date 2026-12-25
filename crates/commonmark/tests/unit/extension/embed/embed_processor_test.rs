@@ -1,10 +1,12 @@
 //! Upstream: league/commonmark tests/unit/Extension/Embed/EmbedProcessorTest.php
 
-use commonmark::event::DocumentParsedEvent;
-use commonmark::extension::common_mark::node::inline::Link;
-use commonmark::extension::embed::{Embed, EmbedProcessor, FALLBACK_LINK, FALLBACK_REMOVE};
-use commonmark::node::block::{Document, Paragraph};
-use commonmark::share;
+use php2rs_league_commonmark::event::DocumentParsedEvent;
+use php2rs_league_commonmark::extension::common_mark::node::inline::Link;
+use php2rs_league_commonmark::extension::embed::{
+    Embed, EmbedProcessor, FALLBACK_LINK, FALLBACK_REMOVE,
+};
+use php2rs_league_commonmark::node::block::{Document, Paragraph};
+use php2rs_league_commonmark::share;
 
 use super::fake_adapter::{FakeAdapter, MockAdapter};
 

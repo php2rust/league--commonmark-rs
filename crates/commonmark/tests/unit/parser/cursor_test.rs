@@ -1,6 +1,6 @@
 //! Upstream: league/commonmark tests/unit/Parser/CursorTest.php
 
-use commonmark::parser::cursor::Cursor;
+use php2rs_league_commonmark::parser::cursor::Cursor;
 use rstest::rstest;
 
 /// `getCharacter()`/`peek()` give `null` where PHP's `assertEquals` also

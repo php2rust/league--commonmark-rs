@@ -6,10 +6,10 @@ use std::fmt::Debug;
 use std::fs;
 use std::path::{Path, PathBuf};
 
-use commonmark::converter::{CommonMarkConverter, MarkdownConverter};
-use commonmark::exception::Error;
-use php_value::json::decode_assoc;
-use php_value::{PhpArray, Value};
+use php2rs_compatibility_tools::value::json::decode_assoc;
+use php2rs_compatibility_tools::value::{PhpArray, PhpObject, Value};
+use php2rs_league_commonmark::converter::{CommonMarkConverter, MarkdownConverter};
+use php2rs_league_commonmark::exception::Error;
 
 /// The value of a JSON document, objects as arrays (`json_decode(.., true)`).
 pub fn json(source: &str) -> Value {
@@ -44,7 +44,7 @@ pub fn assert_error<T: Debug>(result: Result<T, Error>, class: &str, message: &s
 #[derive(Debug)]
 pub struct DateTimeImmutable;
 
-impl php_value::PhpObject for DateTimeImmutable {
+impl PhpObject for DateTimeImmutable {
     fn class(&self) -> &'static str {
         "DateTimeImmutable"
     }

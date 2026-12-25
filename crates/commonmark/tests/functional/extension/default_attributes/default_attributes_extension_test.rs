@@ -1,17 +1,21 @@
 //! Upstream: league/commonmark tests/functional/Extension/DefaultAttributes/DefaultAttributesExtensionTest.php
 
-use commonmark::converter::MarkdownConverter;
-use commonmark::environment::Environment;
-use commonmark::exception::Result;
-use commonmark::extension::common_mark::CommonMarkCoreExtension;
-use commonmark::extension::common_mark::node::block::{BLOCK_QUOTE, FENCED_CODE, HEADING, Heading};
-use commonmark::extension::common_mark::node::inline::LINK;
-use commonmark::extension::default_attributes::{Callback, DefaultAttributesExtension};
-use commonmark::extension::table::TableExtension;
-use commonmark::extension::table::node::TABLE;
-use commonmark::node::block::PARAGRAPH;
-use commonmark::share;
-use php_value::{PhpArray, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_league_commonmark::converter::MarkdownConverter;
+use php2rs_league_commonmark::environment::Environment;
+use php2rs_league_commonmark::exception::Result;
+use php2rs_league_commonmark::extension::common_mark::CommonMarkCoreExtension;
+use php2rs_league_commonmark::extension::common_mark::node::block::{
+    BLOCK_QUOTE, FENCED_CODE, HEADING, Heading,
+};
+use php2rs_league_commonmark::extension::common_mark::node::inline::LINK;
+use php2rs_league_commonmark::extension::default_attributes::{
+    Callback, DefaultAttributesExtension,
+};
+use php2rs_league_commonmark::extension::table::TableExtension;
+use php2rs_league_commonmark::extension::table::node::TABLE;
+use php2rs_league_commonmark::node::block::PARAGRAPH;
+use php2rs_league_commonmark::share;
 
 use super::attribute_callbacks::{self, CLASS};
 

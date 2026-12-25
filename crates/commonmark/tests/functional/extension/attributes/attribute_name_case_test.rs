@@ -1,14 +1,14 @@
 //! Upstream: league/commonmark tests/functional/Extension/Attributes/AttributeNameCaseTest.php
 
-use commonmark::converter::MarkdownConverter;
-use commonmark::environment::Environment;
-use commonmark::extension::attributes::AttributesExtension;
-use commonmark::extension::common_mark::CommonMarkCoreExtension;
-use commonmark::extension::external_link::ExternalLinkExtension;
-use commonmark::extension::footnote::FootnoteExtension;
-use commonmark::extension::heading_permalink::HeadingPermalinkExtension;
-use commonmark::extension::table::TableExtension;
-use commonmark::share;
+use php2rs_league_commonmark::converter::MarkdownConverter;
+use php2rs_league_commonmark::environment::Environment;
+use php2rs_league_commonmark::extension::attributes::AttributesExtension;
+use php2rs_league_commonmark::extension::common_mark::CommonMarkCoreExtension;
+use php2rs_league_commonmark::extension::external_link::ExternalLinkExtension;
+use php2rs_league_commonmark::extension::footnote::FootnoteExtension;
+use php2rs_league_commonmark::extension::heading_permalink::HeadingPermalinkExtension;
+use php2rs_league_commonmark::extension::table::TableExtension;
+use php2rs_league_commonmark::share;
 use rstest::rstest;
 
 use crate::support::{convert, json_array, trim};

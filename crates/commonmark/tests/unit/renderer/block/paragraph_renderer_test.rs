@@ -1,10 +1,10 @@
 //! Upstream: league/commonmark tests/unit/Renderer/Block/ParagraphRendererTest.php
 
-use commonmark::node::Node;
-use commonmark::node::block::Paragraph;
-use commonmark::renderer::NodeRendererInterface;
-use commonmark::renderer::block::ParagraphRenderer;
-use php_value::Value;
+use php2rs_compatibility_tools::value::Value;
+use php2rs_league_commonmark::node::Node;
+use php2rs_league_commonmark::node::block::Paragraph;
+use php2rs_league_commonmark::renderer::NodeRendererInterface;
+use php2rs_league_commonmark::renderer::block::ParagraphRenderer;
 
 use crate::support::assert_error;
 use crate::unit::renderer::fake_child_node_renderer::{

@@ -9,15 +9,15 @@
 use std::fmt::Write;
 use std::time::{Duration, Instant};
 
-use commonmark::converter::MarkdownConverter;
-use commonmark::environment::{Environment, EnvironmentRef};
-use commonmark::extension::autolink::AutolinkExtension;
-use commonmark::extension::common_mark::CommonMarkCoreExtension;
-use commonmark::extension::footnote::FootnoteExtension;
-use commonmark::extension::heading_permalink::HeadingPermalinkExtension;
-use commonmark::extension::table::TableExtension;
-use commonmark::extension::table_of_contents::TableOfContentsExtension;
-use commonmark::share;
+use php2rs_league_commonmark::converter::MarkdownConverter;
+use php2rs_league_commonmark::environment::{Environment, EnvironmentRef};
+use php2rs_league_commonmark::extension::autolink::AutolinkExtension;
+use php2rs_league_commonmark::extension::common_mark::CommonMarkCoreExtension;
+use php2rs_league_commonmark::extension::footnote::FootnoteExtension;
+use php2rs_league_commonmark::extension::heading_permalink::HeadingPermalinkExtension;
+use php2rs_league_commonmark::extension::table::TableExtension;
+use php2rs_league_commonmark::extension::table_of_contents::TableOfContentsExtension;
+use php2rs_league_commonmark::share;
 use rstest::rstest;
 
 use crate::support::{convert, json_array, trim};

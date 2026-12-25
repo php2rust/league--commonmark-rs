@@ -14,7 +14,7 @@ pub mod renderer;
 
 use std::rc::Rc;
 
-use php_value::{PhpArray, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Value};
 
 use self::delimiter::EmphasisDelimiterProcessor;
 use self::node::block::html_block::HTML_BLOCK;

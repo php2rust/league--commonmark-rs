@@ -9,7 +9,7 @@
 
 use std::rc::Rc;
 
-use php_value::{Value, ops};
+use php2rs_compatibility_tools::value::{Value, ops};
 
 use super::generator::{TableOfContentsGenerator, TableOfContentsGeneratorInterface};
 use super::node::{

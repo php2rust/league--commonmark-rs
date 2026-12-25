@@ -6,7 +6,7 @@
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 
-use php_value::{Key, PhpArray, Value, ops};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value, ops};
 
 use super::node::{Footnote, FootnoteBackref, FootnoteContainer, FootnoteRef};
 use crate::config::ReadOnlyConfiguration;

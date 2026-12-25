@@ -20,7 +20,7 @@ use std::fmt;
 use std::fmt::Write as _;
 use std::rc::Rc;
 
-use php_value::{Key, PhpArray, Value, numeric};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value, numeric};
 
 pub use self::schema::{AnyOfItem, Expect, Processor, Schema};
 use crate::dot_access_data::{Data, Mode};

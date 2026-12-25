@@ -19,7 +19,7 @@ pub mod output;
 use std::fmt;
 use std::rc::Rc;
 
-use php_value::Value;
+use php2rs_compatibility_tools::value::Value;
 
 use self::data::{
     FrontMatterDataParserInterface, LibYamlFrontMatterParser, SymfonyYamlFrontMatterParser,

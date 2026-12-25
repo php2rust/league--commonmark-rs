@@ -2,11 +2,11 @@
 
 use std::cell::RefCell;
 
-use commonmark::environment::Aware;
-use commonmark::exception::Result;
-use commonmark::node::inline::Text;
-use commonmark::parser::inline::{InlineParserInterface, InlineParserMatch};
-use commonmark::parser::inline_parser_context::InlineParserContext;
+use php2rs_league_commonmark::environment::Aware;
+use php2rs_league_commonmark::exception::Result;
+use php2rs_league_commonmark::node::inline::Text;
+use php2rs_league_commonmark::parser::inline::{InlineParserInterface, InlineParserMatch};
+use php2rs_league_commonmark::parser::inline_parser_context::InlineParserContext;
 
 /// `FakeInlineParser`: records each full match and turns it into text.
 #[derive(Debug)]

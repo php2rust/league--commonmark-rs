@@ -1,6 +1,6 @@
 //! Upstream: league/commonmark tests/unit/Extension/FrontMatter/Data/SymfonyYamlFrontMatterParserTest.php
 
-use commonmark::extension::front_matter::data::{
+use php2rs_league_commonmark::extension::front_matter::data::{
     FrontMatterDataParserInterface, SymfonyYamlFrontMatterParser,
 };
 

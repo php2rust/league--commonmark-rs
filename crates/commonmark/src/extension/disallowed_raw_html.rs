@@ -10,8 +10,8 @@
 
 use std::rc::Rc;
 
-use php_value::{PhpArray, Value, ops};
-use php2rust_regex::preg_quote;
+use php2rs_compatibility_tools::regex::preg_quote;
+use php2rs_compatibility_tools::value::{PhpArray, Value, ops};
 
 use crate::config::{Configuration, Expect, ReadOnlyConfiguration};
 use crate::environment::{Aware, Environment, ExtensionInterface};

@@ -2,9 +2,9 @@
 //!
 //! Upstream: none
 
-use commonmark::config::{ReadOnlyConfiguration, reader};
-use commonmark::environment::{Environment, ExtensionInterface};
-use commonmark::extension::footnote::FootnoteExtension;
+use php2rs_league_commonmark::config::{ReadOnlyConfiguration, reader};
+use php2rs_league_commonmark::environment::{Environment, ExtensionInterface};
+use php2rs_league_commonmark::extension::footnote::FootnoteExtension;
 
 use crate::support::json_array;
 

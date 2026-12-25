@@ -10,7 +10,7 @@
 
 use std::rc::Rc;
 
-use php_value::{Key, PhpArray, Value, ops};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value, ops};
 
 use crate::config::{Configuration, Expect};
 use crate::environment::{Aware, Environment, ExtensionInterface};

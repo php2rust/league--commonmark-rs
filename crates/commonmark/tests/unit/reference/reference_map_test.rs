@@ -1,6 +1,6 @@
 //! Upstream: league/commonmark tests/unit/Reference/ReferenceMapTest.php
 
-use commonmark::reference::{Reference, ReferenceMap, ReferenceMapInterface};
+use php2rs_league_commonmark::reference::{Reference, ReferenceMap, ReferenceMapInterface};
 use rstest::rstest;
 
 #[test]

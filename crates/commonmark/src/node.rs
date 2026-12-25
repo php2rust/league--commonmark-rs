@@ -29,7 +29,7 @@ use std::cell::{Cell, Ref, RefCell, RefMut};
 use std::fmt;
 use std::rc::{Rc, Weak};
 
-use php_value::{PhpArray, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Value};
 
 pub use self::node_iterator::NodeIterator;
 pub use self::node_walker::{NodeWalker, NodeWalkerEvent};

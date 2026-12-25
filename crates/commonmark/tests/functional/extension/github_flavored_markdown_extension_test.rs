@@ -1,8 +1,8 @@
 //! Upstream: league/commonmark tests/functional/Extension/GithubFlavoredMarkdownExtensionTest.php tests/functional/AbstractSpecTestCase.php
 
-use commonmark::converter::GithubFlavoredMarkdownConverter;
-use commonmark::util::spec_reader;
-use php_value::PhpArray;
+use php2rs_compatibility_tools::value::PhpArray;
+use php2rs_league_commonmark::converter::GithubFlavoredMarkdownConverter;
+use php2rs_league_commonmark::util::spec_reader;
 
 use crate::support::{convert, data_path};
 

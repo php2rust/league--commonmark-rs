@@ -1,12 +1,12 @@
 //! Upstream: league/commonmark tests/functional/Extension/Table/TableMarkdownTest.php
 
-use commonmark::converter::MarkdownConverter;
-use commonmark::environment::Environment;
-use commonmark::extension::common_mark::CommonMarkCoreExtension;
-use commonmark::extension::table::{Table, TableExtension};
-use commonmark::parser::markdown_parser::MarkdownParser;
-use commonmark::share;
-use php_value::PhpArray;
+use php2rs_compatibility_tools::value::PhpArray;
+use php2rs_league_commonmark::converter::MarkdownConverter;
+use php2rs_league_commonmark::environment::Environment;
+use php2rs_league_commonmark::extension::common_mark::CommonMarkCoreExtension;
+use php2rs_league_commonmark::extension::table::{Table, TableExtension};
+use php2rs_league_commonmark::parser::markdown_parser::MarkdownParser;
+use php2rs_league_commonmark::share;
 
 use super::{local_data, strip_front_matter};
 use crate::support::{convert, json_array};

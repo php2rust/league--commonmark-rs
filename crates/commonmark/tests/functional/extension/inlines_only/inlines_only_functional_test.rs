@@ -1,10 +1,10 @@
 //! Upstream: league/commonmark tests/functional/Extension/InlinesOnly/InlinesOnlyFunctionalTest.php
 
-use commonmark::converter::MarkdownConverter;
-use commonmark::environment::Environment;
-use commonmark::extension::inlines_only::InlinesOnlyExtension;
-use commonmark::share;
-use php_value::{PhpArray, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_league_commonmark::converter::MarkdownConverter;
+use php2rs_league_commonmark::environment::Environment;
+use php2rs_league_commonmark::extension::inlines_only::InlinesOnlyExtension;
+use php2rs_league_commonmark::share;
 
 use crate::support::{convert, json_array, read_data, trim};
 

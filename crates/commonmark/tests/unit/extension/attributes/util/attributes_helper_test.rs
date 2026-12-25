@@ -1,11 +1,13 @@
 //! Upstream: league/commonmark tests/unit/Extension/Attributes/Util/AttributesHelperTest.php
 
-use commonmark::extension::attributes::{filter_attributes, merge_attributes, parse_attributes};
-use commonmark::node::Node;
-use commonmark::node::block::Paragraph;
-use commonmark::node::inline::Text;
-use commonmark::parser::Cursor;
-use php_value::{Key, PhpArray, Value};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value};
+use php2rs_league_commonmark::extension::attributes::{
+    filter_attributes, merge_attributes, parse_attributes,
+};
+use php2rs_league_commonmark::node::Node;
+use php2rs_league_commonmark::node::block::Paragraph;
+use php2rs_league_commonmark::node::inline::Text;
+use php2rs_league_commonmark::parser::Cursor;
 use rstest::rstest;
 
 use crate::support::json_array;

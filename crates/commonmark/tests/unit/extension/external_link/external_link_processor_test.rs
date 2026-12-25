@@ -1,14 +1,16 @@
 //! Upstream: league/commonmark tests/unit/Extension/ExternalLink/ExternalLinkProcessorTest.php
 
-use commonmark::converter::MarkdownConverter;
-use commonmark::environment::Environment;
-use commonmark::event::DocumentParsedEvent;
-use commonmark::extension::common_mark::CommonMarkCoreExtension;
-use commonmark::extension::common_mark::node::inline::Link;
-use commonmark::extension::external_link::{ExternalLinkExtension, ExternalLinkProcessor};
-use commonmark::node::block::Document;
-use commonmark::share;
-use php_value::{PhpArray, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_league_commonmark::converter::MarkdownConverter;
+use php2rs_league_commonmark::environment::Environment;
+use php2rs_league_commonmark::event::DocumentParsedEvent;
+use php2rs_league_commonmark::extension::common_mark::CommonMarkCoreExtension;
+use php2rs_league_commonmark::extension::common_mark::node::inline::Link;
+use php2rs_league_commonmark::extension::external_link::{
+    ExternalLinkExtension, ExternalLinkProcessor,
+};
+use php2rs_league_commonmark::node::block::Document;
+use php2rs_league_commonmark::share;
 
 use crate::support::{convert, json, json_array};
 

@@ -10,8 +10,8 @@
 
 use std::rc::Rc;
 
-use php_value::url::parse_url;
-use php_value::{Value, ops};
+use php2rs_compatibility_tools::value::url::parse_url;
+use php2rs_compatibility_tools::value::{Value, ops};
 
 use crate::config::{Configuration, Expect, ReadOnlyConfiguration};
 use crate::environment::{Environment, ExtensionInterface};
