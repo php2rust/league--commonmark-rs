@@ -5,8 +5,8 @@ This is the complete list of the known differences between `php2rs-league-common
 Each one has its reason, and the test that fixes the behaviour of the port. "Types" in the last
 column means that the compiler enforces it. "None" means that no test covers the difference.
 
-Review: the list was made from the crate README and compared with the source on 2026-12-25. Not
-yet approved by the owner.
+Review: the list was made from the crate README and compared with the source on 2026-12-25. Approved by
+the owner on 2026-12-26.
 
 | No. | In PHP | In this port | Reason | Test |
 |---|---|---|---|---|
