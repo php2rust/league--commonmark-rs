@@ -1,12 +1,12 @@
 //! Upstream: league/commonmark tests/functional/Extension/Autolink/UrlAutolinkParserTest.php
 
-use commonmark::converter::MarkdownConverter;
-use commonmark::environment::{Environment, EnvironmentRef};
-use commonmark::extension::autolink::AutolinkExtension;
-use commonmark::extension::common_mark::CommonMarkCoreExtension;
-use commonmark::extension::strikethrough::StrikethroughExtension;
-use commonmark::share;
-use php_value::PhpArray;
+use php2rs_compatibility_tools::value::PhpArray;
+use php2rs_league_commonmark::converter::MarkdownConverter;
+use php2rs_league_commonmark::environment::{Environment, EnvironmentRef};
+use php2rs_league_commonmark::extension::autolink::AutolinkExtension;
+use php2rs_league_commonmark::extension::common_mark::CommonMarkCoreExtension;
+use php2rs_league_commonmark::extension::strikethrough::StrikethroughExtension;
+use php2rs_league_commonmark::share;
 
 use crate::support::{convert, json_array, trim};
 
@@ -474,6 +474,52 @@ const SHORT_ROWS: &[(&str, &str)] = &[
         "http://example.com/a&amp;b",
         "<p><a href=\"http://example.com/a&amp;amp;b\">http://example.com/a&amp;amp;b</a></p>",
     ),
+    // An unmatched ] can close the link text even when the query contains
+    // brackets
+    (
+        "[see http://x.com/?a=1](https://y.com)",
+        "<p><a href=\"https://y.com\">see http://x.com/?a=1</a></p>",
+    ),
+    (
+        "[see http://x.com/?q=1]\n\n[see http://x.com/?q=1]: /url",
+        "<p><a href=\"/url\">see http://x.com/?q=1</a></p>",
+    ),
+    (
+        "[see http://x.com/?filter[name]=x][id]\n\n[id]: /url",
+        "<p><a href=\"/url\">see http://x.com/?filter[name]=x</a></p>",
+    ),
+    (
+        "![see http://x.com/?a=1](/img)",
+        "<p><img src=\"/img\" alt=\"see http://x.com/?a=1\" /></p>",
+    ),
+    (
+        "[see www.x.com/?a[]=1](https://y.com)",
+        "<p><a href=\"https://y.com\">see www.x.com/?a[]=1</a></p>",
+    ),
+    (
+        "[see http://x.com/?a=é[ü]=日本](https://y.com)",
+        "<p><a href=\"https://y.com\">see http://x.com/?a=é[ü]=日本</a></p>",
+    ),
+    (
+        "[see http://x.com/?filter[name]=x#frag](https://y.com)",
+        "<p><a href=\"https://y.com\">see http://x.com/?filter[name]=x#frag</a></p>",
+    ),
+    (
+        "[see http://x.com] or http://y.com",
+        "<p>[see <a href=\"http://x.com\">http://x.com</a>] or <a href=\"http://y.com\">http://y.com</a></p>",
+    ),
+    (
+        "[see http://x.com/?filter[name]=x]",
+        "<p>[see <a href=\"http://x.com/?filter[name]=x\">http://x.com/?filter[name]=x</a>]</p>",
+    ),
+    (
+        "[see http://x.com/?a[b][c]=1",
+        "<p>[see <a href=\"http://x.com/?a[b][c]=1\">http://x.com/?a[b][c]=1</a></p>",
+    ),
+    (
+        "http://x.com/?a=]x",
+        "<p><a href=\"http://x.com/?a=]x\">http://x.com/?a=]x</a></p>",
+    ),
 ];
 
 /// `dataProviderForAutolinkTests()`.
@@ -514,7 +560,7 @@ fn data_provider_for_autolink_tests() -> Vec<(String, String)> {
 /// The data provider has every row.
 #[test]
 fn data_provider_has_every_row() {
-    assert_eq!(data_provider_for_autolink_tests().len(), 146);
+    assert_eq!(data_provider_for_autolink_tests().len(), 157);
 }
 
 #[test]

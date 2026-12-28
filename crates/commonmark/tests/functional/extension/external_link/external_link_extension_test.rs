@@ -1,13 +1,13 @@
 //! Upstream: league/commonmark tests/functional/Extension/ExternalLink/ExternalLinkExtensionTest.php
 
-use commonmark::environment::{Environment, EnvironmentRef};
-use commonmark::extension::autolink::AutolinkExtension;
-use commonmark::extension::common_mark::CommonMarkCoreExtension;
-use commonmark::extension::external_link::ExternalLinkExtension;
-use commonmark::parser::markdown_parser::MarkdownParser;
-use commonmark::renderer::DocumentRendererInterface;
-use commonmark::renderer::html_renderer::HtmlRenderer;
-use commonmark::share;
+use php2rs_league_commonmark::environment::{Environment, EnvironmentRef};
+use php2rs_league_commonmark::extension::autolink::AutolinkExtension;
+use php2rs_league_commonmark::extension::common_mark::CommonMarkCoreExtension;
+use php2rs_league_commonmark::extension::external_link::ExternalLinkExtension;
+use php2rs_league_commonmark::parser::markdown_parser::MarkdownParser;
+use php2rs_league_commonmark::renderer::DocumentRendererInterface;
+use php2rs_league_commonmark::renderer::html_renderer::HtmlRenderer;
+use php2rs_league_commonmark::share;
 
 use crate::support::{common_mark_converter, convert, json_array};
 

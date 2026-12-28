@@ -1,9 +1,9 @@
 //! Upstream: league/commonmark tests/unit/Extension/CommonMark/Renderer/Inline/EmphasisRendererTest.php
 
-use commonmark::extension::common_mark::node::inline::Emphasis;
-use commonmark::extension::common_mark::renderer::inline::EmphasisRenderer;
-use commonmark::renderer::NodeRendererInterface;
-use php_value::Value;
+use php2rs_compatibility_tools::value::Value;
+use php2rs_league_commonmark::extension::common_mark::node::inline::Emphasis;
+use php2rs_league_commonmark::extension::common_mark::renderer::inline::EmphasisRenderer;
+use php2rs_league_commonmark::renderer::NodeRendererInterface;
 
 use crate::support::assert_error;
 use crate::unit::renderer::fake_child_node_renderer::{

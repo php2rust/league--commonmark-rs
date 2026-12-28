@@ -2,8 +2,8 @@
 
 use std::array;
 
-use commonmark::node::Node;
-use php_value::Value;
+use php2rs_compatibility_tools::value::Value;
+use php2rs_league_commonmark::node::Node;
 
 use super::simple_node::{SimpleNode, set_value, value};
 

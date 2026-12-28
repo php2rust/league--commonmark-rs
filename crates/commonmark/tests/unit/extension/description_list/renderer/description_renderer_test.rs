@@ -1,9 +1,9 @@
 //! Upstream: league/commonmark tests/unit/Extension/DescriptionList/Renderer/DescriptionRendererTest.php
 
-use commonmark::extension::description_list::{Description, DescriptionRenderer};
-use commonmark::node::Node;
-use commonmark::node::block::Paragraph;
-use commonmark::renderer::NodeRendererInterface;
+use php2rs_league_commonmark::extension::description_list::{Description, DescriptionRenderer};
+use php2rs_league_commonmark::node::Node;
+use php2rs_league_commonmark::node::block::Paragraph;
+use php2rs_league_commonmark::renderer::NodeRendererInterface;
 
 use crate::support::assert_error;
 use crate::unit::renderer::fake_child_node_renderer::{

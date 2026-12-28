@@ -1,7 +1,7 @@
 //! Upstream: league/config tests/Exception/InvalidConfigurationExceptionTest.php
 
-use commonmark::config::invalid_configuration_for_option;
-use php_value::Value;
+use php2rs_compatibility_tools::value::Value;
+use php2rs_league_commonmark::config::invalid_configuration_for_option;
 use rstest::rstest;
 
 use crate::support::DateTimeImmutable;

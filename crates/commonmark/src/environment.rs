@@ -20,7 +20,7 @@ use std::collections::HashMap;
 use std::fmt;
 use std::rc::{Rc, Weak};
 
-use php_value::{Object, PhpArray, Value};
+use php2rs_compatibility_tools::value::{Object, PhpArray, Value};
 
 use crate::config::{
     Configuration, Expect, ReadOnlyConfiguration, Schema, SharedConfiguration, reader,

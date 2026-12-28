@@ -1,10 +1,10 @@
 //! Upstream: league/commonmark tests/unit/Node/NodeWalkerTest.php
 
-use commonmark::extension::common_mark::node::inline::Emphasis;
-use commonmark::node::Node;
-use commonmark::node::block::{Document, Paragraph};
-use commonmark::node::inline::Text;
-use commonmark::node::node_walker::NodeWalkerEvent;
+use php2rs_league_commonmark::extension::common_mark::node::inline::Emphasis;
+use php2rs_league_commonmark::node::Node;
+use php2rs_league_commonmark::node::block::{Document, Paragraph};
+use php2rs_league_commonmark::node::inline::Text;
+use php2rs_league_commonmark::node::node_walker::NodeWalkerEvent;
 
 /// `[$event->getNode(), $event->isEntering()]`, compared by identity.
 #[track_caller]

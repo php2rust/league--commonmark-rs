@@ -163,7 +163,7 @@ pub fn match_first(pattern: &str, subject: &str, offset: usize) -> Result<Option
 /// `\&copy;` does not start a new entity.
 pub fn unescape(string: &str) -> Result<String> {
     // The pattern cannot match without one of these characters, and
-    // php2rust-regex counts backtracking over the whole subject, so long
+    // the regex port counts backtracking over the whole subject, so long
     // strings without them are not searched.
     if !string.contains(['\\', '&']) {
         return Ok(string.to_owned());

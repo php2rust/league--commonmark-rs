@@ -1,6 +1,8 @@
 //! Upstream: league/commonmark tests/unit/Util/Html5EntityDecoderTest.php
 
-use commonmark::util::html5_entity_decoder::{Html5EntityDecoder, html_entity_decode_html5};
+use php2rs_league_commonmark::util::html5_entity_decoder::{
+    Html5EntityDecoder, html_entity_decode_html5,
+};
 use rstest::rstest;
 
 use crate::support::read_data;

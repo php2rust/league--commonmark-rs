@@ -1,10 +1,10 @@
 //! Upstream: league/commonmark tests/unit/Extension/CommonMark/Renderer/Inline/LinkRendererTest.php
 
-use commonmark::environment::Aware;
-use commonmark::extension::common_mark::node::inline::Link;
-use commonmark::extension::common_mark::renderer::inline::LinkRenderer;
-use commonmark::renderer::NodeRendererInterface;
-use php_value::Value;
+use php2rs_compatibility_tools::value::Value;
+use php2rs_league_commonmark::environment::Aware;
+use php2rs_league_commonmark::extension::common_mark::node::inline::Link;
+use php2rs_league_commonmark::extension::common_mark::renderer::inline::LinkRenderer;
+use php2rs_league_commonmark::renderer::NodeRendererInterface;
 
 use crate::support::{assert_error, json};
 use crate::unit::renderer::fake_child_node_renderer::{

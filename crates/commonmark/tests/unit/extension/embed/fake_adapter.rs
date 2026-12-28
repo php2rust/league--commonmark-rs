@@ -2,9 +2,9 @@
 
 use std::cell::RefCell;
 
-use commonmark::exception::Result;
-use commonmark::extension::embed::{Embed, EmbedAdapterInterface};
-use commonmark::node::Node;
+use php2rs_league_commonmark::exception::Result;
+use php2rs_league_commonmark::extension::embed::{Embed, EmbedAdapterInterface};
+use php2rs_league_commonmark::node::Node;
 
 /// `FakeAdapter`: sets an iframe as the embed code of every embed.
 #[derive(Debug, Default)]

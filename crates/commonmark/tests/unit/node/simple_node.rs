@@ -2,7 +2,7 @@
 //!
 //! Upstream: league/commonmark tests/unit/Node/SimpleNode.php
 
-use commonmark::node::{Node, NodeValue};
+use php2rs_league_commonmark::node::{Node, NodeValue};
 
 /// `SimpleNode`.
 #[derive(Debug, Clone, Default)]

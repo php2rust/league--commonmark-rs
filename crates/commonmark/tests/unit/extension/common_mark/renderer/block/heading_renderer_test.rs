@@ -1,9 +1,9 @@
 //! Upstream: league/commonmark tests/unit/Extension/CommonMark/Renderer/Block/HeadingRendererTest.php
 
-use commonmark::extension::common_mark::node::block::Heading;
-use commonmark::extension::common_mark::renderer::block::HeadingRenderer;
-use commonmark::renderer::NodeRendererInterface;
-use php_value::Value;
+use php2rs_compatibility_tools::value::Value;
+use php2rs_league_commonmark::extension::common_mark::node::block::Heading;
+use php2rs_league_commonmark::extension::common_mark::renderer::block::HeadingRenderer;
+use php2rs_league_commonmark::renderer::NodeRendererInterface;
 use rstest::rstest;
 
 use crate::support::assert_error;

@@ -2,7 +2,7 @@
 //!
 //! Upstream: league/commonmark src/Extension/Table/Table.php src/Extension/Table/TableSection.php src/Extension/Table/TableRow.php src/Extension/Table/TableCell.php
 
-use php_value::Value;
+use php2rs_compatibility_tools::value::Value;
 
 use crate::node::{ABSTRACT_BLOCK, Node, NodeValue};
 

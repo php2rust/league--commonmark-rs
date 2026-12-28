@@ -1,8 +1,8 @@
 //! Upstream: league/commonmark tests/unit/Extension/Mention/MentionTest.php
 
-use commonmark::extension::mention::Mention;
-use commonmark::node::Node;
-use commonmark::node::inline::Text;
+use php2rs_league_commonmark::extension::mention::Mention;
+use php2rs_league_commonmark::node::Node;
+use php2rs_league_commonmark::node::inline::Text;
 
 fn getter<T>(mention: &Node, f: impl FnOnce(&Mention) -> T) -> T {
     f(&mention.downcast::<Mention>().unwrap())

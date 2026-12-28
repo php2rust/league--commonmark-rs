@@ -1,10 +1,10 @@
 //! Upstream: league/commonmark tests/functional/Extension/Attributes/ObfuscatedAttributeNameTest.php
 
-use commonmark::converter::MarkdownConverter;
-use commonmark::environment::Environment;
-use commonmark::extension::attributes::AttributesExtension;
-use commonmark::extension::common_mark::CommonMarkCoreExtension;
-use commonmark::share;
+use php2rs_league_commonmark::converter::MarkdownConverter;
+use php2rs_league_commonmark::environment::Environment;
+use php2rs_league_commonmark::extension::attributes::AttributesExtension;
+use php2rs_league_commonmark::extension::common_mark::CommonMarkCoreExtension;
+use php2rs_league_commonmark::share;
 use rstest::rstest;
 
 use crate::support::{convert, json_array, trim};

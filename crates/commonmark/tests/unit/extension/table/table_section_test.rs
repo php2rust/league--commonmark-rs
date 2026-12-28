@@ -1,7 +1,7 @@
 //! Upstream: league/commonmark tests/unit/Extension/Table/TableSectionTest.php
 
-use commonmark::extension::table::TableSection;
-use commonmark::extension::table::node::{TYPE_BODY, TYPE_HEAD};
+use php2rs_league_commonmark::extension::table::TableSection;
+use php2rs_league_commonmark::extension::table::node::{TYPE_BODY, TYPE_HEAD};
 
 #[test]
 fn testIsHeadAndIsBody() {

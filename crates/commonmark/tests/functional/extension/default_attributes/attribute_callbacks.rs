@@ -3,10 +3,10 @@
 //!
 //! Upstream: league/commonmark tests/functional/Extension/DefaultAttributes/AttributeCallbacks.php
 
-use commonmark::exception::{Error, Result};
-use commonmark::extension::default_attributes::{Callback, register_callable};
-use commonmark::node::Node;
-use php_value::Value;
+use php2rs_compatibility_tools::value::Value;
+use php2rs_league_commonmark::exception::{Error, Result};
+use php2rs_league_commonmark::extension::default_attributes::{Callback, register_callable};
+use php2rs_league_commonmark::node::Node;
 
 /// `AttributeCallbacks::class`.
 pub const CLASS: &str =

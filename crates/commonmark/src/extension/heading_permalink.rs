@@ -10,7 +10,7 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
-use php_value::{Object, PhpArray, Value, ops};
+use php2rs_compatibility_tools::value::{Object, PhpArray, Value, ops};
 
 use crate::config::{Configuration, Expect, ReadOnlyConfiguration};
 use crate::environment::{Aware, Environment, ExtensionInterface, WeakEnvironment};

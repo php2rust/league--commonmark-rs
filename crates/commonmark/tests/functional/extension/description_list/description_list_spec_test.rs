@@ -1,6 +1,6 @@
 //! Upstream: league/commonmark tests/functional/Extension/DescriptionList/DescriptionListSpecTest.php
 
-use commonmark::util::spec_reader;
+use php2rs_league_commonmark::util::spec_reader;
 
 use super::description_list_regression_test::converter;
 use crate::support::{convert, data_path};

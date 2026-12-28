@@ -3,9 +3,9 @@
 //! `$data[$key]` (`ArrayAccess`) is `get_or($key, null)`, `set()`, `has()`
 //! and `remove()`, as upstream's offset methods call them.
 
-use commonmark::dot_access_data::{Data, Mode};
-use commonmark::exception::Error;
-use php_value::{PhpArray, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_league_commonmark::dot_access_data::{Data, Mode};
+use php2rs_league_commonmark::exception::Error;
 
 use crate::support::{assert_error, json, json_array};
 

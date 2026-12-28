@@ -11,7 +11,8 @@ use std::cell::Cell;
 use std::rc::Rc;
 use std::sync::LazyLock;
 
-use php_value::{PhpArray, Value, ops};
+use php2rs_compatibility_tools::regex;
+use php2rs_compatibility_tools::value::{PhpArray, Value, ops};
 
 use crate::config::{Configuration, Expect};
 use crate::environment::{Aware, Environment, ExtensionInterface};
@@ -242,8 +243,7 @@ const FRAGMENT: &str = r"(?:\# (?:[\pL\pN\-._\~!$&'()*+,;=:@/?]++|%[0-9A-Fa-f]{2
 /// Used when a bracket is open. Stops at each `]` (which the group matches),
 /// since scanning the whole query and then trimming it is quadratic for inputs
 /// like `[ [ [ ](http://a.b/?c](http://a.b/?c](http://a.b/?c`.
-const QUERY_PART: &str =
-    r"(?:[\pL\pN\-._\~!$&'\[()*+,;=:@/?]++|%[0-9A-Fa-f]{2})*+ (?=(\])?)";
+const QUERY_PART: &str = r"(?:[\pL\pN\-._\~!$&'\[()*+,;=:@/?]++|%[0-9A-Fa-f]{2})*+ (?=(\])?)";
 
 static PATH_QUERY_FRAGMENT_REGEX: LazyLock<String> =
     LazyLock::new(|| format!("~{PATH}{QUERY}{FRAGMENT}~ixuA"));
@@ -280,7 +280,7 @@ impl UrlAutolinkParser {
         let quoted: Vec<String> = protocols
             .iter()
             .map(|protocol| {
-                let quoted = php2rust_regex::preg_quote(protocol.as_bytes(), Some(b'~'));
+                let quoted = regex::preg_quote(protocol.as_bytes(), Some(b'~'));
                 String::from_utf8_lossy(&quoted).into_owned()
             })
             .collect();
@@ -294,17 +294,13 @@ impl UrlAutolinkParser {
     }
 
     /// The host with an optional port, and the path, query and fragment after
-    /// it, or `None` when the line does not continue with a URL.
+    /// it, or `None` when the line does not continue with a URL. `path_regex`
+    /// matches the first part of the path, query and fragment.
     ///
     /// # Errors
     ///
     /// When a regex hits a limit.
-    fn find_url(
-        &self,
-        rest: &str,
-        valid_domain: bool,
-        is_bracket_open: bool,
-    ) -> Result<Option<String>> {
+    fn find_url(&self, rest: &str, valid_domain: bool, path_regex: &str) -> Result<Option<String>> {
         let Some(groups) = preg::match_at(&self.final_regex, rest, 0)? else {
             return Ok(None);
         };
@@ -316,11 +312,7 @@ impl UrlAutolinkParser {
 
         let mut path_length = 0;
         let mut depth = 0;
-        let mut regex = if is_bracket_open {
-            &*LINK_TEXT_REGEX
-        } else {
-            &*PATH_QUERY_FRAGMENT_REGEX
-        };
+        let mut regex = path_regex;
         loop {
             let after = after.get(path_length..).unwrap_or_default();
             let Some(groups) = preg::match_at(regex, after, 0)? else {
@@ -522,7 +514,7 @@ impl InlineParserInterface for UrlAutolinkParser {
             return Ok(false);
         }
 
-        // The remainder is borrowed: php2rust_regex anchors "A" at the start of the subject rather than at the
+        // The remainder is borrowed: php2rs_compatibility_tools::regex anchors "A" at the start of the subject rather than at the
         // offset (no copy, and the regexes have no lookbehind).
         let rest = cursor
             .get_line()
@@ -561,7 +553,12 @@ impl InlineParserInterface for UrlAutolinkParser {
             }
         }
 
-        let Ok(url) = self.find_url(rest, is_valid_domain, is_bracket_open) else {
+        let path_regex = if is_bracket_open {
+            &*LINK_TEXT_REGEX
+        } else {
+            &*PATH_QUERY_FRAGMENT_REGEX
+        };
+        let Ok(url) = self.find_url(rest, is_valid_domain, path_regex) else {
             self.failed_cursor.set(Some(cursor_id));
             return Ok(false);
         };

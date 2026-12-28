@@ -3,7 +3,7 @@
 //!
 //! Upstream: league/commonmark src/Normalizer/TextNormalizer.php
 
-use php_value::PhpArray;
+use php2rs_compatibility_tools::value::PhpArray;
 
 use super::TextNormalizerInterface;
 use crate::util::mb;

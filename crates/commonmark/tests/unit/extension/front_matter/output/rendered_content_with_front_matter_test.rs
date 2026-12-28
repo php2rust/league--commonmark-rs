@@ -1,8 +1,8 @@
 //! Upstream: league/commonmark tests/unit/Extension/FrontMatter/Output/RenderedContentWithFrontMatterTest.php
 
-use commonmark::extension::front_matter::FrontMatterProviderInterface;
-use commonmark::extension::front_matter::output::RenderedContentWithFrontMatter;
-use commonmark::node::block::Document;
+use php2rs_league_commonmark::extension::front_matter::FrontMatterProviderInterface;
+use php2rs_league_commonmark::extension::front_matter::output::RenderedContentWithFrontMatter;
+use php2rs_league_commonmark::node::block::Document;
 
 use crate::support::json;
 

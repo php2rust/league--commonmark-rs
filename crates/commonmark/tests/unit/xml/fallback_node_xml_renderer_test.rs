@@ -1,10 +1,10 @@
 //! Upstream: league/commonmark tests/unit/Xml/FallbackNodeXmlRendererTest.php
 
-use commonmark::extension::common_mark::node::block::Heading;
-use commonmark::extension::smart_punct::Quote;
-use commonmark::renderer::XmlNodeRendererInterface;
-use commonmark::xml::FallbackNodeXmlRenderer;
-use php_value::Value;
+use php2rs_compatibility_tools::value::Value;
+use php2rs_league_commonmark::extension::common_mark::node::block::Heading;
+use php2rs_league_commonmark::extension::smart_punct::Quote;
+use php2rs_league_commonmark::renderer::XmlNodeRendererInterface;
+use php2rs_league_commonmark::xml::FallbackNodeXmlRenderer;
 
 #[test]
 fn testIt() {

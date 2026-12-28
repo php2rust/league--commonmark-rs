@@ -2,7 +2,7 @@
 //!
 //! Upstream: league/commonmark src/Extension/Footnote/Renderer/FootnoteBackrefRenderer.php src/Extension/Footnote/Renderer/FootnoteContainerRenderer.php src/Extension/Footnote/Renderer/FootnoteRefRenderer.php src/Extension/Footnote/Renderer/FootnoteRenderer.php
 
-use php_value::{Value, ops};
+use php2rs_compatibility_tools::value::{Value, ops};
 
 use super::node::{
     FOOTNOTE, FOOTNOTE_BACKREF, FOOTNOTE_CONTAINER, FOOTNOTE_REF, Footnote, FootnoteBackref,

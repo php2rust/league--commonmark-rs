@@ -1,7 +1,9 @@
 //! Upstream: league/commonmark tests/unit/Extension/TaskList/TaskListItemMarkerRendererTest.php
 
-use commonmark::extension::task_list::{TaskListItemMarker, TaskListItemMarkerRenderer};
-use commonmark::renderer::NodeRendererInterface;
+use php2rs_league_commonmark::extension::task_list::{
+    TaskListItemMarker, TaskListItemMarkerRenderer,
+};
+use php2rs_league_commonmark::renderer::NodeRendererInterface;
 
 use crate::support::assert_error;
 use crate::unit::renderer::fake_child_node_renderer::{

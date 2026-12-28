@@ -2,12 +2,14 @@
 
 use std::cell::Cell;
 
-use commonmark::event::{DOCUMENT_RENDERED_EVENT, DocumentRenderedEvent, EventInterface, Listener};
-use commonmark::node::block::Document;
-use commonmark::output::RenderedContent;
-use commonmark::renderer::DocumentRendererInterface;
-use commonmark::renderer::html_renderer::HtmlRenderer;
-use commonmark::share;
+use php2rs_league_commonmark::event::{
+    DOCUMENT_RENDERED_EVENT, DocumentRenderedEvent, EventInterface, Listener,
+};
+use php2rs_league_commonmark::node::block::Document;
+use php2rs_league_commonmark::output::RenderedContent;
+use php2rs_league_commonmark::renderer::DocumentRendererInterface;
+use php2rs_league_commonmark::renderer::html_renderer::HtmlRenderer;
+use php2rs_league_commonmark::share;
 
 use super::support::environment;
 

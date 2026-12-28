@@ -1,9 +1,9 @@
 //! Upstream: league/commonmark tests/unit/Extension/CommonMark/Node/Block/HtmlBlockTest.php
 
-use commonmark::extension::common_mark::node::block::html_block::{
+use php2rs_league_commonmark::extension::common_mark::node::block::html_block::{
     HtmlBlock, TYPE_3, TYPE_4, TYPE_6_BLOCK_ELEMENT,
 };
-use commonmark::node::Node;
+use php2rs_league_commonmark::node::Node;
 
 #[test]
 fn testConstructor() {

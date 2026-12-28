@@ -2,7 +2,7 @@
 //!
 //! Upstream: league/commonmark src/Renderer/Block/DocumentRenderer.php src/Renderer/Block/ParagraphRenderer.php
 
-use php_value::Value;
+use php2rs_compatibility_tools::value::Value;
 
 use super::{ChildNodeRendererInterface, NodeRendererInterface, XmlNodeRendererInterface};
 use crate::environment::Aware;

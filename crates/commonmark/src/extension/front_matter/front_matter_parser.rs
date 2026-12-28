@@ -10,7 +10,7 @@
 use std::fmt;
 use std::rc::Rc;
 
-use php_value::Value;
+use php2rs_compatibility_tools::value::Value;
 
 use super::FrontMatterParserInterface;
 use super::data::FrontMatterDataParserInterface;
@@ -100,7 +100,7 @@ impl FrontMatterParser {
 impl FrontMatterParser {
     /// `preg_match_all('/(?!\x85)\R/', $content)`, counted without the regex:
     /// on a large front matter the regex hits the backtracking limit of
-    /// php2rust-regex, which PCRE does not.
+    /// the regex port, which PCRE does not.
     fn count_newlines(content: &[u8]) -> usize {
         let mut count = 0;
         let mut offset = 0;

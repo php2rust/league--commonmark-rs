@@ -1,15 +1,17 @@
 //! Upstream: league/commonmark tests/unit/Extension/CommonMark/Parser/Inline/BacktickParserTest.php
 
-use commonmark::extension::common_mark::node::inline::Code;
-use commonmark::extension::common_mark::parser::inline::backtick::BacktickParser;
-use commonmark::node::Node;
-use commonmark::node::block::Paragraph;
-use commonmark::node::inline::Text;
-use commonmark::parser::Cursor;
-use commonmark::parser::inline::InlineParserInterface;
-use commonmark::parser::inline_parser_context::InlineParserContext;
-use commonmark::reference::shared_reference_map;
+use php2rs_league_commonmark::extension::common_mark::node::inline::Code;
+use php2rs_league_commonmark::extension::common_mark::parser::inline::backtick::BacktickParser;
+use php2rs_league_commonmark::node::Node;
+use php2rs_league_commonmark::node::block::Paragraph;
+use php2rs_league_commonmark::node::inline::Text;
+use php2rs_league_commonmark::parser::Cursor;
+use php2rs_league_commonmark::parser::inline::InlineParserInterface;
+use php2rs_league_commonmark::parser::inline_parser_context::InlineParserContext;
+use php2rs_league_commonmark::reference::shared_reference_map;
 use rstest::rstest;
+
+use crate::support::{common_mark_converter, convert};
 
 /// `createParser($string)`: the parser, the context (which holds the
 /// cursor) and the paragraph.
@@ -94,6 +96,53 @@ fn testParseAfterFullScan(#[case] string: &str, #[case] expected_code: Option<&s
             assert_eq!(last.literal().as_deref(), Some(expected_code));
         }
     }
+}
+
+#[test]
+fn testCloserIsRememberedAfterLaterScanStopsEarly() {
+    // The unclosed "```" scans everything, then the scan for "`" stops at
+    // the first "``"
+    assert_eq!(
+        "<p>```x <code>a``b</code> <code>c &lt;b&gt;</code></p>\n",
+        convert(&common_mark_converter("[]"), "```x `a``b` ``c <b>``")
+    );
+}
+
+#[test]
+fn testOpenerAfterBackslashes() {
+    // dataForTestOpenerAfterBackslashes()
+    for odd in [1, 3, 5, 7] {
+        for (backslashes, expected) in [(odd, "`<code>a</code> ``"), (odd + 1, "<code>a` </code>")]
+        {
+            let html = convert(
+                &common_mark_converter("[]"),
+                &format!("{}``a` ``", "\\".repeat(backslashes)),
+            );
+
+            assert_eq!(
+                format!("<p>{}{expected}</p>\n", "\\".repeat(backslashes / 2)),
+                html
+            );
+        }
+    }
+}
+
+#[rstest]
+#[case(1, 1001)]
+#[case(2, 1002)]
+#[case(1000, 1001)]
+#[case(1000, 2000)]
+fn testLongRunsAreMatchedWhole(#[case] opener_length: usize, #[case] inner_length: usize) {
+    let ticks = "`".repeat(opener_length);
+    let literal = format!("a{}<b>", "`".repeat(inner_length));
+
+    let (parser, mut context, paragraph) = create_parser(&format!("{ticks}{literal}{ticks}"));
+    assert!(parse(&parser, &mut context, "`"));
+
+    let code = paragraph.first_child().unwrap();
+    assert!(code.downcast::<Code>().is_some());
+    assert_eq!(code.literal(), Some(literal));
+    assert!(context.get_cursor().is_at_end());
 }
 
 #[test]

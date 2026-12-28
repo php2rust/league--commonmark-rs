@@ -1,11 +1,11 @@
 //! Upstream: league/commonmark tests/functional/Extension/Footnote/FootnoteExtensionMarkdownTest.php
 
-use commonmark::converter::MarkdownConverter;
-use commonmark::environment::Environment;
-use commonmark::extension::common_mark::CommonMarkCoreExtension;
-use commonmark::extension::footnote::FootnoteExtension;
-use commonmark::share;
-use php_value::PhpArray;
+use php2rs_compatibility_tools::value::PhpArray;
+use php2rs_league_commonmark::converter::MarkdownConverter;
+use php2rs_league_commonmark::environment::Environment;
+use php2rs_league_commonmark::extension::common_mark::CommonMarkCoreExtension;
+use php2rs_league_commonmark::extension::footnote::FootnoteExtension;
+use php2rs_league_commonmark::share;
 
 use super::super::table::{local_data, strip_front_matter};
 use crate::support::{convert, json_array};
@@ -33,7 +33,7 @@ fn front_matter(test_name: &str) -> &'static str {
 #[test]
 fn testWithLocalData() {
     let tests = local_data("functional/extension/footnote/md", ".html");
-    assert_eq!(tests.len(), 27);
+    assert_eq!(tests.len(), 28);
 
     let failures: Vec<String> = tests
         .iter()

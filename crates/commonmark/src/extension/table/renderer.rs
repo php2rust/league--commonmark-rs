@@ -2,7 +2,7 @@
 //!
 //! Upstream: league/commonmark src/Extension/Table/TableRenderer.php src/Extension/Table/TableSectionRenderer.php src/Extension/Table/TableRowRenderer.php src/Extension/Table/TableCellRenderer.php
 
-use php_value::{Key, PhpArray, Value};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value};
 
 use super::node::{
     ALIGN_CENTER, ALIGN_LEFT, ALIGN_RIGHT, TABLE, TABLE_CELL, TABLE_ROW, TABLE_SECTION, TYPE_HEAD,

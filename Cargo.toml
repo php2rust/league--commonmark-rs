@@ -1,17 +1,17 @@
 [workspace]
 members = [
     "crates/commonmark",
+    # The old name of the crate, forwarding to it.
+    "old-names/php2rust-league-commonmark",
 ]
 resolver = "3"
 
 # PHP behaviour crates from php2rust/compatibility-tools. The php2rust
 # repositories name each other by `branch = "main"`, so a build has one copy
-# of each crate; Cargo.lock records the commits. The alias keeps
-# `php_value::` in code. To work on several repositories at once, override
+# of each crate; Cargo.lock records the commits. To work on several repositories at once, override
 # the git sources with local paths in an uncommitted .cargo/config.toml.
 [workspace.dependencies]
-php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
-php2rust-regex = { git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
+php2rs-compatibility-tools = { version = "0.1.0", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
 # symfony/yaml (symfony--symfony-rs crates/yaml), optional as upstream:
 # SymfonyYamlFrontMatterParser of the FrontMatter extension, behind the
 # `symfony-yaml` feature.

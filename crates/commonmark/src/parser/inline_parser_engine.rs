@@ -4,7 +4,7 @@
 
 use std::collections::BTreeMap;
 
-use php_value::ops;
+use php2rs_compatibility_tools::value::ops;
 
 use super::inline::SharedInlineParser;
 use super::{Cursor, InlineParserContext};

@@ -1,15 +1,15 @@
 //! Upstream: league/commonmark tests/functional/Extension/DescriptionList/DescriptionListRegressionTest.php
 
-use commonmark::converter::MarkdownConverter;
-use commonmark::environment::Environment;
-use commonmark::extension::common_mark::CommonMarkCoreExtension;
-use commonmark::extension::default_attributes::DefaultAttributesExtension;
-use commonmark::extension::description_list::{
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_league_commonmark::converter::MarkdownConverter;
+use php2rs_league_commonmark::environment::Environment;
+use php2rs_league_commonmark::extension::common_mark::CommonMarkCoreExtension;
+use php2rs_league_commonmark::extension::default_attributes::DefaultAttributesExtension;
+use php2rs_league_commonmark::extension::description_list::{
     DESCRIPTION, DESCRIPTION_LIST, DESCRIPTION_TERM, DescriptionListExtension,
 };
-use commonmark::extension::footnote::FootnoteExtension;
-use commonmark::share;
-use php_value::{PhpArray, Value};
+use php2rs_league_commonmark::extension::footnote::FootnoteExtension;
+use php2rs_league_commonmark::share;
 use rstest::rstest;
 
 use super::description_list_attributes_test;

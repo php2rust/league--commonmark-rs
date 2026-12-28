@@ -13,7 +13,7 @@ use std::collections::HashMap;
 use std::fmt::Write as _;
 use std::rc::Rc;
 
-use php_value::{Key, Value, ops};
+use php2rs_compatibility_tools::value::{Key, Value, ops};
 
 use crate::environment::EnvironmentRef;
 use crate::event::DocumentPreRenderEvent;

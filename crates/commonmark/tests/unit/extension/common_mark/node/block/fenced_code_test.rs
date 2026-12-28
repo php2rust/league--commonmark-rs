@@ -1,6 +1,6 @@
 //! Upstream: league/commonmark tests/unit/Extension/CommonMark/Node/Block/FencedCodeTest.php
 
-use commonmark::extension::common_mark::node::block::FencedCode;
+use php2rs_league_commonmark::extension::common_mark::node::block::FencedCode;
 
 #[test]
 fn testConstructorAndGetters() {

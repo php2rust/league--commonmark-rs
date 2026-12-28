@@ -13,7 +13,7 @@ use std::cell::RefCell;
 use std::fmt::Debug;
 use std::rc::Rc;
 
-use php_value::{PhpArray, PhpObject, Value};
+use php2rs_compatibility_tools::value::{PhpArray, PhpObject, Value};
 
 pub use self::reference_parser::ReferenceParser;
 use crate::normalizer::TextNormalizer;

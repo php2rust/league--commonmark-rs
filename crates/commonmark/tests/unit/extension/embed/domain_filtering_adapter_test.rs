@@ -1,7 +1,9 @@
 //! Upstream: league/commonmark tests/unit/Extension/Embed/DomainFilteringAdapterTest.php
 
-use commonmark::extension::embed::{DomainFilteringAdapter, Embed, EmbedAdapterInterface};
-use commonmark::share;
+use php2rs_league_commonmark::extension::embed::{
+    DomainFilteringAdapter, Embed, EmbedAdapterInterface,
+};
+use php2rs_league_commonmark::share;
 
 use super::fake_adapter::MockAdapter;
 

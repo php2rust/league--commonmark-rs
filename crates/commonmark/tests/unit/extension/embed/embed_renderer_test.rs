@@ -1,7 +1,7 @@
 //! Upstream: league/commonmark tests/unit/Extension/Embed/EmbedRendererTest.php
 
-use commonmark::extension::embed::{Embed, EmbedRenderer};
-use commonmark::renderer::NodeRendererInterface;
+use php2rs_league_commonmark::extension::embed::{Embed, EmbedRenderer};
+use php2rs_league_commonmark::renderer::NodeRendererInterface;
 
 use crate::unit::renderer::fake_child_node_renderer::{FakeChildNodeRenderer, string};
 

@@ -1,6 +1,6 @@
 //! Upstream: league/commonmark tests/unit/Extension/CommonMark/Parser/Block/IndentedCodeParserTest.php
 
-use commonmark::extension::common_mark::node::block::IndentedCode;
+use php2rs_league_commonmark::extension::common_mark::node::block::IndentedCode;
 
 use crate::support::common_mark_converter;
 

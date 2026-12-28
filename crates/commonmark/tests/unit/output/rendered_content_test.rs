@@ -1,7 +1,7 @@
 //! Upstream: league/commonmark tests/unit/Output/RenderedContentTest.php
 
-use commonmark::node::block::Document;
-use commonmark::output::RenderedContent;
+use php2rs_league_commonmark::node::block::Document;
+use php2rs_league_commonmark::output::RenderedContent;
 
 #[test]
 fn testEverything() {

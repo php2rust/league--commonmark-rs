@@ -5,7 +5,7 @@
 
 use std::cell::RefCell;
 
-use php_value::{Object, PhpArray, Value, ops};
+use php2rs_compatibility_tools::value::{Object, PhpArray, Value, ops};
 
 use super::bracket_scanner::{Bracket, BracketScanner};
 use super::node::{Footnote, FootnoteRef};

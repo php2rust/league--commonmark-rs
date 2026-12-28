@@ -1,8 +1,8 @@
 //! Upstream: league/config tests/ConfigurationTest.php
 
-use commonmark::config::{Configuration, Expect, reader};
-use commonmark::exception::Error;
-use php_value::Value;
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_league_commonmark::config::{Configuration, Expect, reader};
+use php2rs_league_commonmark::exception::Error;
 
 use crate::support::{DateTimeImmutable, json, json_array};
 
@@ -119,7 +119,7 @@ fn testExists() {
     let mut config = Configuration::new([
         ("str", Expect::string().default("")),
         ("int", Expect::int().default(0)),
-        ("arr", Expect::array(php_value::PhpArray::new())),
+        ("arr", Expect::array(PhpArray::new())),
         ("null", Expect::null()),
         (
             "nested",

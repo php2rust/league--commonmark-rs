@@ -1,7 +1,7 @@
 //! Upstream: league/commonmark tests/unit/Delimiter/DelimiterTest.php
 
-use commonmark::delimiter::Delimiter;
-use commonmark::node::inline::Text;
+use php2rs_league_commonmark::delimiter::Delimiter;
+use php2rs_league_commonmark::node::inline::Text;
 
 /// Upstream mocks the `AbstractStringContainer`; a text node is one.
 fn delimiter() -> Delimiter {

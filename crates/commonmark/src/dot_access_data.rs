@@ -3,7 +3,7 @@
 //!
 //! Upstream: dflydev/dot-access-data src/Data.php src/DataInterface.php src/Util.php src/Exception/DataException.php src/Exception/InvalidPathException.php src/Exception/MissingPathException.php
 
-use php_value::{Key, PhpArray, Value};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value};
 
 use crate::exception::{Error, Result};
 

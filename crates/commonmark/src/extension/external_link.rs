@@ -10,8 +10,8 @@
 
 use std::rc::Rc;
 
-use php_value::url::parse_url;
-use php_value::{Value, ops};
+use php2rs_compatibility_tools::value::url::parse_url;
+use php2rs_compatibility_tools::value::{Value, ops};
 
 use crate::config::{Configuration, Expect, ReadOnlyConfiguration};
 use crate::environment::{Environment, ExtensionInterface};
@@ -19,7 +19,7 @@ use crate::event::{DOCUMENT_PARSED_EVENT, DocumentParsedEvent};
 use crate::exception::Result;
 use crate::extension::common_mark::node::inline::Link;
 use crate::node::Node;
-use crate::util::preg;
+use crate::util::{mb, preg};
 
 /// `ExternalLinkProcessor::APPLY_NONE`.
 pub const APPLY_NONE: &str = "";
@@ -220,7 +220,7 @@ impl ExternalLinkProcessor {
                 if preg::is_match(&format!("{c}i"), host).unwrap_or(false) {
                     return true;
                 }
-            } else if c.to_lowercase() == host.to_lowercase() {
+            } else if mb::strtolower(&c) == mb::strtolower(host) {
                 return true;
             }
         }

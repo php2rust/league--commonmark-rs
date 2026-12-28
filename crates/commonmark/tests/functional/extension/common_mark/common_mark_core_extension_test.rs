@@ -1,6 +1,6 @@
 //! Upstream: league/commonmark tests/functional/Extension/CommonMark/CommonMarkCoreExtensionTest.php
 
-use commonmark::converter::CommonMarkConverter;
+use php2rs_league_commonmark::converter::CommonMarkConverter;
 use rstest::rstest;
 
 use crate::support::json_array;
@@ -97,4 +97,37 @@ fn testTrailingFormFeedsAreTrimmed(#[case] markdown: &str, #[case] expected: &st
     let converter = CommonMarkConverter::new(&json_array("{}")).unwrap();
 
     assert_eq!(converter.convert(markdown).unwrap().to_string(), expected);
+}
+
+#[rstest]
+#[case::_334_three_byte_characters_1002_bytes("中", 334, true)]
+#[case::_501_two_byte_characters_1002_bytes("é", 501, true)]
+#[case::_251_four_byte_characters_1004_bytes("😀", 251, true)]
+#[case::_999_three_byte_characters_max_length("中", 999, true)]
+#[case::_1000_three_byte_characters_over_max_length("中", 1000, false)]
+fn testMultibyteFullReferenceLinkLabels(
+    #[case] character: &str,
+    #[case] length: usize,
+    #[case] should_link: bool,
+) {
+    let converter = CommonMarkConverter::new(&json_array("{}")).unwrap();
+    let label = character.repeat(length);
+
+    for (url, text, linked) in [
+        ("/url", "[text]", "<a href=\"/url\">text</a>"),
+        ("/img.png", "![alt]", "<img src=\"/img.png\" alt=\"alt\" />"),
+    ] {
+        let expected = if should_link {
+            format!("<p>{linked}</p>\n")
+        } else {
+            format!("<p>[{label}]: {url}</p>\n<p>{text}[{label}]</p>\n")
+        };
+        assert_eq!(
+            expected,
+            converter
+                .convert(format!("[{label}]: {url}\n\n{text}[{label}]"))
+                .unwrap()
+                .to_string()
+        );
+    }
 }

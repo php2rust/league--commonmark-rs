@@ -1,5 +1,5 @@
 //! The inputs of upstream's pathological script that versions 2.11.0 to
-//! 2.11.5 added: each must be converted in about linear time.
+//! 2.12.0 added: each must be converted in about linear time.
 //!
 //! The sizes are large enough that quadratic work exceeds the time limit in
 //! a debug build.
@@ -9,15 +9,22 @@
 use std::fmt::Write;
 use std::time::{Duration, Instant};
 
-use commonmark::converter::MarkdownConverter;
-use commonmark::environment::{Environment, EnvironmentRef};
-use commonmark::extension::autolink::AutolinkExtension;
-use commonmark::extension::common_mark::CommonMarkCoreExtension;
-use commonmark::extension::footnote::FootnoteExtension;
-use commonmark::extension::heading_permalink::HeadingPermalinkExtension;
-use commonmark::extension::table::TableExtension;
-use commonmark::extension::table_of_contents::TableOfContentsExtension;
-use commonmark::share;
+use php2rs_league_commonmark::converter::MarkdownConverter;
+use php2rs_league_commonmark::delimiter::Delimiter;
+use php2rs_league_commonmark::delimiter::processor::DelimiterProcessorInterface;
+use php2rs_league_commonmark::environment::{Aware, Environment, EnvironmentRef};
+use php2rs_league_commonmark::exception::Result;
+use php2rs_league_commonmark::extension::attributes::AttributesExtension;
+use php2rs_league_commonmark::extension::autolink::AutolinkExtension;
+use php2rs_league_commonmark::extension::common_mark::CommonMarkCoreExtension;
+use php2rs_league_commonmark::extension::footnote::FootnoteExtension;
+use php2rs_league_commonmark::extension::heading_permalink::HeadingPermalinkExtension;
+use php2rs_league_commonmark::extension::strikethrough::StrikethroughExtension;
+use php2rs_league_commonmark::extension::table::TableExtension;
+use php2rs_league_commonmark::extension::table_of_contents::TableOfContentsExtension;
+use php2rs_league_commonmark::node::Node;
+use php2rs_league_commonmark::node::inline::Text;
+use php2rs_league_commonmark::share;
 use rstest::rstest;
 
 use crate::support::{convert, json_array, trim};
@@ -230,4 +237,190 @@ fn repeated_footnote_references_with_case_variant_labels() {
     }
 
     convert_in_time(environment, &format!("{references}\n\n{definitions}"));
+}
+
+fn footnotes_environment() -> EnvironmentRef {
+    let environment = environment("{}");
+    environment.add_extension(share(FootnoteExtension)).unwrap();
+    environment
+}
+
+fn footnotes_attributes_environment() -> EnvironmentRef {
+    let environment = footnotes_environment();
+    environment
+        .add_extension(share(AttributesExtension))
+        .unwrap();
+    environment
+}
+
+#[test]
+fn emphasis_next_to_unmatched_tildes() {
+    let environment = environment("{}");
+    environment
+        .add_extension(share(StrikethroughExtension))
+        .unwrap();
+    let n = 10_000;
+
+    let html = convert_in_time(environment, &"a**~~~b".repeat(2 * n));
+
+    assert_same(
+        &format!("<p>{}</p>", "a<strong>~~~ba</strong>~~~b".repeat(n)),
+        trim(&html),
+    );
+}
+
+/// `TransparentTestDelimiterProcessor`.
+#[derive(Debug)]
+struct TransparentTestDelimiterProcessor(&'static str);
+
+impl Aware for TransparentTestDelimiterProcessor {}
+
+impl DelimiterProcessorInterface for TransparentTestDelimiterProcessor {
+    fn get_opening_character(&self) -> String {
+        self.0.to_owned()
+    }
+
+    fn get_closing_character(&self) -> String {
+        self.0.to_owned()
+    }
+
+    fn get_min_length(&self) -> i64 {
+        1
+    }
+
+    fn get_delimiter_use(&self, _opener: &Delimiter, _closer: &Delimiter) -> Result<i64> {
+        Ok(1)
+    }
+
+    fn process(&self, opener: &Node, closer: &Node, _delimiter_use: i64) -> Result<()> {
+        opener.insert_after(&Text::node("(1)"))?;
+        closer.insert_before(&Text::node("(/1)"))
+    }
+
+    fn is_transparent(&self) -> bool {
+        true
+    }
+}
+
+/// Each run must stop at its own character instead of looking past all the
+/// others.
+#[test]
+fn transparent_delimiters_next_to_each_other() {
+    let environment = environment("{}");
+    for character in ["@", "=", "^"] {
+        environment
+            .add_delimiter_processor(share(TransparentTestDelimiterProcessor(character)))
+            .unwrap();
+    }
+
+    convert_in_time(environment, &"@=^".repeat(10_000));
+}
+
+#[test]
+fn full_reference_links_with_long_multibyte_labels() {
+    let n = 100;
+    let [short, long] = [999, 1000].map(|length| "中".repeat(length));
+    let too_long = format!("[a][{long}]").repeat(n);
+
+    let html = convert_in_time(
+        environment("{}"),
+        &format!(
+            "[{short}]: /u\n\n{too_long}{}",
+            format!("[a][{short}]").repeat(n)
+        ),
+    );
+
+    assert_same(
+        &format!("<p>{too_long}{}</p>", "<a href=\"/u\">a</a>".repeat(n)),
+        trim(&html),
+    );
+}
+
+#[rstest]
+#[case::footnote_references_closing_inside_code_spans("[^`x] ".repeat(10_000) + "\n")]
+#[case::footnote_references_with_escaped_backticks("[^\\`x] ".repeat(10_000) + "\n")]
+#[case::inline_footnotes_with_unclosed_bracket_pairs("^[a [b] ".repeat(5_000) + "\n")]
+#[case::inline_footnotes_with_unclosed_html_and_link_destinations(
+    "^[a <!-- <a title=\"` [b](c \"".repeat(5_000) + "\n"
+)]
+#[case::inline_footnotes_hidden_in_link_destinations(
+    format!("^[a {}^[a\n", "[b](^[a) ".repeat(5_000))
+)]
+#[case::inline_footnotes_hidden_in_code_spans_that_start_in_link_destinations(
+    format!("^[a {}^[a\n", "[b](`) `^[a` ".repeat(5_000))
+)]
+#[case::inline_footnotes_hidden_in_html_after_link_destinations(
+    format!("é^[a {}\t-->\n", "[b](`) <!--` ^[a ".repeat(5_000))
+)]
+// With few footnotes for the size, most searches happen before the limit on
+// reading text again is reached
+#[case::inline_footnotes_hidden_before_unclosed_link_destinations(
+    format!(
+        "^[a {}{}^[{}\n",
+        "[b](^[a) ".repeat(100),
+        "[z](".repeat(31),
+        "x".repeat(10_000)
+    )
+)]
+#[case::inline_footnotes_hidden_before_an_unclosed_html_tag(
+    format!("é^[a {}<a b=\"^[\"{}\n", "[b](^[a) ".repeat(100), " b".repeat(10_000))
+)]
+#[case::inline_footnotes_after_comment_openers_in_attributes(
+    format!("é{}\t-->\n", "x{a=\"<!--\"} ^[a ".repeat(5_000))
+)]
+#[case::footnote_references_containing_comment_openers_in_attributes(
+    format!("é{}\t-->\n", "[^y{a=\"<!--x\"}] ".repeat(5_000))
+)]
+fn footnotes_in_linear_time(#[case] input: String) {
+    let environment = if input.contains("{a=") {
+        footnotes_attributes_environment()
+    } else {
+        footnotes_environment()
+    };
+
+    convert_in_time(environment, &input);
+}
+
+#[test]
+fn inline_footnotes_closing_inside_a_code_span() {
+    let openers = "^[a ".repeat(10_000);
+
+    let html = convert_in_time(footnotes_environment(), &format!("{openers}`]`\n"));
+
+    assert_same(&format!("<p>{openers}<code>]</code></p>"), trim(&html));
+}
+
+/// Each footnote skips to a backtick run just before the one that the
+/// previous footnote skipped to.
+#[test]
+fn inline_footnotes_jumping_to_unclosed_backtick_runs_in_reverse_order() {
+    // 1.35 * 200,000 ** (1 / 3)
+    let ticks: Vec<String> = (1..=78).map(|i| "`".repeat(i + 1)).collect();
+    let notes = ticks.iter().fold(String::new(), |notes, ticks| {
+        notes + "^[[]{a=\"" + ticks + "\"}"
+    });
+    let reversed: Vec<&str> = ticks.iter().rev().map(String::as_str).collect();
+
+    convert_in_time(
+        footnotes_attributes_environment(),
+        &format!(
+            "{notes} {} ^[ {}\n",
+            reversed.join(" "),
+            "` ".repeat(200_000)
+        ),
+    );
+}
+
+#[rstest]
+#[case::queries_inside_open_brackets(
+    format!("{}{}\n", "[ ".repeat(5_000), "](http://a.b/?c".repeat(5_000))
+)]
+#[case::many_bracket_pairs_in_the_query(
+    format!("[ http://a.b/?{}\n", "[]".repeat(10_000))
+)]
+fn url_autolinks_in_brackets(#[case] input: String) {
+    let environment = environment("{}");
+    environment.add_extension(share(AutolinkExtension)).unwrap();
+
+    convert_in_time(environment, &input);
 }

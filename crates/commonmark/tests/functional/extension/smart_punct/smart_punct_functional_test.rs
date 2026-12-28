@@ -1,14 +1,14 @@
 //! Upstream: league/commonmark tests/functional/Extension/SmartPunct/SmartPunctFunctionalTest.php
 
-use commonmark::converter::MarkdownConverter;
-use commonmark::environment::Environment;
-use commonmark::extension::common_mark::CommonMarkCoreExtension;
-use commonmark::extension::smart_punct::SmartPunctExtension;
-use commonmark::share;
-use commonmark::util::spec_reader;
-use php_value::PhpArray;
+use php2rs_compatibility_tools::value::PhpArray;
+use php2rs_league_commonmark::converter::MarkdownConverter;
+use php2rs_league_commonmark::environment::Environment;
+use php2rs_league_commonmark::extension::common_mark::CommonMarkCoreExtension;
+use php2rs_league_commonmark::extension::smart_punct::SmartPunctExtension;
+use php2rs_league_commonmark::share;
+use php2rs_league_commonmark::util::spec_reader;
 
-use crate::support::{convert, data_path};
+use crate::support::{convert, data_path, json_array};
 
 /// `setUp()`.
 fn converter() -> MarkdownConverter {
@@ -183,4 +183,26 @@ fn testSpecExample() {
         .collect();
 
     assert_eq!(failures, Vec::<String>::new());
+}
+
+#[test]
+fn testDoubleQuoteAfterClosingBracketUsesCustomQuoteCharacters() {
+    let environment = Environment::new(&json_array(
+        r#"{"smartpunct": {"double_quote_opener": "„", "double_quote_closer": "“"}}"#,
+    ))
+    .unwrap();
+    environment
+        .add_extension(share(CommonMarkCoreExtension))
+        .unwrap();
+    environment
+        .add_extension(share(SmartPunctExtension))
+        .unwrap();
+
+    assert_eq!(
+        "<p>(a)„b“ and <a href=\"/u\">c</a>„d“</p>\n",
+        convert(
+            &MarkdownConverter::new(environment),
+            "(a)\"b\" and [c](/u)\"d\""
+        )
+    );
 }

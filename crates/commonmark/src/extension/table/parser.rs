@@ -4,7 +4,7 @@
 
 use std::{iter, mem};
 
-use php_value::{Value, ops};
+use php2rs_compatibility_tools::value::{Value, ops};
 
 use super::node::{
     ALIGN_CENTER, ALIGN_LEFT, ALIGN_RIGHT, TYPE_BODY, TYPE_DATA, TYPE_HEAD, TYPE_HEADER, Table,

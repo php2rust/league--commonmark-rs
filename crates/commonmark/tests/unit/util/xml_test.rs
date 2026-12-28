@@ -1,6 +1,6 @@
 //! Upstream: league/commonmark tests/unit/Util/XmlTest.php
 
-use commonmark::util::xml;
+use php2rs_league_commonmark::util::xml;
 use rstest::rstest;
 
 #[rstest]

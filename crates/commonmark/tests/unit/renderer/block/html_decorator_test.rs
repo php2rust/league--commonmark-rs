@@ -1,8 +1,8 @@
 //! Upstream: league/commonmark tests/unit/Renderer/Block/HtmlDecoratorTest.php
 
-use commonmark::renderer::{HtmlDecorator, NodeRendererInterface};
-use commonmark::share;
-use commonmark::util::html_element::AttributeValue;
+use php2rs_league_commonmark::renderer::{HtmlDecorator, NodeRendererInterface};
+use php2rs_league_commonmark::share;
+use php2rs_league_commonmark::util::html_element::AttributeValue;
 
 use crate::unit::renderer::fake_child_node_renderer::{
     FakeChildNodeRenderer, StubRenderer, other_block,

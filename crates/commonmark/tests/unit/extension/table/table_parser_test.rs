@@ -1,6 +1,6 @@
 //! Upstream: league/commonmark tests/unit/Extension/Table/TableParserTest.php
 
-use commonmark::extension::table::TableParser;
+use php2rs_league_commonmark::extension::table::TableParser;
 
 #[test]
 fn testSplitPreservesEmptyCellsAndOptionalOuterPipes() {

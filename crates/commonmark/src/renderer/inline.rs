@@ -4,7 +4,7 @@
 
 use std::cell::RefCell;
 
-use php_value::Value;
+use php2rs_compatibility_tools::value::Value;
 
 use super::{
     ChildNodeRendererInterface, NodeRendererInterface, XmlNodeRendererInterface, string_option,

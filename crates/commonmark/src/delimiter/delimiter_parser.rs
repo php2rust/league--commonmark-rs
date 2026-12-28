@@ -52,7 +52,7 @@ impl DelimiterParser {
                 length += 1;
             }
 
-            if !Self::is_transparent(processor, length) {
+            if !Self::is_transparent(&processor, length) {
                 return char.to_owned();
             }
         }
@@ -60,13 +60,13 @@ impl DelimiterParser {
         "\n".to_owned()
     }
 
-    fn is_transparent(processor: SharedDelimiterProcessor, length: i64) -> bool {
+    fn is_transparent(processor: &SharedDelimiterProcessor, length: i64) -> bool {
         // One character can have several processors, and the run's length
         // decides which of them is used
-        let processor = match processor.as_staggered() {
-            Some(staggered) => staggered.get_processor_for_length(length),
-            None => Some(processor),
-        };
+        let processor = processor.as_staggered().map_or_else(
+            || Some(processor.clone()),
+            |staggered| staggered.get_processor_for_length(length),
+        );
 
         processor.is_some_and(|p| p.is_transparent() && length >= p.get_min_length())
     }

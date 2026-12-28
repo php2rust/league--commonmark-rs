@@ -1,10 +1,10 @@
 //! Upstream: league/commonmark tests/unit/Extension/Mention/Generator/StringTemplateLinkGeneratorTest.php
 
-use commonmark::extension::mention::Mention;
-use commonmark::extension::mention::generator::{
+use php2rs_league_commonmark::extension::mention::Mention;
+use php2rs_league_commonmark::extension::mention::generator::{
     MentionGeneratorInterface, StringTemplateLinkGenerator,
 };
-use commonmark::node::inline::Text;
+use php2rs_league_commonmark::node::inline::Text;
 
 #[test]
 fn testIt() {

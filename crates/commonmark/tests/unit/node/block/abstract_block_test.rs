@@ -1,8 +1,8 @@
 //! Upstream: league/commonmark tests/unit/Node/Block/AbstractBlockTest.php
 
-use commonmark::node::Node;
-use commonmark::node::block::Paragraph;
-use commonmark::node::inline::Text;
+use php2rs_league_commonmark::node::Node;
+use php2rs_league_commonmark::node::block::Paragraph;
+use php2rs_league_commonmark::node::inline::Text;
 
 use crate::support::assert_error;
 

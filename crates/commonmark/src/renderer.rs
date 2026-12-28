@@ -15,7 +15,7 @@ use std::cell::RefCell;
 use std::fmt;
 use std::rc::Rc;
 
-use php_value::{Value, ops};
+use php2rs_compatibility_tools::value::{Value, ops};
 
 pub use self::html_renderer::HtmlRenderer;
 use crate::config::ReadOnlyConfiguration;
@@ -170,7 +170,7 @@ macro_rules! xml_tag {
             fn get_xml_attributes(
                 &self,
                 _node: &$crate::node::Node,
-            ) -> $crate::exception::Result<Vec<(String, php_value::Value)>> {
+            ) -> $crate::exception::Result<Vec<(String, Value)>> {
                 Ok(Vec::new())
             }
         }

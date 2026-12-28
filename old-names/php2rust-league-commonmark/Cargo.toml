@@ -1,0 +1,19 @@
+[package]
+name = "php2rust-league-commonmark"
+version = "0.1.0"
+edition = "2024"
+license = "MIT AND BSD-3-Clause"
+publish = false
+description = "The old name of php2rs-league-commonmark; use that crate instead"
+
+[lib]
+name = "commonmark"
+
+[features]
+symfony-yaml = ["php2rs-league-commonmark/symfony-yaml"]
+
+[dependencies]
+php2rs-league-commonmark = { path = "../../crates/commonmark" }
+
+[lints]
+workspace = true

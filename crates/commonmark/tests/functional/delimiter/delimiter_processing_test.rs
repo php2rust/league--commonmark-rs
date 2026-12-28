@@ -1,18 +1,18 @@
 //! Upstream: league/commonmark tests/functional/Delimiter/DelimiterProcessingTest.php tests/functional/Delimiter/FakeDelimiterProcessor.php tests/functional/Delimiter/TestDelimiterProcessor.php tests/functional/Delimiter/UppercaseDelimiterProcessor.php tests/functional/Delimiter/UppercaseText.php tests/functional/Delimiter/UppercaseTextRenderer.php
 
-use commonmark::converter::MarkdownConverter;
-use commonmark::delimiter::Delimiter;
-use commonmark::delimiter::processor::DelimiterProcessorInterface;
-use commonmark::environment::{Aware, Environment, EnvironmentRef};
-use commonmark::exception::Result;
-use commonmark::extension::common_mark::CommonMarkCoreExtension;
-use commonmark::node::inline::Text;
-use commonmark::node::{ABSTRACT_INLINE, Node, NodeValue};
-use commonmark::renderer::{ChildNodeRendererInterface, NodeRendererInterface};
-use commonmark::share;
-use commonmark::util::html_element::Html;
-use commonmark::util::mb;
-use php_value::PhpArray;
+use php2rs_compatibility_tools::value::PhpArray;
+use php2rs_league_commonmark::converter::MarkdownConverter;
+use php2rs_league_commonmark::delimiter::Delimiter;
+use php2rs_league_commonmark::delimiter::processor::DelimiterProcessorInterface;
+use php2rs_league_commonmark::environment::{Aware, Environment, EnvironmentRef};
+use php2rs_league_commonmark::exception::Result;
+use php2rs_league_commonmark::extension::common_mark::CommonMarkCoreExtension;
+use php2rs_league_commonmark::node::inline::Text;
+use php2rs_league_commonmark::node::{ABSTRACT_INLINE, Node, NodeValue};
+use php2rs_league_commonmark::renderer::{ChildNodeRendererInterface, NodeRendererInterface};
+use php2rs_league_commonmark::share;
+use php2rs_league_commonmark::util::html_element::Html;
+use php2rs_league_commonmark::util::mb;
 use rstest::rstest;
 
 use crate::support::{assert_error, convert};

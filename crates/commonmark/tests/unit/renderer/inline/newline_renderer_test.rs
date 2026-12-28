@@ -1,9 +1,9 @@
 //! Upstream: league/commonmark tests/unit/Renderer/Inline/NewlineRendererTest.php
 
-use commonmark::environment::Aware;
-use commonmark::node::inline::{HARDBREAK, Newline, SOFTBREAK};
-use commonmark::renderer::NodeRendererInterface;
-use commonmark::renderer::inline::NewlineRenderer;
+use php2rs_league_commonmark::environment::Aware;
+use php2rs_league_commonmark::node::inline::{HARDBREAK, Newline, SOFTBREAK};
+use php2rs_league_commonmark::renderer::NodeRendererInterface;
+use php2rs_league_commonmark::renderer::inline::NewlineRenderer;
 
 use crate::support::assert_error;
 use crate::unit::renderer::fake_child_node_renderer::{

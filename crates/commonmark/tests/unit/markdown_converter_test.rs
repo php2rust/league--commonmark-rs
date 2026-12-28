@@ -1,10 +1,10 @@
 //! Upstream: league/commonmark tests/unit/MarkdownConverterTest.php
 
-use commonmark::converter::MarkdownConverter;
-use commonmark::environment::{Environment, EnvironmentRef};
-use commonmark::extension::common_mark::CommonMarkCoreExtension;
-use commonmark::share;
-use php_value::PhpArray;
+use php2rs_compatibility_tools::value::PhpArray;
+use php2rs_league_commonmark::converter::MarkdownConverter;
+use php2rs_league_commonmark::environment::{Environment, EnvironmentRef};
+use php2rs_league_commonmark::extension::common_mark::CommonMarkCoreExtension;
+use php2rs_league_commonmark::share;
 
 /// Rust has no environment mock (`createMock(EnvironmentInterface::class)`):
 /// a bare environment stands in.

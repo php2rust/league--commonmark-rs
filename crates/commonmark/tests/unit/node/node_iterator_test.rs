@@ -1,9 +1,9 @@
 //! Upstream: league/commonmark tests/unit/Node/NodeIteratorTest.php
 
-use commonmark::extension::common_mark::node::inline::Emphasis;
-use commonmark::node::Node;
-use commonmark::node::block::{Document, Paragraph};
-use commonmark::node::inline::Text;
+use php2rs_league_commonmark::extension::common_mark::node::inline::Emphasis;
+use php2rs_league_commonmark::node::Node;
+use php2rs_league_commonmark::node::block::{Document, Paragraph};
+use php2rs_league_commonmark::node::inline::Text;
 
 #[test]
 fn testIterator() {

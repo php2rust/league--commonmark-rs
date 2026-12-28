@@ -2,7 +2,7 @@
 //!
 //! Upstream: league/commonmark src/Normalizer/SlugNormalizer.php
 
-use php_value::{Key, PhpArray, Value, ops};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value, ops};
 
 use super::TextNormalizerInterface;
 use crate::config::ReadOnlyConfiguration;

@@ -1,7 +1,7 @@
 //! Upstream: league/commonmark tests/unit/Util/ArrayCollectionTest.php
 
-use commonmark::util::array_collection::ArrayCollection;
-use php_value::{Key, PhpArray, Value};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value};
+use php2rs_league_commonmark::util::array_collection::ArrayCollection;
 use rstest::rstest;
 
 use crate::support::json_array;

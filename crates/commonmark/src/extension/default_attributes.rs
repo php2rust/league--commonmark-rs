@@ -20,7 +20,7 @@ use std::fmt;
 use std::rc::Rc;
 use std::sync::Arc;
 
-use php_value::{Key, PhpArray, PhpObject, Value};
+use php2rs_compatibility_tools::value::{Key, PhpArray, PhpObject, Value};
 
 use crate::config::{Configuration, Expect, ReadOnlyConfiguration};
 use crate::environment::{Aware, Environment, ExtensionInterface};

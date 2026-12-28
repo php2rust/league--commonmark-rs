@@ -11,7 +11,7 @@ pub mod generator;
 
 use std::rc::Rc;
 
-use php_value::{Key, Value, ops};
+use php2rs_compatibility_tools::value::{Key, Value, ops};
 
 use self::generator::{
     CallbackGenerator, CallbackResult, MENTION_GENERATOR_INTERFACE, MentionCallable,

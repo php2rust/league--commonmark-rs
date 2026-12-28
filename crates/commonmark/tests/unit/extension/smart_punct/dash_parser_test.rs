@@ -1,13 +1,13 @@
 //! Upstream: league/commonmark tests/unit/Extension/SmartPunct/DashParserTest.php
 
-use commonmark::extension::smart_punct::DashParser;
-use commonmark::node::Node;
-use commonmark::node::block::Paragraph;
-use commonmark::node::inline::Text;
-use commonmark::parser::Cursor;
-use commonmark::parser::inline::InlineParserInterface;
-use commonmark::parser::inline_parser_context::InlineParserContext;
-use commonmark::reference::shared_reference_map;
+use php2rs_league_commonmark::extension::smart_punct::DashParser;
+use php2rs_league_commonmark::node::Node;
+use php2rs_league_commonmark::node::block::Paragraph;
+use php2rs_league_commonmark::node::inline::Text;
+use php2rs_league_commonmark::parser::Cursor;
+use php2rs_league_commonmark::parser::inline::InlineParserInterface;
+use php2rs_league_commonmark::parser::inline_parser_context::InlineParserContext;
+use php2rs_league_commonmark::reference::shared_reference_map;
 use rstest::rstest;
 
 #[rstest]

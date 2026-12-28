@@ -17,7 +17,7 @@ pub mod renderer;
 
 use std::rc::Rc;
 
-use php_value::Value;
+use php2rs_compatibility_tools::value::Value;
 
 pub use self::builder::{
     POSITION_BEFORE_HEADINGS, POSITION_PLACEHOLDER, POSITION_TOP, TableOfContentsBuilder,

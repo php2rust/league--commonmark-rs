@@ -1,10 +1,12 @@
 //! Upstream: league/commonmark tests/unit/Extension/Table/TableCellRendererTest.php
 
-use commonmark::extension::table::node::{ALIGN_CENTER, TYPE_BODY, TYPE_DATA, TYPE_HEADER};
-use commonmark::extension::table::{TableCell, TableCellRenderer, TableSection};
-use commonmark::node::Node;
-use commonmark::renderer::NodeRendererInterface;
-use php_value::Value;
+use php2rs_compatibility_tools::value::Value;
+use php2rs_league_commonmark::extension::table::node::{
+    ALIGN_CENTER, TYPE_BODY, TYPE_DATA, TYPE_HEADER,
+};
+use php2rs_league_commonmark::extension::table::{TableCell, TableCellRenderer, TableSection};
+use php2rs_league_commonmark::node::Node;
+use php2rs_league_commonmark::renderer::NodeRendererInterface;
 
 use crate::support::{assert_error, json_array};
 use crate::unit::renderer::fake_child_node_renderer::{FakeChildNodeRenderer, element};

@@ -11,7 +11,7 @@
 use std::iter;
 use std::rc::Rc;
 
-use php_value::Value;
+use php2rs_compatibility_tools::value::Value;
 
 use crate::environment::{Aware, Environment, ExtensionInterface};
 use crate::exception::Result;

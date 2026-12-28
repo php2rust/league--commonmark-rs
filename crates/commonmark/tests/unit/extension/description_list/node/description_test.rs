@@ -1,6 +1,6 @@
 //! Upstream: league/commonmark tests/unit/Extension/DescriptionList/Node/DescriptionTest.php
 
-use commonmark::extension::description_list::Description;
+use php2rs_league_commonmark::extension::description_list::Description;
 
 #[test]
 fn testTightnessConstructorGetterAndSetter() {

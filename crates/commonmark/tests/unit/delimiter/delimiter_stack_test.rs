@@ -4,8 +4,8 @@
 //! stack (the order of `push()`, from 0), and `getPrevious()`/`getNext()`
 //! give those places.
 
-use commonmark::delimiter::{Delimiter, DelimiterId, DelimiterStack, StackBottom};
-use commonmark::node::inline::Text;
+use php2rs_league_commonmark::delimiter::{Delimiter, DelimiterId, DelimiterStack, StackBottom};
+use php2rs_league_commonmark::node::inline::Text;
 
 #[expect(
     clippy::fn_params_excessive_bools,

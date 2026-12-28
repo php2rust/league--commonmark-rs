@@ -2,21 +2,21 @@
 
 use std::cell::RefCell;
 
-use commonmark::environment::{Aware, Environment, EnvironmentRef};
-use commonmark::exception::Result;
-use commonmark::extension::common_mark::node::inline::Link;
-use commonmark::extension::common_mark::parser::inline::brackets::{
+use php2rs_compatibility_tools::value::PhpArray;
+use php2rs_league_commonmark::environment::{Aware, Environment, EnvironmentRef};
+use php2rs_league_commonmark::exception::Result;
+use php2rs_league_commonmark::extension::common_mark::node::inline::Link;
+use php2rs_league_commonmark::extension::common_mark::parser::inline::brackets::{
     CloseBracketParser, OpenBracketParser,
 };
-use commonmark::node::Node;
-use commonmark::node::block::Paragraph;
-use commonmark::node::inline::Text;
-use commonmark::parser::inline::{InlineParserInterface, InlineParserMatch};
-use commonmark::parser::inline_parser_context::InlineParserContext;
-use commonmark::parser::inline_parser_engine::InlineParserEngine;
-use commonmark::reference::shared_reference_map;
-use commonmark::share;
-use php_value::PhpArray;
+use php2rs_league_commonmark::node::Node;
+use php2rs_league_commonmark::node::block::Paragraph;
+use php2rs_league_commonmark::node::inline::Text;
+use php2rs_league_commonmark::parser::inline::{InlineParserInterface, InlineParserMatch};
+use php2rs_league_commonmark::parser::inline_parser_context::InlineParserContext;
+use php2rs_league_commonmark::parser::inline_parser_engine::InlineParserEngine;
+use php2rs_league_commonmark::reference::shared_reference_map;
+use php2rs_league_commonmark::share;
 
 use super::inline::fake_inline_parser::FakeInlineParser;
 

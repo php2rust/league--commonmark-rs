@@ -4,7 +4,7 @@
 
 use std::cell::{Ref, RefMut};
 
-use php_value::Value;
+use php2rs_compatibility_tools::value::Value;
 
 use crate::exception::Result;
 use crate::extension::mention::Mention;

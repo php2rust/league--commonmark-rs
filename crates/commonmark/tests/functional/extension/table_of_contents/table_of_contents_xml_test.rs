@@ -1,12 +1,12 @@
 //! Upstream: league/commonmark tests/functional/Extension/TableOfContents/TableOfContentsXmlTest.php
 
-use commonmark::environment::Environment;
-use commonmark::extension::common_mark::CommonMarkCoreExtension;
-use commonmark::extension::heading_permalink::HeadingPermalinkExtension;
-use commonmark::extension::table_of_contents::TableOfContentsExtension;
-use commonmark::share;
-use commonmark::xml::MarkdownToXmlConverter;
-use php_value::PhpArray;
+use php2rs_compatibility_tools::value::PhpArray;
+use php2rs_league_commonmark::environment::Environment;
+use php2rs_league_commonmark::extension::common_mark::CommonMarkCoreExtension;
+use php2rs_league_commonmark::extension::heading_permalink::HeadingPermalinkExtension;
+use php2rs_league_commonmark::extension::table_of_contents::TableOfContentsExtension;
+use php2rs_league_commonmark::share;
+use php2rs_league_commonmark::xml::MarkdownToXmlConverter;
 
 use super::super::table::{local_data, strip_front_matter};
 use super::front_matter;

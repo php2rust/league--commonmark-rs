@@ -1,16 +1,16 @@
 //! Upstream: league/commonmark tests/unit/Extension/NormalizeHeadings/NormalizeHeadingsProcessorTest.php
 
-use commonmark::environment::{Environment, EnvironmentRef};
-use commonmark::event::DocumentParsedEvent;
-use commonmark::exception::Result;
-use commonmark::extension::common_mark::node::block::Heading;
-use commonmark::extension::normalize_headings::{
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_league_commonmark::environment::{Environment, EnvironmentRef};
+use php2rs_league_commonmark::event::DocumentParsedEvent;
+use php2rs_league_commonmark::exception::Result;
+use php2rs_league_commonmark::extension::common_mark::node::block::Heading;
+use php2rs_league_commonmark::extension::normalize_headings::{
     NormalizeHeadingsExtension, NormalizeHeadingsProcessor,
 };
-use commonmark::node::block::Document;
-use commonmark::node::node_iterator::FLAG_BLOCKS_ONLY;
-use commonmark::share;
-use php_value::{PhpArray, Value};
+use php2rs_league_commonmark::node::block::Document;
+use php2rs_league_commonmark::node::node_iterator::FLAG_BLOCKS_ONLY;
+use php2rs_league_commonmark::share;
 
 use crate::support::json;
 

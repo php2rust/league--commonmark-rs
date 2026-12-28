@@ -11,7 +11,7 @@ use std::cell::RefCell;
 use std::ops::Deref;
 use std::rc::Rc;
 
-use php_value::PhpArray;
+use php2rs_compatibility_tools::value::PhpArray;
 
 use crate::environment::{Environment, EnvironmentRef};
 use crate::exception::Result;

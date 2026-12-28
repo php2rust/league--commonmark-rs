@@ -1,7 +1,7 @@
 //! Upstream: league/commonmark tests/unit/Extension/Table/TableCellTest.php
 
-use commonmark::extension::table::TableCell;
-use commonmark::extension::table::node::{
+use php2rs_league_commonmark::extension::table::TableCell;
+use php2rs_league_commonmark::extension::table::node::{
     ALIGN_CENTER, ALIGN_LEFT, ALIGN_RIGHT, TYPE_DATA, TYPE_HEADER,
 };
 

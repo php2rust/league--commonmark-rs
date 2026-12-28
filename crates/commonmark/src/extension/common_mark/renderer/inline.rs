@@ -2,7 +2,7 @@
 //!
 //! Upstream: league/commonmark src/Extension/CommonMark/Renderer/Inline/CodeRenderer.php src/Extension/CommonMark/Renderer/Inline/EmphasisRenderer.php src/Extension/CommonMark/Renderer/Inline/HtmlInlineRenderer.php src/Extension/CommonMark/Renderer/Inline/ImageRenderer.php src/Extension/CommonMark/Renderer/Inline/LinkRenderer.php src/Extension/CommonMark/Renderer/Inline/StrongRenderer.php
 
-use php_value::{Value, ops};
+use php2rs_compatibility_tools::value::{Value, ops};
 
 use super::block::set_attribute;
 use crate::config::ReadOnlyConfiguration;

@@ -1,15 +1,15 @@
 //! Upstream: league/commonmark tests/functional/Extension/Strikethrough/StrikethroughExtensionTest.php
 
-use commonmark::converter::{CommonMarkConverter, MarkdownConverter};
-use commonmark::environment::Environment;
-use commonmark::extension::common_mark::CommonMarkCoreExtension;
-use commonmark::extension::highlight::HighlightExtension;
-use commonmark::extension::strikethrough::StrikethroughExtension;
-use commonmark::parser::markdown_parser::MarkdownParser;
-use commonmark::renderer::DocumentRendererInterface;
-use commonmark::renderer::html_renderer::HtmlRenderer;
-use commonmark::share;
-use php_value::PhpArray;
+use php2rs_compatibility_tools::value::PhpArray;
+use php2rs_league_commonmark::converter::{CommonMarkConverter, MarkdownConverter};
+use php2rs_league_commonmark::environment::Environment;
+use php2rs_league_commonmark::extension::common_mark::CommonMarkCoreExtension;
+use php2rs_league_commonmark::extension::highlight::HighlightExtension;
+use php2rs_league_commonmark::extension::strikethrough::StrikethroughExtension;
+use php2rs_league_commonmark::parser::markdown_parser::MarkdownParser;
+use php2rs_league_commonmark::renderer::DocumentRendererInterface;
+use php2rs_league_commonmark::renderer::html_renderer::HtmlRenderer;
+use php2rs_league_commonmark::share;
 
 use crate::support::convert;
 
@@ -97,13 +97,31 @@ const DATA_FOR_INTEGRATION_TEST: &[(&str, &str)] = &[
     ("~~foo~~~~~bar~~", "<p><del>foo~~~~~bar</del></p>\n"),
     ("~~foo~~~~~~bar~~", "<p><del>foo~~~~~~bar</del></p>\n"),
     ("~~foo~~~~~~~bar~~", "<p><del>foo~~~~~~~bar</del></p>\n"),
-    ("foo**~~bar~~** baz", "<p>foo<strong><del>bar</del></strong> baz</p>\n"),
-    ("foo **~~bar~~**baz", "<p>foo <strong><del>bar</del></strong>baz</p>\n"),
+    (
+        "foo**~~bar~~** baz",
+        "<p>foo<strong><del>bar</del></strong> baz</p>\n",
+    ),
+    (
+        "foo **~~bar~~**baz",
+        "<p>foo <strong><del>bar</del></strong>baz</p>\n",
+    ),
     ("foo*~bar~*baz", "<p>foo<em><del>bar</del></em>baz</p>\n"),
-    ("今日**~~100円~~**80円", "<p>今日<strong><del>100円</del></strong>80円</p>\n"),
-    ("foo **~~bar~~** baz", "<p>foo <strong><del>bar</del></strong> baz</p>\n"),
-    ("foo~~**(bar)**~~baz", "<p>foo~~<strong>(bar)</strong>~~baz</p>\n"),
-    ("**Note:**~~foo~~bar", "<p><strong>Note:</strong><del>foo</del>bar</p>\n"),
+    (
+        "今日**~~100円~~**80円",
+        "<p>今日<strong><del>100円</del></strong>80円</p>\n",
+    ),
+    (
+        "foo **~~bar~~** baz",
+        "<p>foo <strong><del>bar</del></strong> baz</p>\n",
+    ),
+    (
+        "foo~~**(bar)**~~baz",
+        "<p>foo~~<strong>(bar)</strong>~~baz</p>\n",
+    ),
+    (
+        "**Note:**~~foo~~bar",
+        "<p><strong>Note:</strong><del>foo</del>bar</p>\n",
+    ),
     ("~~**foo**~~", "<p><del><strong>foo</strong></del></p>\n"),
     // Tildes which aren't strikethrough are ignored next to asterisks too, as
     // on GitHub

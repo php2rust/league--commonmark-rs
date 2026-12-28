@@ -1,9 +1,9 @@
 //! Upstream: league/commonmark tests/unit/CommonMarkConverterTest.php
 
-use commonmark::converter::CommonMarkConverter;
-use commonmark::extension::common_mark::CommonMarkCoreExtension;
-use commonmark::util::html_filter;
-use php_value::{PhpArray, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_league_commonmark::converter::CommonMarkConverter;
+use php2rs_league_commonmark::extension::common_mark::CommonMarkCoreExtension;
+use php2rs_league_commonmark::util::html_filter;
 
 use crate::support::{assert_error, json_array};
 

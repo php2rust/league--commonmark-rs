@@ -1,9 +1,9 @@
 //! Upstream: league/commonmark tests/unit/Extension/Table/TableRendererTest.php
 
-use commonmark::extension::table::node::TYPE_BODY;
-use commonmark::extension::table::{Table, TableRenderer, TableSection};
-use commonmark::renderer::NodeRendererInterface;
-use php_value::Value;
+use php2rs_compatibility_tools::value::Value;
+use php2rs_league_commonmark::extension::table::node::TYPE_BODY;
+use php2rs_league_commonmark::extension::table::{Table, TableRenderer, TableSection};
+use php2rs_league_commonmark::renderer::NodeRendererInterface;
 
 use crate::support::assert_error;
 use crate::unit::renderer::fake_child_node_renderer::{FakeChildNodeRenderer, element};

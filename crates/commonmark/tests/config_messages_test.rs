@@ -4,9 +4,9 @@
 //!
 //! Upstream: none
 
-use commonmark::config::{Configuration, Expect, Schema};
-use commonmark::exception::Error;
-use php_value::{PhpArray, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_league_commonmark::config::{Configuration, Expect, Schema};
+use php2rs_league_commonmark::exception::Error;
 
 use crate::support::json;
 
