@@ -1,7 +1,7 @@
 # Differences from PHP
 
 This is the complete list of the known differences between `php2rs-league-commonmark` and
-`league/commonmark` 2.11.5 (with `league/config` 1.2.0 and `dflydev/dot-access-data` 3.0.3).
+`league/commonmark` 2.12.0 (with `league/config` 1.2.0 and `dflydev/dot-access-data` 3.0.3).
 Each one has its reason, and the test that fixes the behaviour of the port. "Types" in the last
 column means that the compiler enforces it. "None" means that no test covers the difference.
 
@@ -10,7 +10,7 @@ the owner on 2026-12-26.
 
 | No. | In PHP | In this port | Reason | Test |
 |---|---|---|---|---|
-| 1 | `OscaroteroEmbedAdapter` gets the embed codes from the package `embed/embed`. Without the package, it throws a `MissingDependencyException` | It gets them from a library that the program supplies as an `EmbedLibrary`. The program must always supply one | `embed/embed` has no port. It requests pages from the internet and has rules for many sites | `oscarotero_embed_adapter_test.rs` |
+| 1 | `OscaroteroEmbedAdapter` gets the embed codes from the package `embed/embed`. Without the package, it throws a `MissingDependencyException` | It gets them from a library that the program supplies as an `EmbedLibrary`. The program must always supply one. The library gives the embed code, or an error, for each page. `$onError` and `$retrySeconds` are the methods `on_error()` and `retry_time()` | `embed/embed` has no port. It requests pages from the internet and has rules for many sites | `oscarotero_embed_adapter_test.rs`, `oscarotero_embed_adapter_failure_test.rs` |
 | 2 | `LibYamlFrontMatterParser` uses the extension `ext-yaml` when PHP has it, and Symfony YAML when PHP does not have it | `LibYamlFrontMatterParser::capable()` is always `None`, so `FrontMatterExtension` always uses Symfony YAML | There is no port of `ext-yaml` | `front_matter_extension_test.rs` |
 | 3 | `symfony/yaml` is an optional package | It is the optional Cargo feature `symfony-yaml`. Without it, `SymfonyYamlFrontMatterParser` gives the `MissingDependencyException` of PHP | A crate selects its dependencies when it is compiled | None |
 | 4 | Some parsers get text that is not valid UTF-8 and refuse it | They take a `&str`, which is always valid UTF-8. `MarkdownParser::parse()` takes bytes and refuses them as PHP does. Four tests are `n/a` for this reason | The type makes the error impossible | Types |

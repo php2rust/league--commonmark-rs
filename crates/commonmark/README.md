@@ -1,7 +1,7 @@
 # php2rs-league-commonmark
 
 A port of
-[league/commonmark](https://github.com/thephpleague/commonmark) 2.11.5
+[league/commonmark](https://github.com/thephpleague/commonmark) 2.12.0
 (`e2a3df68`), with the parts of league/config v1.2.0 (`754b3604`) and
 dflydev/dot-access-data v3.0.3 (`a23a2bf4`) that it uses. It has
 the CommonMark core, all bundled extensions, Xml and the extension API. This port
@@ -32,7 +32,7 @@ claimed. The per-test status is in `parity/league/commonmark.tsv`,
 | Default attributes: per node class, literal values, closures and invokable objects, the legacy flat shape, `strict_callables`, the colliding-callable message | `Extension/DefaultAttributes/*` | DefaultAttributesConfigurationTest, DefaultAttributesExtensionTest (all) |
 | Description lists: terms, tight and loose descriptions, consecutive lists merged, attributes | `Extension/DescriptionList/*` | DescriptionList unit tests (7 of 7), DescriptionListSpecTest, DescriptionListRegressionTest (9 of 9), DescriptionListAttributesTest (2 of 2) |
 | Disallowed raw HTML: the tag filter on HTML blocks and inline HTML, custom tag lists | `Extension/DisallowedRawHtml/*` | DisallowedRawHtmlExtensionTest (all), DisallowedRawHtmlRendererTest (4 of 4) |
-| Embeds: a URL alone on a line, the adapter interface, the adapter for an embed library, domain filtering, link or remove fallback | `Extension/Embed/*` | Embed unit tests (8 of 8), EmbedExtensionTest (5 fixtures), OscaroteroEmbedAdapterTest |
+| Embeds: a URL alone on a line, the adapter interface, the adapter for an embed library, domain filtering, the limit per document (`max_embeds`, 20 by default), link or remove fallback | `Extension/Embed/*` | Embed unit tests (8 of 8), LimitingAdapterTest, EmbedExtensionTest (5 fixtures), MaxEmbedsTest, OscaroteroEmbedAdapterTest, OscaroteroEmbedAdapterFailureTest (all that PHP's garbage collector is not part of) |
 | External links: internal hosts (strings and regexes), host detection like a browser, new window, class, `nofollow`, `noopener` and `noreferrer` | `Extension/ExternalLink/*` | ExternalLinkExtensionTest, ExternalLinkProcessorTest (all) |
 | GitHub-flavored Markdown: the GFM extension set and the GFM spec's extension examples (24 of 24) | `Extension/GithubFlavoredMarkdownExtension.php` | GithubFlavoredMarkdownExtensionTest (all) |
 | Highlight (`==mark==`) and strikethrough (`~~del~~`) | `Extension/Highlight/*`, `Extension/Strikethrough/*` | Highlight and Strikethrough tests (all) |

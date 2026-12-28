@@ -60,9 +60,11 @@ mod functional {
         }
         mod embed {
             mod bridge {
+                mod oscarotero_embed_adapter_failure_test;
                 mod oscarotero_embed_adapter_test;
             }
             mod embed_extension_test;
+            mod max_embeds_test;
         }
         mod external_link {
             mod external_link_extension_test;
@@ -155,6 +157,7 @@ mod unit {
             mod embed_renderer_test;
             mod embed_test;
             mod fake_adapter;
+            mod limiting_adapter_test;
         }
         mod external_link {
             mod external_link_processor_test;
@@ -285,6 +288,7 @@ mod unit {
         mod support;
     }
     mod delimiter {
+        mod delimiter_parser_test;
         mod delimiter_processor_collection_test;
         mod delimiter_stack_test;
         mod delimiter_test;
@@ -334,6 +338,7 @@ mod unit {
     mod parser {
         mod cursor_test;
         mod inline {
+            mod code_span_scanner_test;
             pub mod fake_inline_parser;
             mod inline_parser_match_test;
         }

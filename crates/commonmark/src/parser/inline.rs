@@ -8,6 +8,7 @@
     reason = "inline parsers are shared like PHP objects by the environment and the engines"
 )]
 
+pub mod code_span_scanner;
 pub mod newline_parser;
 
 use std::fmt;

@@ -10,8 +10,8 @@ use std::sync::LazyLock;
 use crate::environment::Aware;
 use crate::exception::Result;
 use crate::extension::common_mark::node::inline::HtmlInline;
-use crate::parser::InlineParserContext;
 use crate::parser::inline::{InlineParserInterface, InlineParserMatch};
+use crate::parser::{Cursor, InlineParserContext};
 use crate::util::preg;
 use crate::util::regex_helper::{PARTIAL_CLOSETAG, PARTIAL_OPENTAG};
 
@@ -46,8 +46,28 @@ impl InlineParserInterface for HtmlInlineParser {
 
     fn parse(&self, inline_context: &mut InlineParserContext) -> Result<bool> {
         let cursor_id = inline_context.get_cursor_id();
-        let cursor = inline_context.get_cursor();
-        let line = cursor.get_line().to_owned();
+        let Some(inline) = self.match_html(inline_context.get_cursor(), cursor_id)? else {
+            return Ok(false);
+        };
+
+        inline_context
+            .get_container()
+            .append_child(&HtmlInline::node(inline))?;
+
+        Ok(true)
+    }
+}
+
+impl HtmlInlineParser {
+    /// The raw HTML at the cursor, which it moves past.
+    ///
+    /// `cursor_id` is the one of the context the cursor is from.
+    ///
+    /// # Errors
+    ///
+    /// When a pattern cannot be matched.
+    pub fn match_html(&self, cursor: &mut Cursor, cursor_id: u64) -> Result<Option<String>> {
+        let line = cursor.get_line();
         let start = cursor.get_byte_position();
 
         let mut state = self.state.borrow_mut();
@@ -62,32 +82,25 @@ impl InlineParserInterface for HtmlInlineParser {
         let bytes = line.as_bytes();
         let next = bytes.get(start + 1).copied();
         let inline = if matches!(next, Some(b'!' | b'?')) {
-            Self::match_until_terminator(&mut state, &line, start)
+            Self::match_until_terminator(&mut state, line, start)
         } else {
-            preg::match_at(&state.tag_regex, &line, start)?
+            preg::match_at(&state.tag_regex, line, start)?
                 .and_then(|groups| groups.first().copied().flatten())
                 .and_then(|(s, e)| line.get(s..e))
                 .map(str::to_owned)
         };
         drop(state);
 
-        let Some(inline) = inline else {
-            return Ok(false);
-        };
+        if let Some(inline) = &inline {
+            cursor.advance_by(
+                i64::try_from(inline.chars().count()).unwrap_or(i64::MAX),
+                false,
+            );
+        }
 
-        cursor.advance_by(
-            i64::try_from(inline.chars().count()).unwrap_or(i64::MAX),
-            false,
-        );
-        inline_context
-            .get_container()
-            .append_child(&HtmlInline::node(inline))?;
-
-        Ok(true)
+        Ok(inline)
     }
-}
 
-impl HtmlInlineParser {
     fn match_until_terminator(state: &mut LineState, line: &str, start: usize) -> Option<String> {
         let rest = line.as_bytes().get(start..)?;
         let (opener_length, terminator) = if rest.starts_with(b"<!--") {

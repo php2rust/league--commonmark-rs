@@ -20,7 +20,7 @@ package substitutes. Supported behavior is limited to each project's
 documented scope.
 
 An unofficial Rust port of [league/commonmark](https://github.com/thephpleague/commonmark)
-2.11.5: the CommonMark core, all bundled extensions and the extension API
+2.12.0: the CommonMark core, all bundled extensions and the extension API
 (block and inline parsers, renderers, events). The crate is
 `php2rs-league-commonmark` in `crates/commonmark`; `old-names/` has its old
 name, for repositories that still use it. The upstream revisions are recorded

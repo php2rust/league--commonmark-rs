@@ -7,6 +7,7 @@ use std::cell::RefCell;
 
 use php2rs_compatibility_tools::value::{Object, PhpArray, Value, ops};
 
+use super::bracket_scanner::{Bracket, BracketScanner};
 use super::node::{Footnote, FootnoteRef};
 use crate::config::ReadOnlyConfiguration;
 use crate::environment::{Aware, WeakEnvironment};
@@ -36,6 +37,7 @@ pub struct AnonymousFootnoteRefParser {
     environment: RefCell<WeakEnvironment>,
     config: ConfigurationSlot,
     slug_normalizer: RefCell<Option<Object>>,
+    brackets: BracketScanner,
 }
 
 const ANONYMOUS_FOOTNOTE_REF_PARSER: &str =
@@ -61,6 +63,41 @@ impl Aware for AnonymousFootnoteRefParser {
 }
 
 impl AnonymousFootnoteRefParser {
+    /// `findEnd($inlineContext)`: the position of the `]` which ends the note
+    /// starting at the cursor.
+    ///
+    /// The note may contain bracket pairs, such as links or citations;
+    /// otherwise it ends at the first `]`. Looking for pairs stops at the next
+    /// `^[`, so that text is not searched again for each unclosed note.
+    fn find_end(&self, inline_context: &mut InlineParserContext) -> Result<Option<i64>> {
+        let mut first_closer = None;
+        let mut is_pairing = true;
+        let mut is_in_pair = false;
+
+        while is_pairing || first_closer.is_none() {
+            let Some(bracket) = self.brackets.next(inline_context)? else {
+                break;
+            };
+
+            if bracket == Bracket::Close {
+                let closer = inline_context.get_cursor().get_position() - 1;
+                if is_pairing && !is_in_pair {
+                    return Ok(Some(closer));
+                }
+
+                first_closer = first_closer.or(Some(closer));
+                is_in_pair = false;
+                self.brackets.skip_link_destination(inline_context)?;
+            } else if bracket == Bracket::OpenNote || is_in_pair {
+                is_pairing = false;
+            } else {
+                is_in_pair = true;
+            }
+        }
+
+        Ok(first_closer)
+    }
+
     fn create_reference(&self, label: &str) -> Result<Reference> {
         let mut context = PhpArray::new();
         context.insert("length", Value::Int(20));
@@ -84,22 +121,27 @@ impl AnonymousFootnoteRefParser {
 
 impl InlineParserInterface for AnonymousFootnoteRefParser {
     fn get_match_definition(&self) -> InlineParserMatch {
-        // The note may contain bracket pairs, such as links or citations;
-        // otherwise it ends at the first "]". Looking for pairs stops at the
-        // next "^[" so that many unclosed notes aren't each scanned to the
-        // end.
-        InlineParserMatch::regex(r"\^\[((?:[^\[\]^]++|\^(?!\[)|\[[^\[\]]*+\])++|[^\]]+)\]")
+        InlineParserMatch::regex(r"\^\[(?!\])")
     }
 
     fn parse(&self, inline_context: &mut InlineParserContext) -> Result<bool> {
         let length = inline_context.get_full_match_length();
-        inline_context.get_cursor().advance_by(length, false);
+        let cursor = inline_context.get_cursor();
+        let previous_state = cursor.save_state();
+        cursor.advance_by(length, false);
 
-        let label = inline_context
-            .get_sub_matches()
-            .first()
-            .cloned()
-            .unwrap_or_default();
+        let start = cursor.get_position();
+        let end = self.find_end(inline_context)?;
+        let cursor = inline_context.get_cursor();
+        cursor.restore_state(previous_state);
+
+        let Some(end) = end else {
+            return Ok(false);
+        };
+
+        let label = cursor.get_substring(start, Some(end - start));
+        cursor.advance_by(end + 1 - cursor.get_position(), false);
+
         let reference = self.create_reference(&label)?;
         inline_context
             .get_container()
@@ -160,6 +202,7 @@ impl BlockContinueParserInterface for FootnoteParser {
 #[derive(Debug, Default)]
 pub struct FootnoteRefParser {
     config: ConfigurationSlot,
+    brackets: BracketScanner,
 }
 
 const FOOTNOTE_REF_PARSER: &str =
@@ -173,6 +216,28 @@ impl Aware for FootnoteRefParser {
 }
 
 impl FootnoteRefParser {
+    /// `isClosedByBracket($inlineContext)`: the matched `]` does not end the
+    /// reference if it is inside something like a code span.
+    fn is_closed_by_bracket(&self, inline_context: &mut InlineParserContext) -> Result<bool> {
+        let length = inline_context.get_full_match_length();
+        let cursor = inline_context.get_cursor();
+        let previous_state = cursor.save_state();
+        let end = cursor.get_position() + length;
+        cursor.advance_by(2, false);
+
+        let mut is_closed = false;
+        while self.brackets.next(inline_context)?.is_some() {
+            let position = inline_context.get_cursor().get_position();
+            if position >= end {
+                is_closed = position == end;
+                break;
+            }
+        }
+        inline_context.get_cursor().restore_state(previous_state);
+
+        Ok(is_closed)
+    }
+
     fn create_reference(&self, label: &str) -> Result<Reference> {
         Ok(Reference::new(
             label,
@@ -195,14 +260,17 @@ impl InlineParserInterface for FootnoteRefParser {
     }
 
     fn parse(&self, inline_context: &mut InlineParserContext) -> Result<bool> {
-        let length = inline_context.get_full_match_length();
-        inline_context.get_cursor().advance_by(length, false);
-
         let label = inline_context
             .get_sub_matches()
             .first()
             .cloned()
             .unwrap_or_default();
+        if label.contains(['`', '<']) && !self.is_closed_by_bracket(inline_context)? {
+            return Ok(false);
+        }
+
+        let length = inline_context.get_full_match_length();
+        inline_context.get_cursor().advance_by(length, false);
         inline_context
             .get_container()
             .append_child(&FootnoteRef::node(self.create_reference(&label)?, None))?;

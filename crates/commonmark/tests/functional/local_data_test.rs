@@ -17,7 +17,7 @@ fn testWithLocalData() {
         })
         .collect();
     names.sort();
-    assert_eq!(names.len(), 16);
+    assert_eq!(names.len(), 17);
 
     let converter = common_mark_converter("[]");
     let failures: Vec<String> = names

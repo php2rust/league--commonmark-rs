@@ -195,7 +195,12 @@ impl InlineParserInterface for QuoteParser {
         let position = cursor.get_position();
 
         let (left_flanking, right_flanking) = Self::determine_flanking(&char_before, &char_after)?;
-        let can_open = left_flanking && !right_flanking;
+        // As in cmark, a single quote right after `]` or `)` can't open a
+        // quotation, as in `[Foo](/url)'s`. Double quotes still can: they're
+        // never apostrophes, and unpaired ones would lose any custom quote
+        // characters.
+        let is_apostrophe = char == "'" && matches!(char_before.as_str(), "]" | ")");
+        let can_open = left_flanking && !right_flanking && !is_apostrophe;
         let can_close = right_flanking;
 
         // Kept so an unpaired double quote can still be turned into the

@@ -64,10 +64,40 @@ fn testUrlsWithoutTwoSlashesInMarkdown() {
     );
 }
 
+#[test]
+fn testInternalHostsIgnoreLetterCase() {
+    let input = "[a](https://Example.com) [b](https://WWW.EXAMPLE.ORG) [c](https://Other.example)";
+
+    let expected = "<p><a href=\"https://Example.com\">a</a> <a href=\"https://WWW.EXAMPLE.ORG\">b</a> <a rel=\"noopener noreferrer\" href=\"https://Other.example\">c</a></p>";
+
+    assert_eq!(
+        parse(
+            input,
+            r#"{"external_link": {"internal_hosts": ["example.com", "/(^|\\.)example\\.org$/"]}}"#
+        ),
+        expected
+    );
+}
+
+#[test]
+fn testInternalHostsRegexMatchesNonAsciiHost() {
+    assert_eq!(
+        parse(
+            "[a](https://münchen.example)",
+            r#"{"external_link": {"internal_hosts": "/(^|\\.)m%C3%BCnchen\\.example$/"}}"#
+        ),
+        "<p><a href=\"https://m%C3%BCnchen.example\">a</a></p>"
+    );
+}
+
 /// `dataProviderForTestDetectsHostLikeABrowser()`.
 const DATA_PROVIDER_FOR_TEST_DETECTS_HOST_LIKE_A_BROWSER: &[(&str, Option<bool>)] = &[
     ("https://evil.example", Some(true)),
     ("https://mysite.com/page", Some(false)),
+    // Host names are case-insensitive
+    ("https://MySite.com/page", Some(false)),
+    ("HTTPS://MYSITE.COM", Some(false)),
+    ("https://Evil.example", Some(true)),
     ("//evil.example", Some(true)),
     ("https:evil.example", Some(true)),
     ("https:/evil.example", Some(true)),
@@ -146,6 +176,29 @@ fn testHostMatches() {
         // String-to-string comparison must match exactly
         ("colinodell.com", r#""commonmark.thephpleague.com""#, false),
         ("colinodell.com", r#""colinodell.com""#, true),
+        // Host names are case-insensitive
+        ("colinodell.com", r#""ColinODell.com""#, true),
+        ("ColinODell.com", r#""colinodell.com""#, true),
+        (
+            "WWW.ColinODell.com",
+            r#""/(^|\\.)colinodell\\.com$/""#,
+            true,
+        ),
+        (
+            "www.colinodell.com",
+            r#""/(^|\\.)ColinODell\\.com$/""#,
+            true,
+        ),
+        (
+            "www.colinodell.com",
+            r#""/(^|\\.)ColinODell\\.com$/i""#,
+            true,
+        ),
+        (
+            "m%C3%BCnchen.example",
+            r#""/(^|\\.)m%C3%BCnchen\\.example$/""#,
+            true,
+        ),
         // Subdomains won't match unless using regex
         ("www.colinodell.com", r#""colinodell.com""#, false),
         ("www.colinodell.com", r#""/colinodell\\.com/""#, true),

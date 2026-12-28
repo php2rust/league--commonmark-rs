@@ -119,6 +119,10 @@ impl DelimiterProcessorInterface for StrikethroughDelimiterProcessor {
         Ok(opener.get_length())
     }
 
+    fn is_transparent(&self) -> bool {
+        true
+    }
+
     fn process(&self, opener: &Node, closer: &Node, delimiter_use: i64) -> Result<()> {
         let count = usize::try_from(delimiter_use).unwrap_or(0);
         let strikethrough = Strikethrough::node(Some(&"~".repeat(count)));

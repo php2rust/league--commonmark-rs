@@ -108,6 +108,7 @@ fn provide_value_forms() -> Vec<(String, Value, bool, String)> {
         true,
         "btn btn-link",
     );
+    push("strict: zero class", Value::from("0 btn"), true, "0 btn");
     push(
         "strict: string[]",
         list(&["btn", "btn-primary"]),

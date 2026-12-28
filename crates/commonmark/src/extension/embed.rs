@@ -5,7 +5,7 @@
 //! option (a PHP value) it is an [`EmbedAdapterObject`].
 //! [`OscaroteroEmbedAdapter`] is the adapter for an embed library.
 //!
-//! Upstream: league/commonmark src/Extension/Embed/EmbedExtension.php src/Extension/Embed/Embed.php src/Extension/Embed/EmbedAdapterInterface.php src/Extension/Embed/DomainFilteringAdapter.php src/Extension/Embed/EmbedParser.php src/Extension/Embed/EmbedStartParser.php src/Extension/Embed/EmbedProcessor.php src/Extension/Embed/EmbedRenderer.php
+//! Upstream: league/commonmark src/Extension/Embed/EmbedExtension.php src/Extension/Embed/Embed.php src/Extension/Embed/EmbedAdapterInterface.php src/Extension/Embed/DomainFilteringAdapter.php src/Extension/Embed/LimitingAdapter.php src/Extension/Embed/EmbedParser.php src/Extension/Embed/EmbedStartParser.php src/Extension/Embed/EmbedProcessor.php src/Extension/Embed/EmbedRenderer.php
 
 #![expect(
     clippy::disallowed_types,
@@ -21,7 +21,7 @@ use php2rs_compatibility_tools::value::url::parse_url;
 use php2rs_compatibility_tools::value::{Object, PhpArray, PhpObject, Value, ops};
 
 pub use self::oscarotero_embed_adapter::{EmbedLibrary, OscaroteroEmbedAdapter};
-use crate::config::{Configuration, Expect};
+use crate::config::{AnyOfItem, Configuration, Expect};
 use crate::environment::{Aware, Environment, ExtensionInterface};
 use crate::event::{DOCUMENT_PARSED_EVENT, DocumentParsedEvent};
 use crate::exception::{Error, Result};
@@ -49,6 +49,9 @@ pub const FALLBACK_REMOVE: &str = "remove";
 /// `EmbedProcessor::FALLBACK_LINK`.
 pub const FALLBACK_LINK: &str = "link";
 
+/// `EmbedExtension::DEFAULT_MAX_EMBEDS`.
+const DEFAULT_MAX_EMBEDS: i64 = 20;
+
 /// `EmbedExtension`.
 #[derive(Debug, Default, Clone, Copy)]
 pub struct EmbedExtension;
@@ -67,6 +70,14 @@ impl ExtensionInterface for EmbedExtension {
                     "fallback",
                     Expect::any_of_values([FALLBACK_LINK, FALLBACK_REMOVE]).default(FALLBACK_LINK),
                 ),
+                (
+                    "max_embeds",
+                    Expect::any_of(vec![
+                        AnyOfItem::Schema(Expect::int().min(0.0)),
+                        AnyOfItem::Value(Value::Null),
+                    ])
+                    .default(DEFAULT_MAX_EMBEDS),
+                ),
             ]),
         );
     }
@@ -80,6 +91,13 @@ impl ExtensionInterface for EmbedExtension {
             });
         };
         let mut adapter: Rc<dyn EmbedAdapterInterface> = Rc::new(ObjectAdapter(adapter));
+
+        // Applied before the domain filter wraps the adapter, so that only
+        // allowed embeds count towards the limit
+        if let Value::Int(max_embeds) = configuration.get("embed/max_embeds")? {
+            let max_embeds = usize::try_from(max_embeds).unwrap_or(0);
+            adapter = Rc::new(LimitingAdapter::new(adapter, max_embeds));
+        }
 
         let allowed_domains: Vec<String> = match configuration.get("embed/allowed_domains")? {
             Value::Array(domains) => domains
@@ -187,6 +205,9 @@ fn embed_code_of(embed: &Node) -> Option<String> {
 
 /// `EmbedAdapterInterface`: a service which updates the embed code(s) for
 /// the given array of embeds.
+///
+/// Embeds which cannot be fetched should be left without an embed code, so
+/// that the configured fallback is used for them.
 pub trait EmbedAdapterInterface: fmt::Debug {
     /// `updateEmbeds($embeds)`: sets the embed code of each [`Embed`]
     /// node it finds one for.
@@ -296,6 +317,31 @@ impl EmbedAdapterInterface for DomainFilteringAdapter {
             .cloned()
             .collect();
         self.decorated.update_embeds(&allowed)
+    }
+}
+
+/// `LimitingAdapter`: passes only the first few embeds of a document to the
+/// decorated adapter, leaving the rest without any embed code.
+#[derive(Debug)]
+pub struct LimitingAdapter {
+    decorated: Rc<dyn EmbedAdapterInterface>,
+    max_embeds: usize,
+}
+
+impl LimitingAdapter {
+    /// `new LimitingAdapter($decorated, $maxEmbeds)`.
+    pub fn new(decorated: Rc<dyn EmbedAdapterInterface>, max_embeds: usize) -> Self {
+        Self {
+            decorated,
+            max_embeds,
+        }
+    }
+}
+
+impl EmbedAdapterInterface for LimitingAdapter {
+    fn update_embeds(&self, embeds: &[Node]) -> Result<()> {
+        self.decorated
+            .update_embeds(&embeds[..embeds.len().min(self.max_embeds)])
     }
 }
 

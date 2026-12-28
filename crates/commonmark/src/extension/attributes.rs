@@ -16,7 +16,7 @@ use crate::config::{Configuration, Expect};
 use crate::environment::{Aware, Environment, ExtensionInterface};
 use crate::event::{DOCUMENT_PARSED_EVENT, DocumentParsedEvent};
 use crate::exception::Result;
-use crate::extension::common_mark::node::block::{FencedCode, ListBlock, ListItem};
+use crate::extension::common_mark::node::block::{FENCED_CODE, FencedCode, ListBlock, ListItem};
 use crate::extension::description_list::Description;
 use crate::node::block::Paragraph;
 use crate::node::{ABSTRACT_BLOCK, ABSTRACT_INLINE, Node, NodeValue, STRING_CONTAINER_INTERFACE};
@@ -210,7 +210,7 @@ pub fn parse_attributes(cursor: &mut Cursor) -> Result<PhpArray> {
         }
 
         if name == "class" {
-            for class in value.split(' ').filter(|c| !c.is_empty() && *c != "0") {
+            for class in value.split(' ').filter(|c| !c.is_empty()) {
                 add_class(&mut attributes, class);
             }
         } else {
@@ -269,7 +269,7 @@ pub fn class_list(class: &Value) -> Vec<Value> {
             let class = to_string(class);
             mb::trim(&class)
                 .split(' ')
-                .filter(|name| !name.is_empty() && *name != "0")
+                .filter(|name| !name.is_empty())
                 .map(Value::from)
                 .collect()
         }
@@ -542,6 +542,19 @@ impl AttributesBlockContinueParser {
         }
     }
 
+    /// Whether these attributes directly follow the closing fence of a code
+    /// block.
+    ///
+    /// Unlike other blocks, fenced code is closed by its own last line, so it
+    /// is no longer the active block (and therefore not our container) by the
+    /// time we see the attributes below it.
+    fn follows_fenced_code(&self) -> bool {
+        self.block.previous().is_some_and(|previous| {
+            previous.is_instance_of(FENCED_CODE)
+                && previous.end_line() == Some(self.block.start_line().unwrap_or(0) - 1)
+        })
+    }
+
     fn set_target(&self, target: Target) {
         if let Some(mut block) = self.block.downcast_mut::<Attributes>() {
             block.set_target(target);
@@ -565,8 +578,6 @@ impl BlockContinueParserInterface for AttributesBlockContinueParser {
         cursor: &mut Cursor,
         _active_block_parser: &SharedBlockContinueParser,
     ) -> Result<Option<BlockContinue>> {
-        self.has_subsequent_line = true;
-
         cursor.advance_to_next_non_space_or_tab();
 
         // Does this next line also have attributes?
@@ -582,6 +593,8 @@ impl BlockContinueParserInterface for AttributesBlockContinueParser {
         }
 
         // Okay, so there are no attributes on the next line
+        self.has_subsequent_line = true;
+
         // If this next line is blank we know we can't target the next node,
         // it must be a previous one
         if cursor.is_blank() {
@@ -630,6 +643,7 @@ impl BlockContinueParserInterface for AttributesBlockContinueParser {
                 .block
                 .parent()
                 .is_some_and(|parent| parent.ptr_eq(&self.container))
+            && !self.follows_fenced_code()
         {
             self.set_target(Target::Parent);
         }

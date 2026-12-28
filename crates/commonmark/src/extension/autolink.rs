@@ -9,6 +9,7 @@
 
 use std::cell::Cell;
 use std::rc::Rc;
+use std::sync::LazyLock;
 
 use php2rs_compatibility_tools::regex;
 use php2rs_compatibility_tools::value::{PhpArray, Value, ops};
@@ -233,12 +234,23 @@ const REGEX: &str = r#"~
             (?::([0-9]++))?                                                       # a port (optional)
         )~ixuA"#;
 
-/// Matched separately after the host is validated, so a rejected host never costs a scan of a long path.
-const PATH_QUERY_FRAGMENT_REGEX: &str = r"~
-        (?:/ (?:[\pL\pN\-._\~!$&'()*+,;=:@/]++|%[0-9A-Fa-f]{2})*+ )?+       # a path
-        (?:\? (?:[\pL\pN\-._\~!$&'\[\]()*+,;=:@/?]++|%[0-9A-Fa-f]{2})*+ )?+ # a query (optional)
-        (?:\# (?:[\pL\pN\-._\~!$&'()*+,;=:@/?]++|%[0-9A-Fa-f]{2})*+ )?+     # a fragment (optional)
-    ~ixuA";
+/// The path, query and fragment, matched separately after the host is
+/// validated, so a rejected host never costs a scan of a long path.
+const PATH: &str = r"(?:/ (?:[\pL\pN\-._\~!$&'()*+,;=:@/]++|%[0-9A-Fa-f]{2})*+ )?+";
+const QUERY: &str = r"(?:\? (?:[\pL\pN\-._\~!$&'\[\]()*+,;=:@/?]++|%[0-9A-Fa-f]{2})*+ )?+";
+const FRAGMENT: &str = r"(?:\# (?:[\pL\pN\-._\~!$&'()*+,;=:@/?]++|%[0-9A-Fa-f]{2})*+ )?+";
+
+/// Used when a bracket is open. Stops at each `]` (which the group matches),
+/// since scanning the whole query and then trimming it is quadratic for inputs
+/// like `[ [ [ ](http://a.b/?c](http://a.b/?c](http://a.b/?c`.
+const QUERY_PART: &str = r"(?:[\pL\pN\-._\~!$&'\[()*+,;=:@/?]++|%[0-9A-Fa-f]{2})*+ (?=(\])?)";
+
+static PATH_QUERY_FRAGMENT_REGEX: LazyLock<String> =
+    LazyLock::new(|| format!("~{PATH}{QUERY}{FRAGMENT}~ixuA"));
+static LINK_TEXT_REGEX: LazyLock<String> =
+    LazyLock::new(|| format!(r"~{PATH}(?:\? {QUERY_PART})?+{FRAGMENT}~ixuA"));
+static QUERY_CONTINUATION_REGEX: LazyLock<String> =
+    LazyLock::new(|| format!(r"~\]{QUERY_PART}{FRAGMENT}~ixuA"));
 
 /// `sprintf(self::REGEX, $protocols)`: `%s` is the protocols, `%%` a `%`.
 fn final_regex(protocols: &str) -> String {
@@ -282,12 +294,13 @@ impl UrlAutolinkParser {
     }
 
     /// The host with an optional port, and the path, query and fragment after
-    /// it, or `None` when the line does not continue with a URL.
+    /// it, or `None` when the line does not continue with a URL. `path_regex`
+    /// matches the first part of the path, query and fragment.
     ///
     /// # Errors
     ///
     /// When a regex hits a limit.
-    fn find_url(&self, rest: &str, valid_domain: bool) -> Result<Option<String>> {
+    fn find_url(&self, rest: &str, valid_domain: bool, path_regex: &str) -> Result<Option<String>> {
         let Some(groups) = preg::match_at(&self.final_regex, rest, 0)? else {
             return Ok(None);
         };
@@ -297,10 +310,35 @@ impl UrlAutolinkParser {
         let has_port = groups.get(2).copied().flatten().is_some();
         let after = rest.get(end..).unwrap_or_default();
 
-        let Some(groups) = preg::match_at(PATH_QUERY_FRAGMENT_REGEX, after, 0)? else {
-            return Ok(None);
-        };
-        let path_length = groups.first().copied().flatten().map_or(0, |(_, end)| end);
+        let mut path_length = 0;
+        let mut depth = 0;
+        let mut regex = path_regex;
+        loop {
+            let after = after.get(path_length..).unwrap_or_default();
+            let Some(groups) = preg::match_at(regex, after, 0)? else {
+                return Ok(None);
+            };
+            let matched = groups
+                .first()
+                .copied()
+                .flatten()
+                .and_then(|(start, end)| after.get(start..end))
+                .unwrap_or_default();
+            path_length += matched.len();
+            if groups.get(1).copied().flatten().is_none() {
+                break;
+            }
+
+            // Keep paired brackets like filter[name] but leave the first
+            // unmatched "]" for the link parser
+            depth += matched.matches('[').count();
+            if depth == 0 {
+                break;
+            }
+
+            depth -= 1;
+            regex = &*QUERY_CONTINUATION_REGEX;
+        }
 
         // Don't link a host that the regex only partially matched (as in "http://a.b-/c"), unless it's too long to check
         // or a port follows it (like in 2.10, "http://a.b:80x" links "http://a.b:80")
@@ -460,6 +498,10 @@ impl InlineParserInterface for UrlAutolinkParser {
 
     fn parse(&self, inline_context: &mut InlineParserContext) -> Result<bool> {
         let cursor_id = inline_context.get_cursor_id();
+        let is_bracket_open = inline_context
+            .get_delimiter_stack()
+            .get_last_bracket()
+            .is_some();
         let cursor = inline_context.get_cursor();
 
         // Autolinks can only come at the beginning of a line, after whitespace, or certain delimiting characters
@@ -511,7 +553,12 @@ impl InlineParserInterface for UrlAutolinkParser {
             }
         }
 
-        let Ok(url) = self.find_url(rest, is_valid_domain) else {
+        let path_regex = if is_bracket_open {
+            &*LINK_TEXT_REGEX
+        } else {
+            &*PATH_QUERY_FRAGMENT_REGEX
+        };
+        let Ok(url) = self.find_url(rest, is_valid_domain, path_regex) else {
             self.failed_cursor.set(Some(cursor_id));
             return Ok(false);
         };

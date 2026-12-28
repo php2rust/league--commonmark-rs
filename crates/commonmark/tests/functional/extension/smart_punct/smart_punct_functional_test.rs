@@ -8,7 +8,7 @@ use php2rs_league_commonmark::extension::smart_punct::SmartPunctExtension;
 use php2rs_league_commonmark::share;
 use php2rs_league_commonmark::util::spec_reader;
 
-use crate::support::{convert, data_path};
+use crate::support::{convert, data_path, json_array};
 
 /// `setUp()`.
 fn converter() -> MarkdownConverter {
@@ -125,6 +125,31 @@ const EXTRA: &[(&str, &str, &str)] = &[
         "\"'a\" b'",
         "<p>“‘a” b’</p>\n",
     ),
+    (
+        "apostrophe right after a link is not an opening quote",
+        "[Foo](/u)'s friends' house",
+        "<p><a href=\"/u\">Foo</a>’s friends’ house</p>\n",
+    ),
+    (
+        "apostrophe right after a closing bracket is not an opening quote",
+        "[a]'s b'",
+        "<p>[a]’s b’</p>\n",
+    ),
+    (
+        "apostrophe right after a closing parenthesis is not an opening quote",
+        "The API (REST)'s clients' keys",
+        "<p>The API (REST)’s clients’ keys</p>\n",
+    ),
+    (
+        "single quote right after a closing parenthesis never opens a quotation",
+        "(a)'b'",
+        "<p>(a)’b’</p>\n",
+    ),
+    (
+        "double quotes right after a closing parenthesis are still curly",
+        "(a)\"b\" c",
+        "<p>(a)“b” c</p>\n",
+    ),
 ];
 
 /// `testSpecExample()` over commonmark.js 0.31.1 `test/smart_punct.txt`
@@ -158,4 +183,26 @@ fn testSpecExample() {
         .collect();
 
     assert_eq!(failures, Vec::<String>::new());
+}
+
+#[test]
+fn testDoubleQuoteAfterClosingBracketUsesCustomQuoteCharacters() {
+    let environment = Environment::new(&json_array(
+        r#"{"smartpunct": {"double_quote_opener": "„", "double_quote_closer": "“"}}"#,
+    ))
+    .unwrap();
+    environment
+        .add_extension(share(CommonMarkCoreExtension))
+        .unwrap();
+    environment
+        .add_extension(share(SmartPunctExtension))
+        .unwrap();
+
+    assert_eq!(
+        "<p>(a)„b“ and <a href=\"/u\">c</a>„d“</p>\n",
+        convert(
+            &MarkdownConverter::new(environment),
+            "(a)\"b\" and [c](/u)\"d\""
+        )
+    );
 }

@@ -19,7 +19,7 @@ use crate::event::{DOCUMENT_PARSED_EVENT, DocumentParsedEvent};
 use crate::exception::Result;
 use crate::extension::common_mark::node::inline::Link;
 use crate::node::Node;
-use crate::util::preg;
+use crate::util::{mb, preg};
 
 /// `ExternalLinkProcessor::APPLY_NONE`.
 pub const APPLY_NONE: &str = "";
@@ -213,13 +213,14 @@ impl ExternalLinkProcessor {
             other => vec![other.clone()],
         };
 
+        // Host names are case-insensitive
         for c in &compare_to {
             let c = to_string(c);
             if c.starts_with('/') {
-                if preg::is_match(&c, host).unwrap_or(false) {
+                if preg::is_match(&format!("{c}i"), host).unwrap_or(false) {
                     return true;
                 }
-            } else if c == host {
+            } else if mb::strtolower(&c) == mb::strtolower(host) {
                 return true;
             }
         }

@@ -235,7 +235,7 @@ checksum = "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
 [[package]]
 name = "php2rs-compatibility-tools"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?branch=main#9c22f0b3fd234a56b0e730c5f63917718284b735"
+source = "git+https://github.com/php2rust/compatibility-tools?branch=main#0bfde54b137ed264a4244a69fa8c846ee147f643"
 dependencies = [
  "fancy-regex",
  "getrandom",
@@ -244,7 +244,7 @@ dependencies = [
 
 [[package]]
 name = "php2rs-league-commonmark"
-version = "0.1.0+2.11.5"
+version = "0.1.0+2.12.0"
 dependencies = [
  "icu_casemap",
  "icu_locale_core",
@@ -257,18 +257,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "php2rs-rustfony-yaml"
+version = "0.1.0+8.2.2"
+source = "git+https://github.com/php2rust/symfony--symfony-rs?branch=main#2a89985f55ef85331f7bd0ec0d5efd3e43140deb"
+dependencies = [
+ "php2rs-compatibility-tools",
+ "regex",
+]
+
+[[package]]
 name = "php2rust-league-commonmark"
 version = "0.1.0"
 dependencies = [
  "php2rs-league-commonmark",
-]
-
-[[package]]
-name = "php2rust-value"
-version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?branch=main#9c22f0b3fd234a56b0e730c5f63917718284b735"
-dependencies = [
- "php2rs-compatibility-tools",
 ]
 
 [[package]]
@@ -449,10 +450,9 @@ checksum = "6ce2be8dc25455e1f91df71bfa12ad37d7af1092ae736f3a6cd0e37bc7810596"
 [[package]]
 name = "symfony-yaml"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/symfony--symfony-rs?branch=main#e3414fc23c5c471e6a7e581ac74521582a934b67"
+source = "git+https://github.com/php2rust/symfony--symfony-rs?branch=main#2a89985f55ef85331f7bd0ec0d5efd3e43140deb"
 dependencies = [
- "php2rust-value",
- "regex",
+ "php2rs-rustfony-yaml",
 ]
 
 [[package]]

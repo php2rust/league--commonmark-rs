@@ -19,7 +19,7 @@ use crate::support::convert;
 struct RecordedLibrary;
 
 impl EmbedLibrary for RecordedLibrary {
-    fn get_multi(&self, urls: &[String]) -> Result<Vec<Option<String>>> {
+    fn get_multi(&self, urls: &[String]) -> Result<Vec<Result<Option<String>>>> {
         let recorded = include_str!(
             "../../../../data/functional/extension/embed_bridge/requests/www.youtube.com.oembed.2879fe17dbfe688cfce2eef49bdcbde7.json"
         );
@@ -29,8 +29,8 @@ impl EmbedLibrary for RecordedLibrary {
         Ok(urls
             .iter()
             .map(|url| {
-                (url == "https://www.youtube.com/watch?v=dQw4w9WgXcQ")
-                    .then(|| body["html"].as_str().unwrap().to_owned())
+                Ok((url == "https://www.youtube.com/watch?v=dQw4w9WgXcQ")
+                    .then(|| body["html"].as_str().unwrap().to_owned()))
             })
             .collect())
     }
