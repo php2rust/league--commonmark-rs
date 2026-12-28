@@ -8,6 +8,7 @@
     reason = "parsers, listeners and renderers are shared like PHP objects by the environment"
 )]
 
+mod bracket_scanner;
 pub mod event;
 pub mod node;
 pub mod parser;

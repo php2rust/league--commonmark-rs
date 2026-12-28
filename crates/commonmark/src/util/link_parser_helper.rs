@@ -2,7 +2,7 @@
 //!
 //! Upstream: league/commonmark src/Util/LinkParserHelper.php
 
-use super::{mb, regex_helper, url_encoder};
+use super::{mb, preg, regex_helper, url_encoder};
 use crate::exception::Result;
 use crate::parser::cursor::Cursor;
 
@@ -25,13 +25,23 @@ pub fn parse_link_destination(cursor: &mut Cursor) -> Result<Option<String>> {
 /// `parseLinkLabel($cursor)`: the length of the label `[...]` at the
 /// cursor, 0 when there is none.
 pub fn parse_link_label(cursor: &mut Cursor) -> Result<i64> {
-    let Some(matched) = cursor.match_in_place(r"/\G\[(?:[^\\\[\]]|\\.){0,1000}\]/")? else {
+    if cursor.get_current_character() != Some("[") {
+        return Ok(0);
+    }
+
+    let state = cursor.save_state();
+    // {0,999} bounds runs of escapes. Upstream starts this with
+    // `(*NO_START_OPT)`, for an optimization of PCRE's which php2rust-regex
+    // does not have.
+    let Some(matched) = cursor.match_in_place(r"/\G\[(?:[^\\\[\]]++|\\.){0,999}+\]/s")? else {
         return Ok(0);
     };
 
     let length = mb::strlen(&matched);
 
     if length > 1001 {
+        cursor.restore_state(state);
+
         return Ok(0);
     }
 
@@ -85,6 +95,66 @@ pub fn parse_partial_link_title(
     };
 
     Ok(Some(regex_helper::unescape(&partial_title)?))
+}
+
+/// The destination and title of an inline link.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct InlineLink {
+    /// The destination.
+    pub url: String,
+    /// The title, or `""`.
+    pub title: String,
+}
+
+/// `parseInlineLink($cursor)`: the parenthesized destination and title that
+/// follow an inline link's text. When there is no match, the cursor is not
+/// moved.
+pub fn parse_inline_link(cursor: &mut Cursor) -> Result<Option<InlineLink>> {
+    if cursor.get_current_character() != Some("(") {
+        return Ok(None);
+    }
+
+    let previous_state = cursor.save_state();
+
+    cursor.advance_by(1, false);
+    skip_spaces_tabs_and_newline(cursor);
+    let Some(url) = parse_link_destination(cursor)? else {
+        cursor.restore_state(previous_state);
+
+        return Ok(None);
+    };
+
+    skip_spaces_tabs_and_newline(cursor);
+    let previous_character = cursor.peek(-1).unwrap_or("").to_owned();
+
+    // make sure there's a space before the title:
+    let title = if preg::is_match(regex_helper::REGEX_WHITESPACE_CHAR, &previous_character)? {
+        parse_link_title(cursor)?.unwrap_or_default()
+    } else {
+        String::new()
+    };
+
+    skip_spaces_tabs_and_newline(cursor);
+
+    if cursor.get_current_character() != Some(")") {
+        cursor.restore_state(previous_state);
+
+        return Ok(None);
+    }
+
+    cursor.advance_by(1, false);
+
+    Ok(Some(InlineLink { url, title }))
+}
+
+/// Skips the spaces, tabs, and up to one newline that may separate the
+/// components of an inline link.
+fn skip_spaces_tabs_and_newline(cursor: &mut Cursor) {
+    cursor.advance_to_next_non_space_or_tab();
+    if cursor.get_current_character() == Some("\n") {
+        cursor.advance();
+        cursor.advance_to_next_non_space_or_tab();
+    }
 }
 
 /// `manuallyParseLinkDestination($cursor)`.

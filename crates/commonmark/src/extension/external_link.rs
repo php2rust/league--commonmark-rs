@@ -213,13 +213,14 @@ impl ExternalLinkProcessor {
             other => vec![other.clone()],
         };
 
+        // Host names are case-insensitive
         for c in &compare_to {
             let c = to_string(c);
             if c.starts_with('/') {
-                if preg::is_match(&c, host).unwrap_or(false) {
+                if preg::is_match(&format!("{c}i"), host).unwrap_or(false) {
                     return true;
                 }
-            } else if c == host {
+            } else if c.to_lowercase() == host.to_lowercase() {
                 return true;
             }
         }

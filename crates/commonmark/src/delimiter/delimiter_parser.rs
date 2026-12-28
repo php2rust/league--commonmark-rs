@@ -3,10 +3,12 @@
 //!
 //! Upstream: league/commonmark src/Delimiter/DelimiterParser.php
 
+use super::processor::SharedDelimiterProcessor;
 use super::{Delimiter, DelimiterProcessorCollection, DelimiterProcessorInterface};
 use crate::environment::Aware;
 use crate::exception::Result;
 use crate::node::inline::Text;
+use crate::parser::Cursor;
 use crate::parser::inline::{InlineParserInterface, InlineParserMatch};
 use crate::parser::inline_parser_context::InlineParserContext;
 use crate::util::regex_helper;
@@ -21,6 +23,52 @@ impl DelimiterParser {
     /// `new DelimiterParser($collection)`.
     pub const fn new(collection: DelimiterProcessorCollection) -> Self {
         Self { collection }
+    }
+
+    /// `getCharPastTransparentRuns()`: the first character, starting at the
+    /// given offset, that is not part of a transparent delimiter run.
+    ///
+    /// This also stops at `character` itself, so that no text is scanned more
+    /// than once per delimiter character.
+    fn get_char_past_transparent_runs(
+        &self,
+        cursor: &Cursor,
+        offset: i64,
+        direction: i64,
+        character: &str,
+    ) -> String {
+        let mut offset = offset;
+        while let Some(char) = cursor.peek(offset) {
+            if char == character {
+                return char.to_owned();
+            }
+            let Some(processor) = self.collection.get_delimiter_processor(char) else {
+                return char.to_owned();
+            };
+
+            let mut length = 0;
+            while cursor.peek(offset) == Some(char) {
+                offset += direction;
+                length += 1;
+            }
+
+            if !Self::is_transparent(processor, length) {
+                return char.to_owned();
+            }
+        }
+
+        "\n".to_owned()
+    }
+
+    fn is_transparent(processor: SharedDelimiterProcessor, length: i64) -> bool {
+        // One character can have several processors, and the run's length
+        // decides which of them is used
+        let processor = match processor.as_staggered() {
+            Some(staggered) => staggered.get_processor_for_length(length),
+            None => Some(processor),
+        };
+
+        processor.is_some_and(|p| p.is_transparent() && length >= p.get_min_length())
     }
 
     fn determine_can_open_or_close(
@@ -89,12 +137,28 @@ impl InlineParserInterface for DelimiterParser {
         let char_after = cursor.get_current_character().unwrap_or("\n").to_owned();
         let position = cursor.get_position();
 
-        let (can_open, can_close) = Self::determine_can_open_or_close(
+        // Delimiters can also open or close as if the transparent ones next to
+        // them were not there
+        let before_transparent =
+            self.get_char_past_transparent_runs(cursor, -num_delims - 1, -1, &character);
+        let after_transparent = self.get_char_past_transparent_runs(cursor, 0, 1, &character);
+
+        let (mut can_open, mut can_close) = Self::determine_can_open_or_close(
             &char_before,
             &char_after,
             &character,
             processor.as_ref(),
         )?;
+        if before_transparent != char_before || after_transparent != char_after {
+            let (can_open_around, can_close_around) = Self::determine_can_open_or_close(
+                &before_transparent,
+                &after_transparent,
+                &character,
+                processor.as_ref(),
+            )?;
+            can_open |= can_open_around;
+            can_close |= can_close_around;
+        }
 
         let literal = character.repeat(usize::try_from(num_delims).unwrap_or(0));
         if !(can_open || can_close) {

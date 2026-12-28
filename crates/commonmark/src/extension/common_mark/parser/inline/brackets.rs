@@ -15,7 +15,7 @@ use crate::node::{Node, adjacent_text_merger};
 use crate::parser::inline::{InlineParserInterface, InlineParserMatch};
 use crate::parser::{Cursor, InlineParserContext};
 use crate::reference::{Reference, SharedReferenceMap};
-use crate::util::{link_parser_helper, preg, regex_helper};
+use crate::util::link_parser_helper::{self, InlineLink};
 
 /// `OpenBracketParser`.
 #[derive(Debug, Default, Clone, Copy)]
@@ -75,12 +75,6 @@ pub struct CloseBracketParser {
     environment: RefCell<WeakEnvironment>,
 }
 
-/// What the closer found: a destination and a title.
-struct LinkTarget {
-    url: String,
-    title: String,
-}
-
 impl Aware for CloseBracketParser {
     fn set_environment(&self, environment: &WeakEnvironment) {
         *self.environment.borrow_mut() = environment.clone();
@@ -122,7 +116,7 @@ impl InlineParserInterface for CloseBracketParser {
 
         // Inline link?
         let mut reference = None;
-        let link = if let Some(result) = Self::try_parse_inline_link_and_title(cursor)? {
+        let link = if let Some(result) = link_parser_helper::parse_inline_link(cursor)? {
             result
         } else if let Some(found) = Self::try_parse_reference(
             cursor,
@@ -131,7 +125,7 @@ impl InlineParserInterface for CloseBracketParser {
             opener_position,
             start_pos,
         )? {
-            let link = LinkTarget {
+            let link = InlineLink {
                 url: found.get_destination().to_owned(),
                 title: found.get_title().to_owned(),
             };
@@ -197,44 +191,6 @@ impl InlineParserInterface for CloseBracketParser {
 }
 
 impl CloseBracketParser {
-    fn try_parse_inline_link_and_title(cursor: &mut Cursor) -> Result<Option<LinkTarget>> {
-        if cursor.get_current_character() != Some("(") {
-            return Ok(None);
-        }
-
-        let previous_state = cursor.save_state();
-
-        cursor.advance_by(1, false);
-        skip_spaces_tabs_and_newline(cursor);
-        let Some(dest) = link_parser_helper::parse_link_destination(cursor)? else {
-            cursor.restore_state(previous_state);
-
-            return Ok(None);
-        };
-
-        skip_spaces_tabs_and_newline(cursor);
-        let previous_character = cursor.peek(-1).unwrap_or("").to_owned();
-
-        // make sure there's a space before the title:
-        let title = if preg::is_match(regex_helper::REGEX_WHITESPACE_CHAR, &previous_character)? {
-            link_parser_helper::parse_link_title(cursor)?.unwrap_or_default()
-        } else {
-            String::new()
-        };
-
-        skip_spaces_tabs_and_newline(cursor);
-
-        if cursor.get_current_character() != Some(")") {
-            cursor.restore_state(previous_state);
-
-            return Ok(None);
-        }
-
-        cursor.advance_by(1, false);
-
-        Ok(Some(LinkTarget { url: dest, title }))
-    }
-
     fn try_parse_reference(
         cursor: &mut Cursor,
         reference_map: &SharedReferenceMap,
@@ -300,15 +256,5 @@ impl CloseBracketParser {
         }
 
         Ok(inline)
-    }
-}
-
-/// Skips the spaces, tabs, and up to one newline that may separate the
-/// components of an inline link.
-fn skip_spaces_tabs_and_newline(cursor: &mut Cursor) {
-    cursor.advance_to_next_non_space_or_tab();
-    if cursor.get_current_character() == Some("\n") {
-        cursor.advance();
-        cursor.advance_to_next_non_space_or_tab();
     }
 }

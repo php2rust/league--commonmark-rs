@@ -1,6 +1,6 @@
 //! Delimiter processors: what a pair of delimiter runs becomes.
 //!
-//! Upstream: league/commonmark src/Delimiter/Processor/DelimiterProcessorInterface.php src/Delimiter/Processor/CacheableDelimiterProcessorInterface.php src/Delimiter/Processor/NonWrappingDelimiterProcessorInterface.php src/Delimiter/Processor/DelimiterProcessorCollection.php src/Delimiter/Processor/DelimiterProcessorCollectionInterface.php src/Delimiter/Processor/StaggeredDelimiterProcessor.php
+//! Upstream: league/commonmark src/Delimiter/Processor/DelimiterProcessorInterface.php src/Delimiter/Processor/CacheableDelimiterProcessorInterface.php src/Delimiter/Processor/NonWrappingDelimiterProcessorInterface.php src/Delimiter/Processor/DelimiterProcessorCollection.php src/Delimiter/Processor/DelimiterProcessorCollectionInterface.php src/Delimiter/Processor/StaggeredDelimiterProcessor.php src/Delimiter/Processor/TransparentDelimiterProcessorInterface.php
 
 #![expect(
     clippy::disallowed_types,
@@ -53,6 +53,24 @@ pub trait DelimiterProcessorInterface: Aware + fmt::Debug {
 
     /// Whether it is a `NonWrappingDelimiterProcessorInterface`.
     fn is_non_wrapping(&self) -> bool {
+        false
+    }
+
+    /// Whether it is a `TransparentDelimiterProcessorInterface`: its
+    /// delimiters should not stop the ones next to them from opening or
+    /// closing.
+    ///
+    /// Delimiters are usually punctuation, so in `a**~~b~~**c` the tildes
+    /// would keep the asterisks from being emphasis, even though `a**b**c`
+    /// is. If the processor for the tildes is transparent, the asterisks can
+    /// also open or close as if the tildes were not there.
+    ///
+    /// This applies to other delimiters handled by delimiter processors, but
+    /// not to ones added by custom inline parsers. The run must be long
+    /// enough for its processor, but does not have to be paired. This only
+    /// adds ways to open or close, but some input can still lose formatting,
+    /// since its delimiters may be paired differently.
+    fn is_transparent(&self) -> bool {
         false
     }
 
@@ -211,7 +229,8 @@ impl StaggeredDelimiterProcessor {
         Ok(())
     }
 
-    fn find_processor(&self, len: i64) -> Option<SharedDelimiterProcessor> {
+    /// `getProcessorForLength($len)`.
+    pub fn get_processor_for_length(&self, len: i64) -> Option<SharedDelimiterProcessor> {
         let processors = self.processors.borrow();
         // Find the "longest" processor which can handle this length
         processors
@@ -238,12 +257,12 @@ impl DelimiterProcessorInterface for StaggeredDelimiterProcessor {
     }
 
     fn get_delimiter_use(&self, opener: &Delimiter, closer: &Delimiter) -> Result<i64> {
-        self.find_processor(opener.get_length())
+        self.get_processor_for_length(opener.get_length())
             .map_or(Ok(0), |p| p.get_delimiter_use(opener, closer))
     }
 
     fn process(&self, opener: &Node, closer: &Node, delimiter_use: i64) -> Result<()> {
-        self.find_processor(delimiter_use)
+        self.get_processor_for_length(delimiter_use)
             .map_or(Ok(()), |p| p.process(opener, closer, delimiter_use))
     }
 
