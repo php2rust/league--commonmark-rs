@@ -16,6 +16,7 @@ use php2rs_league_commonmark::extension::front_matter::{
     FrontMatterParser, FrontMatterParserInterface, FrontMatterProviderInterface,
 };
 use php2rs_league_commonmark::util::preg;
+use rstest::rstest;
 
 use crate::support::json;
 
@@ -142,6 +143,19 @@ fn provide_delimiter_edge_cases() -> Vec<String> {
             "---\nÅ---\nb\n---\nbody",
             "---\nÅ\n---\n\nÅ",
             "---\na\u{85}---\nbody",
+            "---\n---",
+            "---\n---\nb\n---\nbody",
+            "---\n----\nbody",
+            "--- \na\n---\t\nbody",
+            "--- \t\r\na\r\n--- \t\r\nbody",
+            "---\na\n--- ",
+            "--- \n---\nbody",
+            "---\n--- \nbody",
+            "---\na\n--- b\n---\nbody",
+            "--- a\nb\n---\nbody",
+            "--- ---\na\n---\nbody",
+            "---\u{a0}\na\n---\nbody",
+            "--- ",
         ]
         .map(str::to_owned),
     );
@@ -149,12 +163,13 @@ fn provide_delimiter_edge_cases() -> Vec<String> {
 }
 
 /// The scanner must find the delimiters exactly where
-/// `/\A---\R.*?\R---(?:\R|\z)/s` would if `\R` excluded U+0085.
+/// `/\A---[ \t]*\R(?:.*?\R)??---[ \t]*(?:\R|\z)/s` would if `\R` excluded
+/// U+0085.
 #[test]
 fn testDelimitersAreFoundWhereTheEquivalentRegexFindsThem() {
     for markdown in provide_delimiter_edge_cases() {
         let matched = preg::captures(
-            "/\\A---(?!\\x85)\\R.*?(?!\\x85)\\R---(?:(?!\\x85)\\R|\\z)/su",
+            "/\\A---[ \\t]*(?!\\x85)\\R(?:.*?(?!\\x85)\\R)??---[ \\t]*(?:(?!\\x85)\\R|\\z)/su",
             &markdown,
         )
         .unwrap()
@@ -163,7 +178,7 @@ fn testDelimitersAreFoundWhereTheEquivalentRegexFindsThem() {
             || (Value::Null, markdown.clone()),
             |matched| {
                 (
-                    Value::from(preg::replace("/---\\R?$/", "", &matched).unwrap()),
+                    Value::from(preg::replace("/---[ \\t]*\\R?$/", "", &matched).unwrap()),
                     preg::replace("/\\A\\R+/", "", &markdown[matched.len()..]).unwrap(),
                 )
             },
@@ -205,4 +220,69 @@ fn testMultibyteCharactersAreNotCountedAsNewlines() {
         json(r#"{"title": "хх", "name": "Å", "size": "⅓"}"#)
     );
     assert_eq!(parsed_data.get_lines(), [(7, "# H")]);
+}
+
+#[rstest]
+#[case::front_matter("---\ntitle: Hello\n---\n\n# H", json(r#"{"title": "Hello"}"#), "# H")]
+#[case::front_matter_with_windows_line_endings(
+    "---\r\ntitle: Hello\r\n---\r\n\r\n# H",
+    json(r#"{"title": "Hello"}"#),
+    "# H"
+)]
+#[case::no_front_matter("# H", Value::Null, "# H")]
+#[case::nothing_else("", Value::Null, "")]
+fn testLeadingByteOrderMarkIsIgnored(
+    #[case] markdown: &str,
+    #[case] expected_front_matter: Value,
+    #[case] expected_content: &str,
+) {
+    let parsed_data = symfony_parser()
+        .parse(&format!("\u{feff}{markdown}"))
+        .unwrap();
+
+    assert_eq!(parsed_data.get_front_matter(), expected_front_matter);
+    assert_eq!(parsed_data.get_content(), expected_content);
+}
+
+#[rstest]
+#[case::spaces_after_the_opening_delimiter("---  \ntitle: Hello\n---\n\n# H")]
+#[case::spaces_after_the_closing_delimiter("---\ntitle: Hello\n---  \n\n# H")]
+#[case::tabs_after_both_delimiters("---\t\ntitle: Hello\n---\t\n\n# H")]
+#[case::windows_line_endings("--- \r\ntitle: Hello\r\n--- \r\n\r\n# H")]
+fn testWhitespaceMayFollowTheDelimiters(#[case] markdown: &str) {
+    let parsed_data = symfony_parser().parse(markdown).unwrap();
+
+    assert_eq!(
+        parsed_data.get_front_matter(),
+        json(r#"{"title": "Hello"}"#)
+    );
+    assert_eq!(parsed_data.get_lines(), [(5, "# H")]);
+}
+
+#[test]
+fn testWhitespaceMayFollowTheClosingDelimiterAtTheEndOfTheDocument() {
+    let parsed_data = symfony_parser().parse("---\ntitle: Hello\n--- \t").unwrap();
+
+    assert_eq!(
+        parsed_data.get_front_matter(),
+        json(r#"{"title": "Hello"}"#)
+    );
+    assert_eq!(parsed_data.get_content(), "");
+}
+
+#[rstest]
+#[case::followed_by_content("---\n---\n\n# H", &[(4, "# H")])]
+#[case::followed_by_a_thematic_break(
+    "---\n---\n\n# H\n\n---\n\nbody",
+    &[(4, "# H"), (5, ""), (6, "---"), (7, ""), (8, "body")]
+)]
+#[case::windows_line_endings("---\r\n---\r\n\r\n# H", &[(4, "# H")])]
+#[case::spaces_and_tabs_after_the_delimiters("--- \n---\t\n\n# H", &[(4, "# H")])]
+#[case::nothing_else("---\n---\n", &[])]
+#[case::no_newline_at_the_end("---\n---", &[])]
+fn testFrontMatterMayBeEmpty(#[case] markdown: &str, #[case] expected_lines: &[(i64, &str)]) {
+    let parsed_data = symfony_parser().parse(markdown).unwrap();
+
+    assert!(parsed_data.get_front_matter().is_null());
+    assert_eq!(parsed_data.get_lines(), expected_lines);
 }

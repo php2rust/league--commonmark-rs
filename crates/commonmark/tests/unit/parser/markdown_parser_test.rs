@@ -10,10 +10,13 @@ use std::rc::Rc;
 
 use php2rs_compatibility_tools::value::PhpArray;
 use php2rs_league_commonmark::environment::{Aware, Environment, EnvironmentRef};
+use php2rs_league_commonmark::event::{DOCUMENT_PRE_PARSED_EVENT, DocumentPreParsedEvent};
 use php2rs_league_commonmark::exception::Result;
 use php2rs_league_commonmark::extension::common_mark::CommonMarkCoreExtension;
+use php2rs_league_commonmark::extension::common_mark::node::inline::Link;
 use php2rs_league_commonmark::extension::description_list::DescriptionListExtension;
 use php2rs_league_commonmark::extension::table::TableExtension;
+use php2rs_league_commonmark::input::MarkdownInput;
 use php2rs_league_commonmark::node::block::Document;
 use php2rs_league_commonmark::node::node_iterator::FLAG_BLOCKS_ONLY;
 use php2rs_league_commonmark::node::{ABSTRACT_BLOCK, Node, NodeValue};
@@ -185,4 +188,61 @@ fn testLineRangesOfBlocksThatTakeOverAParagraph(
         .collect();
 
     assert_eq!(actual, expected);
+}
+
+/// The document of `provideReplacedMarkdown()`.
+///
+/// Each link counts as 1,000 bytes towards the limit, which is the document's
+/// size but at least 100,000 bytes.
+fn document_with_links(links: usize, size: usize) -> String {
+    let mut document = format!("[a]: /{}\n\n{}\n", "u".repeat(999), "[a]\n".repeat(links));
+    document.extend(
+        "text\n"
+            .chars()
+            .cycle()
+            .take((size - 1).saturating_sub(document.len())),
+    );
+    document.push('\n');
+    document
+}
+
+/// Upstream's sixth row replaces the markdown with a custom
+/// `MarkdownInputInterface`; the input is not an interface in this port.
+#[rstest]
+#[case::longer_document("x".to_owned(), document_with_links(150, 150_001), 150)]
+#[case::longer_document_over_the_limit("x".to_owned(), document_with_links(1000, 150_001), 150)]
+#[case::same_document_without_a_final_newline(
+    document_with_links(1000, 150_000).strip_suffix('\n').unwrap().to_owned(),
+    document_with_links(1000, 150_000).strip_suffix('\n').unwrap().to_owned(),
+    149
+)]
+#[case::shorter_document("text\n".repeat(30_000), document_with_links(1000, 50_000), 150)]
+#[case::longer_document_below_the_minimum_limit("x".to_owned(), document_with_links(1000, 50_000), 100)]
+fn testReferenceExpansionLimitWithReplacedMarkdown(
+    #[case] original: String,
+    #[case] replacement: String,
+    #[case] expected_links: usize,
+) {
+    let environment = environment();
+    environment
+        .add_event_listener(
+            DOCUMENT_PRE_PARSED_EVENT,
+            Rc::new(move |event| {
+                if let Some(event) = event.downcast_mut::<DocumentPreParsedEvent>() {
+                    event.replace_markdown(MarkdownInput::from_text(&replacement));
+                }
+                Ok(())
+            }),
+            0,
+        )
+        .unwrap();
+
+    let links = MarkdownParser::new(environment)
+        .parse(original.as_bytes())
+        .unwrap()
+        .iterator(0)
+        .filter(Node::is::<Link>)
+        .count();
+
+    assert_eq!(links, expected_links);
 }

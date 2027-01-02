@@ -65,3 +65,13 @@ fn testClassConfiguration() {
 
     assert!(output.contains("class=\"my-custom-class\""), "{output}");
 }
+
+#[test]
+fn testEmptySymbolStillClosesTheLink() {
+    let fake_reference = Reference::new("label", "dest", "title");
+    let footnote_backref = FootnoteBackref::node(fake_reference);
+
+    let output = render(r#"{"footnote": {"backref_symbol": ""}}"#, &footnote_backref);
+
+    assert!(output.ends_with("role=\"doc-backlink\"></a>"), "{output}");
+}

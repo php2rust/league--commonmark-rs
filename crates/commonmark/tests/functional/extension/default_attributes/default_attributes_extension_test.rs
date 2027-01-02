@@ -3,21 +3,33 @@
 use php2rs_compatibility_tools::value::{PhpArray, Value};
 use php2rs_league_commonmark::converter::MarkdownConverter;
 use php2rs_league_commonmark::environment::Environment;
+use php2rs_league_commonmark::event::{
+    DOCUMENT_PARSED_EVENT, DocumentParsedEvent, EventInterface, Listener,
+};
 use php2rs_league_commonmark::exception::Result;
+use php2rs_league_commonmark::extension::attributes::AttributesExtension;
 use php2rs_league_commonmark::extension::common_mark::CommonMarkCoreExtension;
 use php2rs_league_commonmark::extension::common_mark::node::block::{
     BLOCK_QUOTE, FENCED_CODE, HEADING, Heading,
 };
-use php2rs_league_commonmark::extension::common_mark::node::inline::LINK;
+use php2rs_league_commonmark::extension::common_mark::node::inline::{IMAGE, LINK};
 use php2rs_league_commonmark::extension::default_attributes::{
     Callback, DefaultAttributesExtension,
 };
+use php2rs_league_commonmark::extension::heading_permalink::{
+    HEADING_PERMALINK, HeadingPermalink, HeadingPermalinkExtension,
+};
 use php2rs_league_commonmark::extension::table::TableExtension;
 use php2rs_league_commonmark::extension::table::node::TABLE;
+use php2rs_league_commonmark::extension::table_of_contents::{
+    TABLE_OF_CONTENTS, TableOfContentsExtension,
+};
 use php2rs_league_commonmark::node::block::PARAGRAPH;
 use php2rs_league_commonmark::share;
+use rstest::rstest;
 
 use super::attribute_callbacks::{self, CLASS};
+use crate::support::{convert, json};
 
 const LINK_MARKDOWN: &str = "[league/commonmark](https://commonmark.thephpleague.com)";
 
@@ -62,6 +74,296 @@ fn testExample() {
             "case {i}"
         );
     }
+}
+
+/// The order of the attributes and the default attributes extensions.
+type ExtensionOrder = fn(&Environment) -> Result<()>;
+
+/// `[new AttributesExtension(), new DefaultAttributesExtension()]`.
+fn attributes_first(environment: &Environment) -> Result<()> {
+    environment.add_extension(share(AttributesExtension))?;
+    environment.add_extension(share(DefaultAttributesExtension))?;
+    Ok(())
+}
+
+/// `[new DefaultAttributesExtension(), new AttributesExtension()]`.
+fn default_attributes_first(environment: &Environment) -> Result<()> {
+    environment.add_extension(share(DefaultAttributesExtension))?;
+    environment.add_extension(share(AttributesExtension))?;
+    Ok(())
+}
+
+/// `convertWithExtensions($extensions, $markdown, $defaultAttributes, $allow,
+/// $listener)`.
+fn convert_with_extensions(
+    extensions: ExtensionOrder,
+    markdown: &str,
+    default_attributes: PhpArray,
+    allow: &[&str],
+    listener: Option<Listener>,
+) -> String {
+    let environment = Environment::new(&array([
+        ("attributes", Value::Array(array([("allow", list(allow))]))),
+        (
+            "default_attributes",
+            Value::Array(array([("attributes", Value::Array(default_attributes))])),
+        ),
+    ]))
+    .unwrap();
+    environment
+        .add_extension(share(CommonMarkCoreExtension))
+        .unwrap();
+    extensions(&environment).unwrap();
+
+    if let Some(listener) = listener {
+        environment
+            .add_event_listener(DOCUMENT_PARSED_EVENT, listener, -10)
+            .unwrap();
+    }
+
+    convert(&MarkdownConverter::new(environment), markdown)
+        .trim_end()
+        .to_owned()
+}
+
+#[rstest]
+#[case::attributes_first(attributes_first)]
+#[case::default_attributes_first(default_attributes_first)]
+fn testAttributesFromMarkdownWinOverDefaults(#[case] extensions: ExtensionOrder) {
+    let markdown = "# Title {#mine}\n\n{#above .mine}\n## Subtitle\n\n![](hero.jpg){.hero loading=eager}\n\n[link](/url){target=_self}";
+
+    let expected_html = r#"<h1 id="mine" class="heading">Title</h1>
+<h2 class="mine heading" id="above">Subtitle</h2>
+<p><img class="hero img" loading="eager" decoding="async" src="hero.jpg" alt="" /></p>
+<p><a target="_self" href="/url">link</a></p>"#;
+
+    let defaults = array([
+        (
+            HEADING,
+            Value::Array(array([
+                ("class", Value::from("heading")),
+                ("id", Value::from("default")),
+            ])),
+        ),
+        (
+            IMAGE,
+            Value::Array(array([
+                ("class", Value::from("img")),
+                ("decoding", Value::from("async")),
+                ("loading", Value::from("lazy")),
+            ])),
+        ),
+        (
+            LINK,
+            Value::Array(array([(
+                "target",
+                Callback::closure(|_| Ok(Value::from("_blank"))).into_value(),
+            )])),
+        ),
+    ]);
+
+    assert_eq!(
+        convert_with_extensions(extensions, markdown, defaults, &[], None),
+        expected_html
+    );
+}
+
+#[rstest]
+#[case::attributes_first(attributes_first)]
+#[case::default_attributes_first(default_attributes_first)]
+fn testAllowListAppliesToMarkdownButNotToDefaults(#[case] extensions: ExtensionOrder) {
+    let defaults = array([(
+        LINK,
+        Value::Array(array([("rel", Value::from("nofollow"))])),
+    )]);
+
+    assert_eq!(
+        convert_with_extensions(
+            extensions,
+            "[link](/url){.mine rel=author}",
+            defaults,
+            &["class"],
+            None
+        ),
+        "<p><a class=\"mine\" rel=\"nofollow\" href=\"/url\">link</a></p>"
+    );
+}
+
+/// Attribute lists are nodes of their own until the Attributes extension has processed them.
+#[rstest]
+#[case::attributes_first(attributes_first)]
+#[case::default_attributes_first(default_attributes_first)]
+fn testCallbacksSeeAttributesFromMarkdownButNoAttributeNodes(#[case] extensions: ExtensionOrder) {
+    let class = Callback::closure(|node| {
+        let after_heading = node.previous().is_some_and(|node| node.is::<Heading>());
+        Ok(if after_heading {
+            Value::from("lead")
+        } else {
+            Value::Null
+        })
+    });
+    let title = Callback::closure(|node| {
+        let Value::String(class) = node.data().get("attributes/class")? else {
+            panic!("the class is not a string");
+        };
+        Ok(Value::from(format!("has {}", class.to_string_lossy())))
+    });
+    let defaults = array([(
+        PARAGRAPH,
+        Value::Array(array([
+            ("class", class.into_value()),
+            ("title", title.into_value()),
+        ])),
+    )]);
+
+    assert_eq!(
+        convert_with_extensions(extensions, "# Title\n\n{.intro}\nText", defaults, &[], None),
+        "<h1>Title</h1>\n<p class=\"intro lead\" title=\"has intro\">Text</p>"
+    );
+}
+
+#[rstest]
+#[case::attributes_first(attributes_first)]
+#[case::default_attributes_first(default_attributes_first)]
+fn testListenerWithLowerPriorityCanEnforceAttributes(#[case] extensions: ExtensionOrder) {
+    let listener: Listener = share(|event: &mut dyn EventInterface| {
+        if let Some(event) = event.downcast_mut::<DocumentParsedEvent>() {
+            for node in event.get_document().iterator(0) {
+                if node.is_instance_of(LINK) {
+                    node.data_mut()
+                        .set("attributes/rel", Value::from("nofollow"))?;
+                }
+            }
+        }
+        Ok(())
+    });
+    let defaults = array([(LINK, Value::Array(array([("rel", Value::from("help"))])))]);
+
+    assert_eq!(
+        convert_with_extensions(
+            extensions,
+            "[link](/url){rel=author}",
+            defaults,
+            &[],
+            Some(listener)
+        ),
+        "<p><a rel=\"nofollow\" href=\"/url\">link</a></p>"
+    );
+}
+
+#[rstest]
+#[case::top("[]", "# Foo\n\n[link](/url)")]
+#[case::before_headings(r#"{"position": "before-headings"}"#, "# Foo\n\n[link](/url)")]
+#[case::placeholder(
+    r#"{"position": "placeholder", "placeholder": "[TOC]"}"#,
+    "[TOC]\n\n# Foo\n\n[link](/url)"
+)]
+fn testNodesAddedByOtherExtensions(#[case] table_of_contents: &str, #[case] markdown: &str) {
+    let slug = Callback::closure(|node| {
+        let permalink = node.downcast::<HeadingPermalink>().unwrap();
+        Ok(Value::from(permalink.get_slug()))
+    });
+    let defaults = array([
+        (
+            TABLE_OF_CONTENTS,
+            Value::Array(array([
+                ("id", Value::from("toc")),
+                ("class", Value::from("nav")),
+            ])),
+        ),
+        (
+            HEADING_PERMALINK,
+            Value::Array(array([("data-slug", slug.into_value())])),
+        ),
+        (LINK, Value::Array(array([("target", Value::from("_top"))]))),
+    ]);
+    let environment = Environment::new(&array([
+        ("table_of_contents", json(table_of_contents)),
+        (
+            "heading_permalink",
+            json(r##"{"symbol": "#", "title": ""}"##),
+        ),
+        (
+            "default_attributes",
+            Value::Array(array([("attributes", Value::Array(defaults))])),
+        ),
+    ]))
+    .unwrap();
+    environment
+        .add_extension(share(CommonMarkCoreExtension))
+        .unwrap();
+    environment
+        .add_extension(share(DefaultAttributesExtension))
+        .unwrap();
+    environment
+        .add_extension(share(HeadingPermalinkExtension))
+        .unwrap();
+    environment
+        .add_extension(share(TableOfContentsExtension))
+        .unwrap();
+
+    let expected_html = r##"<ul class="table-of-contents nav" id="toc">
+<li><a href="#content-foo">Foo</a></li>
+</ul>
+<h1><a data-slug="foo" id="content-foo" href="#content-foo" class="heading-permalink" aria-hidden="true" tabindex="-1" title="">#</a>Foo</h1>
+<p><a target="_top" href="/url">link</a></p>"##;
+
+    assert_eq!(
+        convert(&MarkdownConverter::new(environment), markdown).trim_end(),
+        expected_html
+    );
+}
+
+#[test]
+fn testNodeAddedBeforeTheDefaultsGetsThemOnlyOnce() {
+    let environment = Environment::new(&array([
+        ("heading_permalink", json(r#"{"insert": "none"}"#)),
+        (
+            "default_attributes",
+            Value::Array(array([(
+                "attributes",
+                Value::Array(array([(
+                    HEADING_PERMALINK,
+                    Value::Array(array([("class", Value::from("nav"))])),
+                )])),
+            )])),
+        ),
+    ]))
+    .unwrap();
+    environment
+        .add_extension(share(CommonMarkCoreExtension))
+        .unwrap();
+    environment
+        .add_extension(share(DefaultAttributesExtension))
+        .unwrap();
+    environment
+        .add_extension(share(HeadingPermalinkExtension))
+        .unwrap();
+
+    let permalink = HeadingPermalink::node("foo");
+    let added = permalink.clone();
+    environment
+        .add_event_listener(
+            DOCUMENT_PARSED_EVENT,
+            share(move |event: &mut dyn EventInterface| {
+                if let Some(event) = event.downcast_mut::<DocumentParsedEvent>() {
+                    let heading = event.get_document().first_child().unwrap();
+                    heading.append_child(&added)?;
+                }
+                Ok(())
+            }),
+            0,
+        )
+        .unwrap();
+
+    MarkdownConverter::new(environment)
+        .convert("# Foo")
+        .unwrap();
+
+    assert_eq!(
+        permalink.data().get("attributes/class").unwrap(),
+        Value::from("nav")
+    );
 }
 
 /// Every value form, in both callable-handling modes.

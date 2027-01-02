@@ -4,6 +4,7 @@
 //! Upstream: league/commonmark tests/unit/Renderer/FakeChildNodeRenderer.php
 
 use std::cell::Cell;
+use std::fmt;
 
 use php2rs_league_commonmark::config::{ReadOnlyConfiguration, reader};
 use php2rs_league_commonmark::environment::{Aware, Environment, ExtensionInterface};
@@ -83,6 +84,31 @@ impl NodeRendererInterface for StubRenderer {
     ) -> Result<Option<Html>> {
         self.calls.set(self.calls.get() + 1);
         Ok(self.result.map(Html::from))
+    }
+}
+
+/// A renderer stub whose `render()` calls a function
+/// (`willReturnCallback()`).
+pub struct CallbackRenderer<F>(pub F);
+
+impl<F> fmt::Debug for CallbackRenderer<F> {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("CallbackRenderer")
+    }
+}
+
+impl<F> Aware for CallbackRenderer<F> {}
+
+impl<F> NodeRendererInterface for CallbackRenderer<F>
+where
+    F: Fn(&Node, &dyn ChildNodeRendererInterface) -> Result<Option<Html>>,
+{
+    fn render(
+        &self,
+        node: &Node,
+        child_renderer: &dyn ChildNodeRendererInterface,
+    ) -> Result<Option<Html>> {
+        (self.0)(node, child_renderer)
     }
 }
 

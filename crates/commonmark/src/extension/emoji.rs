@@ -159,7 +159,7 @@ impl NodeValue for Emoji {
 }
 
 /// `EmojiParser::PARTIAL_SHORTCODE`.
-const PARTIAL_SHORTCODE: &str = "[A-Za-z0-9_+-]++";
+pub const PARTIAL_SHORTCODE: &str = "[A-Za-z0-9_+-]++";
 
 /// `EmojiParser::WORD_CHARACTER`.
 ///

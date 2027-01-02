@@ -1,6 +1,6 @@
 //! Upstream: league/commonmark tests/unit/Environment/EnvironmentTest.php
 
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::ops::Deref;
 use std::ptr;
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -756,6 +756,52 @@ fn testDispatchDelegatesToProvidedDispatcher() {
     environment.dispatch(&mut FakeEvent::default()).unwrap();
 
     assert_eq!(*dispatchers_called.borrow(), ["external"]);
+}
+
+#[test]
+fn testNestedEventDispatchingDoesNotSkipListeners() {
+    let environment = environment();
+    let received = share(RefCell::new(Vec::new()));
+    let outer = Cell::new(true);
+
+    let weak = EnvironmentRef::downgrade(&environment);
+    environment
+        .add_event_listener(
+            FAKE_EVENT,
+            share(move |_: &mut dyn EventInterface| {
+                if outer.replace(false) {
+                    weak.upgrade()
+                        .unwrap()
+                        .dispatch(&mut FakeEvent::default())?;
+                }
+                Ok(())
+            }),
+            10,
+        )
+        .unwrap();
+
+    let events = received.clone();
+    environment
+        .add_event_listener(
+            FAKE_EVENT,
+            share(move |event: &mut dyn EventInterface| {
+                events
+                    .borrow_mut()
+                    .push(ptr::from_mut(event).cast::<()>().addr());
+                Ok(())
+            }),
+            0,
+        )
+        .unwrap();
+
+    let mut outer_event = FakeEvent::default();
+    let outer_address = ptr::from_mut(&mut outer_event).addr();
+    environment.dispatch(&mut outer_event).unwrap();
+
+    let received = received.borrow();
+    assert_eq!(received.len(), 2);
+    assert_ne!(received[0], outer_address);
+    assert_eq!(received[1], outer_address);
 }
 
 /// `$normalizer->normalize($text)` on the environment's normalizer object.

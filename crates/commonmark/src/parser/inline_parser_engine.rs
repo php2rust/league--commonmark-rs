@@ -21,7 +21,8 @@ use crate::util::preg;
 pub struct InlineParserEngine {
     environment: EnvironmentRef,
     reference_map: SharedReferenceMap,
-    /// Each parser, its regex, and whether the regex is multibyte.
+    /// Each parser, its regex, and whether the regex always needs the
+    /// modifier `u`.
     parsers: Vec<(SharedInlineParser, String, bool)>,
     slot_count: i64,
 }
@@ -36,7 +37,9 @@ impl InlineParserEngine {
         let mut parsers = Vec::new();
         for parser in environment.get_inline_parsers()? {
             let regex = parser.get_match_definition().get_regex();
-            let multibyte = regex.len() != regex.chars().count();
+            // The regex port knows `\p` only with the modifier `u`. Without it
+            // the contents are ASCII, where the modifier changes no match
+            let multibyte = !regex.is_ascii() || regex.contains("\\p") || regex.contains("\\P");
             parsers.push((parser, regex, multibyte));
         }
         let slot_count = i64::try_from(parsers.len() * 2).unwrap_or(i64::MAX).max(1);

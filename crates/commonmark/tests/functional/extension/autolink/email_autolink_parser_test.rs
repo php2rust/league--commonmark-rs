@@ -7,7 +7,7 @@ use php2rs_league_commonmark::extension::autolink::AutolinkExtension;
 use php2rs_league_commonmark::extension::common_mark::CommonMarkCoreExtension;
 use php2rs_league_commonmark::share;
 
-use crate::support::{convert, trim};
+use crate::support::{convert, json_array, trim};
 
 /// The short rows of `dataProviderForEmailAutolinks()`.
 const SHORT_ROWS: &[(&str, &str)] = &[
@@ -277,6 +277,119 @@ const SHORT_ROWS: &[(&str, &str)] = &[
         "[email **me@mydomain.com**](mailto:me@mydomain.com)",
         "<p><a href=\"mailto:me@mydomain.com\">email <strong>me@mydomain.com</strong></a></p>",
     ),
+    (
+        "_foo@example.com_",
+        "<p><em><a href=\"mailto:foo@example.com\">foo@example.com</a></em></p>",
+    ),
+    (
+        "__foo@example.com__",
+        "<p><strong><a href=\"mailto:foo@example.com\">foo@example.com</a></strong></p>",
+    ),
+    (
+        "Mail _foo@example.com_, or _call us_.",
+        "<p>Mail <em><a href=\"mailto:foo@example.com\">foo@example.com</a></em>, or <em>call us</em>.</p>",
+    ),
+    (
+        "*_foo@example.com_*",
+        "<p><em><em><a href=\"mailto:foo@example.com\">foo@example.com</a></em></em></p>",
+    ),
+    (
+        "_or *write* to foo@example.com_",
+        "<p><em>or <em>write</em> to <a href=\"mailto:foo@example.com\">foo@example.com</a></em></p>",
+    ),
+    (
+        "_foo@example.com_ and _bar@example.com_",
+        "<p><em><a href=\"mailto:foo@example.com\">foo@example.com</a></em> and <em><a href=\"mailto:bar@example.com\">bar@example.com</a></em></p>",
+    ),
+    (
+        "_mailto:foo@example.com_",
+        "<p><em><a href=\"mailto:foo@example.com\">mailto:foo@example.com</a></em></p>",
+    ),
+    (
+        "_xmpp:foo@example.com_",
+        "<p><em><a href=\"xmpp:foo@example.com\">xmpp:foo@example.com</a></em></p>",
+    ),
+    (
+        "_+foo--bar@example.com_",
+        "<p><em><a href=\"mailto:+foo--bar@example.com\">+foo--bar@example.com</a></em></p>",
+    ),
+    (
+        "_Contact _me_ at foo@example.com_",
+        "<p><em>Contact <em>me</em> at <a href=\"mailto:foo@example.com\">foo@example.com</a></em></p>",
+    ),
+    (
+        "_a _b x@y.co_ z@w.co_",
+        "<p><em>a <em>b <a href=\"mailto:x@y.co\">x@y.co</a></em> <a href=\"mailto:z@w.co\">z@w.co</a></em></p>",
+    ),
+    (
+        "_a (__)foo@example.com_",
+        "<p><em>a (__)<a href=\"mailto:foo@example.com\">foo@example.com</a></em></p>",
+    ),
+    (
+        "*a _b* foo@example.com_",
+        "<p><em>a _b</em> foo@example.com_</p>",
+    ),
+    (
+        "**Ask _Bob** at foo@example.com_",
+        "<p><strong>Ask _Bob</strong> at foo@example.com_</p>",
+    ),
+    (
+        "_[foo@example.com_](x)",
+        "<p>_<a href=\"x\">foo@example.com_</a></p>",
+    ),
+    (
+        "a foo@example.com_ b@c.de_ d",
+        "<p>a foo@example.com_ b@c.de_ d</p>",
+    ),
+    (
+        "_see_ foo@example.com_",
+        "<p><em>see</em> foo@example.com_</p>",
+    ),
+    (
+        "_foo@example.com",
+        "<p><a href=\"mailto:_foo@example.com\">_foo@example.com</a></p>",
+    ),
+    ("é_foo@example.com_", "<p>é_foo@example.com_</p>"),
+    ("_ foo@example.com_", "<p>_ foo@example.com_</p>"),
+    ("_foo@example.com_é", "<p>_foo@example.com_é</p>"),
+    ("_react@18.3_", "<p><em>react@18.3</em></p>"),
+    (
+        "(_)foo@example.com_",
+        "<p>(<em>)<a href=\"mailto:foo@example.com\">foo@example.com</a></em></p>",
+    ),
+    (
+        "(___)foo@example.com___",
+        "<p>(<em><strong>)<a href=\"mailto:foo@example.com\">foo@example.com</a></strong></em></p>",
+    ),
+    ("(_)foo@example.com__", "<p>(_)foo@example.com__</p>"),
+    ("(__)foo@example.com_", "<p>(__)foo@example.com_</p>"),
+    ("_foo_@example.com_", "<p><em>foo</em>@example.com_</p>"),
+    ("_foo@example.com_-x_", "<p><em>foo@example.com</em>-x_</p>"),
+    ("_-_foo@example.com_", "<p>_-<em>foo@example.com</em></p>"),
+    (
+        "_.a@b.co_+c@d.co",
+        "<p><em>.a@b.co</em><a href=\"mailto:+c@d.co\">+c@d.co</a></p>",
+    ),
+    (
+        "_https://example.com/हिन्दी foo@example.com_",
+        "<p><em><a href=\"https://example.com/हिन्दी\">https://example.com/हिन्दी</a> <a href=\"mailto:foo@example.com\">foo@example.com</a></em></p>",
+    ),
+    (
+        "_Mail \\_foo@example.com_",
+        "<p><em>Mail _foo@example.com</em></p>",
+    ),
+    (
+        "_Mail &#95;foo@example.com_",
+        "<p><em>Mail _foo@example.com</em></p>",
+    ),
+    (
+        "_josé_maria@example.com_",
+        "<p><em>josé_maria@example.com</em></p>",
+    ),
+    (
+        "_xmpp:foo@example.com_/x_",
+        "<p><em><a href=\"xmpp:foo@example.com_/x\">xmpp:foo@example.com_/x</a></em></p>",
+    ),
 ];
 
 /// `dataProviderForEmailAutolinks()`.
@@ -323,13 +436,25 @@ fn data_provider_for_email_autolinks() -> Vec<(String, String)> {
         format!("xmpp:{address}/txt"),
         format!("<p><a href=\"xmpp:{address}/txt\">xmpp:{address}/txt</a></p>"),
     ));
+
+    // Only the end of the whole domain counts, not the end of a regex match
+    let long_domain = format!("b{}_.d", ".c".repeat(64));
+    data.push((
+        format!("_a@{long_domain}"),
+        format!("<p>{}</p>", link(&format!("_a@{long_domain}"))),
+    ));
+    // The opening underscore isn't matched separately if the domain is too long for a single regex match
+    data.push((
+        format!("_a _foo@{domain}_"),
+        format!("<p>_a <em>foo@{domain}</em></p>"),
+    ));
     data
 }
 
 /// The data provider has every row.
 #[test]
 fn data_provider_has_every_row() {
-    assert_eq!(data_provider_for_email_autolinks().len(), 97);
+    assert_eq!(data_provider_for_email_autolinks().len(), 134);
 }
 
 #[test]
@@ -345,4 +470,20 @@ fn testEmailAutolinks() {
 
         assert_eq!(trim(&convert(&converter, &input)), expected, "{input}");
     }
+}
+
+#[test]
+fn testUnderscoresPastTheDelimiterLimitDoNotCloseEmphasis() {
+    let environment = Environment::new(&json_array(r#"{"max_delimiters_per_line": 1}"#)).unwrap();
+    environment
+        .add_extension(share(CommonMarkCoreExtension))
+        .unwrap();
+    environment.add_extension(share(AutolinkExtension)).unwrap();
+
+    let converter = MarkdownConverter::new(environment);
+
+    assert_eq!(
+        trim(&convert(&converter, "_a foo@example.com_")),
+        "<p>_a foo@example.com_</p>"
+    );
 }

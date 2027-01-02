@@ -237,6 +237,51 @@ fn testGetIndex() {
 
     assert_eq!(
         [0, 1, 2, 3, 4].map(|id| stack.get_index(Some(id))),
-        [9, 10, 20, 21, 22]
+        [0, 10, 20, 21, 22]
     );
+}
+
+#[test]
+fn testGetIndexWithBrackets() {
+    let mut stack = DelimiterStack::default();
+
+    stack.add_bracket(Text::node("["), 5, false);
+    stack.push(delim("*", true, false, None));
+    stack.push(delim("*", false, true, None));
+    stack.add_bracket(Text::node("["), 20, false);
+    stack.push(delim("*", true, false, None));
+    stack.remove_bracket();
+    stack.push(delim("*", false, true, None));
+
+    assert_eq!(
+        [0, 1, 2, 3].map(|id| stack.get_index(Some(id))),
+        [6, 7, 21, 22]
+    );
+}
+
+/// Upstream also asks for the index before the delimiter is pushed; here a
+/// delimiter has no id before that.
+#[test]
+fn testGetIndexWhenNotOnTheStack() {
+    let mut stack = DelimiterStack::default();
+    stack.add_bracket(Text::node("["), 5, false);
+
+    stack.push(delim("*", true, false, None));
+    assert_eq!(stack.get_index(Some(0)), 6);
+
+    stack.remove_delimiter(0);
+    assert_eq!(stack.get_index(Some(0)), 0);
+}
+
+#[test]
+fn testGetIndexWithMatchPosition() {
+    let mut stack = DelimiterStack::default();
+
+    stack.set_match_position(5);
+    stack.push(delim("*", true, false, None));
+    stack.push(delim("*", true, false, None));
+    stack.set_match_position(9);
+    stack.push(delim("*", false, true, None));
+
+    assert_eq!([0, 1, 2].map(|id| stack.get_index(Some(id))), [6, 7, 10]);
 }

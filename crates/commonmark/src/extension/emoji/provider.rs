@@ -34,7 +34,7 @@ pub trait EmojiProviderInterface: fmt::Debug {
 
 /// `CallbackEmojiProvider`.
 pub struct CallbackEmojiProvider {
-    callback: Box<dyn Fn(&str) -> Result<Option<Node>>>,
+    callback: Box<EmojiCallableFn>,
 }
 
 impl fmt::Debug for CallbackEmojiProvider {
@@ -46,7 +46,7 @@ impl fmt::Debug for CallbackEmojiProvider {
 
 impl CallbackEmojiProvider {
     /// `new CallbackEmojiProvider($callback)`.
-    pub fn new(callback: impl Fn(&str) -> Result<Option<Node>> + 'static) -> Self {
+    pub fn new(callback: impl Fn(&str) -> Result<Option<Node>> + Send + Sync + 'static) -> Self {
         Self {
             callback: Box::new(callback),
         }
@@ -74,13 +74,15 @@ fn check_emoji(emoji: Option<Node>) -> Result<Option<Node>> {
 }
 
 /// GitHub's shortcodes and their emoji.
-static GITHUB: LazyLock<HashMap<&str, &str>> = LazyLock::new(|| {
+static GITHUB: LazyLock<HashMap<&str, &str>> = LazyLock::new(|| github_emoji().collect());
+
+/// The rows of `Resources/github.php`, in its order.
+fn github_emoji() -> impl Iterator<Item = (&'static str, &'static str)> {
     include_str!("github.tsv")
         .lines()
         .filter(|line| !line.starts_with('#'))
         .filter_map(|line| line.split_once('\t'))
-        .collect()
-});
+}
 
 /// `GitHubEmojiProvider`: provides all of the Unicode emoji that GitHub has
 /// shortcodes for.
@@ -89,6 +91,14 @@ static GITHUB: LazyLock<HashMap<&str, &str>> = LazyLock::new(|| {
 /// images hosted by GitHub.
 #[derive(Debug, Default, Clone, Copy)]
 pub struct GitHubEmojiProvider;
+
+impl GitHubEmojiProvider {
+    /// The shortcodes this provider knows, in the order of upstream's
+    /// `Resources/github.php`.
+    pub fn shortcodes() -> impl Iterator<Item = &'static str> {
+        github_emoji().map(|(shortcode, _)| shortcode)
+    }
+}
 
 impl EmojiProviderInterface for GitHubEmojiProvider {
     fn get_emoji(&self, shortcode: &str) -> Result<Option<Node>> {

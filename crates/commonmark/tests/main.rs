@@ -38,6 +38,7 @@ mod functional {
         }
         mod autolink {
             mod autolink_xml_test;
+            mod email_autolink_before_underscores_test;
             mod email_autolink_parser_test;
             mod url_autolink_parser_test;
         }
@@ -57,6 +58,11 @@ mod functional {
         }
         mod disallowed_raw_html {
             mod disallowed_raw_html_extension_test;
+        }
+        mod emoji {
+            mod emoji_extension_test;
+            mod emoji_with_other_extensions_test;
+            mod emoji_xml_test;
         }
         mod embed {
             mod bridge {
@@ -120,6 +126,7 @@ mod functional {
     mod spec_test;
     mod delimiter {
         mod delimiter_processing_test;
+        mod delimiter_without_index_test;
     }
 }
 
@@ -158,6 +165,16 @@ mod unit {
             mod embed_test;
             mod fake_adapter;
             mod limiting_adapter_test;
+        }
+        mod emoji {
+            mod emoji_renderer_test;
+            mod node {
+                mod emoji_test;
+            }
+            mod provider {
+                mod callback_emoji_provider_test;
+                mod git_hub_emoji_provider_test;
+            }
         }
         mod external_link {
             mod external_link_processor_test;

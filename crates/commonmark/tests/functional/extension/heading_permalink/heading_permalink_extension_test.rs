@@ -1,5 +1,6 @@
 //! Upstream: league/commonmark tests/functional/Extension/HeadingPermalink/HeadingPermalinkExtensionTest.php
 
+use php2rs_compatibility_tools::value::{PhpArray, Value};
 use php2rs_league_commonmark::converter::MarkdownConverter;
 use php2rs_league_commonmark::environment::{Environment, EnvironmentRef};
 use php2rs_league_commonmark::extension::attributes::AttributesExtension;
@@ -7,9 +8,11 @@ use php2rs_league_commonmark::extension::common_mark::CommonMarkCoreExtension;
 use php2rs_league_commonmark::extension::heading_permalink::{
     DEFAULT_SYMBOL, HeadingPermalinkExtension,
 };
+use php2rs_league_commonmark::normalizer::{NormalizerObject, TextNormalizerInterface};
 use php2rs_league_commonmark::parser::markdown_parser::MarkdownParser;
 use php2rs_league_commonmark::renderer::DocumentRendererInterface;
 use php2rs_league_commonmark::share;
+use php2rs_league_commonmark::util::preg;
 use php2rs_league_commonmark::xml::XmlRenderer;
 use rstest::rstest;
 
@@ -57,6 +60,14 @@ fn testHeadingPermalinksWithDefaultOptions() {
         (
             "Test\n----",
             format!("<h2>{}Test</h2>", anchor("content-test", DEFAULT_SYMBOL)),
+        ),
+        // Lines are joined without a dash, as on GitHub
+        (
+            "Hello\nWorld!\n----",
+            format!(
+                "<h2>{}Hello\nWorld!</h2>",
+                anchor("content-helloworld", DEFAULT_SYMBOL)
+            ),
         ),
         (
             "# Hello World!\n\n# Hello World!",
@@ -317,4 +328,85 @@ fn testHeadingPermalinksWithAttributesExtension(
     let converter = MarkdownConverter::new(environment);
 
     assert_eq!(trim(&convert(&converter, input)), expected);
+}
+
+/// The anonymous normalizer of the test: `section-` and the text in lower
+/// case.
+#[derive(Debug)]
+struct SectionNormalizer;
+
+impl TextNormalizerInterface for SectionNormalizer {
+    fn normalize(&mut self, text: &str, _context: &PhpArray) -> String {
+        format!("section-{}", text.to_ascii_lowercase())
+    }
+
+    fn class(&self) -> &'static str {
+        "TextNormalizerInterface@anonymous"
+    }
+}
+
+/// Upstream's last row, a normalizer that reads the heading before the one it
+/// makes a slug for, needs the entry `node` of the context (see number 6 of
+/// `docs/differences.md`).
+#[rstest]
+#[case::custom_id_first("# Foo {#bar}\n\n# Bar", &["bar", "bar-1"], "", true, false)]
+#[case::custom_id_last("# Bar\n\n# Foo {#bar}", &["bar-1", "bar"], "", true, false)]
+#[case::with_a_prefix("# Foo {#bar}\n\n# Bar", &["content-bar", "content-bar-1"], "content", true, false)]
+#[case::numeric_custom_id("# Foo {#123}\n\n# 123", &["123", "123-1"], "", true, false)]
+#[case::slugs_that_do_not_collide_are_unchanged("# Foo {#bar}\n\n# Bar\n\n# Bar", &["bar", "bar-2", "bar-1"], "", true, false)]
+#[case::custom_id_matching_a_suffixed_slug("# Foo {#bar-1}\n\n# Bar\n\n# Bar\n\n# Bar", &["bar-1", "bar", "bar-1-1", "bar-2"], "", true, false)]
+#[case::next_suffix_is_also_a_custom_id("# A {#bar}\n\n# B {#bar-1}\n\n# Bar", &["bar", "bar-1", "bar-2"], "", true, false)]
+#[case::custom_id_matching_its_own_slug("# Bar {#bar}\n\n# Bar", &["bar", "bar-1"], "", true, false)]
+#[case::text_of_a_heading_with_a_custom_id_still_counts("# Bar {#foo}\n\n# Bar", &["foo", "bar-1"], "", true, false)]
+#[case::identical_custom_ids_are_kept("# A {#bar}\n\n# B {#bar}\n\n# Bar", &["bar", "bar", "bar-1"], "", true, false)]
+#[case::unique_slugs_disabled("# Foo {#bar}\n\n# Bar\n\n# Bar", &["bar", "bar", "bar"], "", false, false)]
+#[case::unique_slugs_disabled_with_a_custom_normalizer("# Foo {#section-bar}\n\n# Bar", &["section-bar", "section-bar"], "", false, true)]
+fn testCustomIdsMatchingGeneratedSlugs(
+    #[case] input: &str,
+    #[case] expected_ids: &[&str],
+    #[case] prefix: &str,
+    #[case] unique: bool,
+    #[case] custom_normalizer: bool,
+) {
+    let mut config = json_array(&format!(
+        r#"{{"heading_permalink": {{"id_prefix": "{prefix}", "fragment_prefix": "{prefix}", "apply_id_to_heading": true}}}}"#
+    ));
+    let mut slug_normalizer = PhpArray::new();
+    if !unique {
+        slug_normalizer.insert("unique", Value::Bool(false));
+    }
+    if custom_normalizer {
+        slug_normalizer.insert(
+            "instance",
+            Value::new_object(NormalizerObject::new(SectionNormalizer)),
+        );
+    }
+    config.insert("slug_normalizer", Value::Array(slug_normalizer));
+
+    let environment = Environment::new(&config).unwrap();
+    environment
+        .add_extension(share(CommonMarkCoreExtension))
+        .unwrap();
+    environment
+        .add_extension(share(AttributesExtension))
+        .unwrap();
+    environment
+        .add_extension(share(HeadingPermalinkExtension))
+        .unwrap();
+
+    let html = convert(&MarkdownConverter::new(environment), input);
+
+    let mut ids = Vec::new();
+    let mut fragments = Vec::new();
+    for line in html.lines() {
+        if let Some(matches) =
+            preg::captures(r##"/<h\d id="([^"]*)"><a href="#([^"]*)"/"##, line).unwrap()
+        {
+            ids.push(matches[1].clone().unwrap());
+            fragments.push(matches[2].clone().unwrap());
+        }
+    }
+
+    assert_eq!(ids, expected_ids);
+    assert_eq!(fragments, expected_ids);
 }

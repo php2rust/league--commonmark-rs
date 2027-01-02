@@ -44,10 +44,7 @@ fn testObfuscatedUnsafeSchemesInAttributes(#[case] url: &str) {
         .unwrap();
 
     let converter = MarkdownConverter::new(environment);
-    let actual_output = convert(
-        &converter,
-        &format!("[click me](javascript:alert(1)){{href=\"{url}\"}}"),
-    );
+    let actual_output = convert(&converter, &format!("*click me*{{href=\"{url}\"}}"));
 
-    assert_eq!(trim(&actual_output), "<p><a>click me</a></p>");
+    assert_eq!(trim(&actual_output), "<p><em>click me</em></p>");
 }

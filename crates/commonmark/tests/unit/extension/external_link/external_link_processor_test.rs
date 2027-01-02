@@ -65,6 +65,36 @@ fn testUrlsWithoutTwoSlashesInMarkdown() {
 }
 
 #[test]
+fn testInternalHostsMatchIpv6Hosts() {
+    let input = "[a](http://[::1]/x) [b](http://[2001:db8::1]/x) [c](http://[::2]/x)";
+
+    let expected = "<p><a href=\"http://[::1]/x\">a</a> <a href=\"http://[2001:db8::1]/x\">b</a> <a rel=\"noopener noreferrer\" href=\"http://[::2]/x\">c</a></p>";
+
+    assert_eq!(
+        parse(
+            input,
+            r#"{"external_link": {"internal_hosts": ["[::1]", "[2001:db8::1]"]}}"#
+        ),
+        expected
+    );
+}
+
+#[test]
+fn testInternalHostsMatchNonAsciiHostsAsWritten() {
+    let input = "[a](https://münchen.example) <https://MÜNCHEN.example> [c](https://www.köln.example) [d](https://munchen.example)";
+
+    let expected = "<p><a href=\"https://m%C3%BCnchen.example\">a</a> <a href=\"https://M%C3%9CNCHEN.example\">https://MÜNCHEN.example</a> <a href=\"https://www.k%C3%B6ln.example\">c</a> <a rel=\"noopener noreferrer\" href=\"https://munchen.example\">d</a></p>";
+
+    assert_eq!(
+        parse(
+            input,
+            r#"{"external_link": {"internal_hosts": ["münchen.example", "www.köln.example"]}}"#
+        ),
+        expected
+    );
+}
+
+#[test]
 fn testInternalHostsIgnoreLetterCase() {
     let input = "[a](https://Example.com) [b](https://WWW.EXAMPLE.ORG) [c](https://Other.example)";
 
@@ -125,6 +155,27 @@ const DATA_PROVIDER_FOR_TEST_DETECTS_HOST_LIKE_A_BROWSER: &[(&str, Option<bool>)
     ("?q=evil.example", None),
     ("#evil.example", None),
     ("https://", None),
+    ("https://mysite.com./page", Some(false)),
+    ("https://evil.example./page", Some(true)),
+    ("https://evil.example:000443/", Some(true)),
+    ("https://evil.example:000443", Some(true)),
+    ("//evil.example:000443?q", Some(true)),
+    ("https://[::1]:000443/", Some(true)),
+    ("https://mysite.com:000443/", Some(false)),
+    ("https://mysite.com:000443@evil.example/", Some(true)),
+    ("https://evil.example:000443#@mysite.com", Some(true)),
+    ("https://evil.example/foo:70000/bar", Some(true)),
+    ("//evil.example/foo:70000", Some(true)),
+    ("https://mysite.com/foo:70000", Some(false)),
+    ("tel:112", None),
+    ("TEL:112", None),
+    ("sms:12345", None),
+    ("tel:+15551234567", None),
+    ("foo://evil.example:80/", Some(true)),
+    ("foo://mysite.com:80/", Some(false)),
+    ("evil.example:8080", None),
+    ("mysite.com:8080/page", None),
+    ("localhost:8080", None),
 ];
 
 #[test]
@@ -198,6 +249,36 @@ fn testHostMatches() {
             "m%C3%BCnchen.example",
             r#""/(^|\\.)m%C3%BCnchen\\.example$/""#,
             true,
+        ),
+        ("colinodell.com.", r##""colinodell.com""##, true),
+        ("colinodell.com", r##""colinodell.com.""##, true),
+        (
+            "www.colinodell.com.",
+            r##""/(^|\\.)colinodell\\.com$/""##,
+            true,
+        ),
+        ("colinodell.com%2E", r##""colinodell.com""##, true),
+        ("m%C3%BCnchen.example.", r##""münchen.example""##, true),
+        (
+            "colinodell.com.evil.example.",
+            r##""colinodell.com""##,
+            false,
+        ),
+        ("m%C3%BCnchen.example", r##""münchen.example""##, true),
+        ("M%C3%9CNCHEN.example", r##""münchen.example""##, true),
+        ("münchen.example", r##""m%C3%BCnchen.example""##, true),
+        ("m%C3%BCnchen.example", r##""m%C3%BCnchen.example""##, true),
+        ("m%C3%BCnchen.example", r##""munchen.example""##, false),
+        ("www.m%C3%BCnchen.example", r##""münchen.example""##, false),
+        (
+            "%C3%A9mysite.com",
+            r##""/(?<![\\w-])mysite\\.com$/""##,
+            false,
+        ),
+        (
+            "%C3%A9mysite.com",
+            r##""/(^|[^a-z0-9-])mysite\\.com$/""##,
+            false,
         ),
         // Subdomains won't match unless using regex
         ("www.colinodell.com", r#""colinodell.com""#, false),

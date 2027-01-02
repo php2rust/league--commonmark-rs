@@ -111,6 +111,32 @@ And another which does not render the checkbox:
 }
 
 #[test]
+fn testWhitespaceInsideTaskMarkers() {
+    let environment = Environment::new(&PhpArray::new()).unwrap();
+    environment
+        .add_extension(share(CommonMarkCoreExtension))
+        .unwrap();
+    environment.add_extension(share(TaskListExtension)).unwrap();
+    let converter = MarkdownConverter::new(environment);
+
+    for space in ['\t', '\u{b}', '\u{c}'] {
+        assert_eq!(
+            convert(&converter, &format!("- [{space}] todo")),
+            "<ul>\n<li><input disabled=\"\" type=\"checkbox\"> todo</li>\n</ul>\n",
+            "{space:?}"
+        );
+    }
+
+    assert_eq!(
+        convert(
+            &converter,
+            "- [\t ] todo\n- [\t]todo\n- []  todo\n- [\u{a0}] todo"
+        ),
+        "<ul>\n<li>[\t ] todo</li>\n<li>[\t]todo</li>\n<li>[]  todo</li>\n<li>[\u{a0}] todo</li>\n</ul>\n"
+    );
+}
+
+#[test]
 fn testTaskMarkersAfterAttributesAndFootnoteDefinitions() {
     let environment = Environment::new(&PhpArray::new()).unwrap();
     environment
@@ -133,7 +159,7 @@ fn testTaskMarkersAfterAttributesAndFootnoteDefinitions() {
     );
     let html = convert(&converter, "- [^1]: note\n\n  [x] bar\n\n[^1]");
     assert!(
-        html.contains(r#"<li><input checked="" disabled="" type="checkbox"> bar</li>"#),
+        html.contains(r#"<p><input checked="" disabled="" type="checkbox"> bar</p>"#),
         "{html}"
     );
 }
