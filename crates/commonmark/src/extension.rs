@@ -9,6 +9,7 @@ pub mod default_attributes;
 pub mod description_list;
 pub mod disallowed_raw_html;
 pub mod embed;
+pub mod emoji;
 pub mod external_link;
 pub mod footnote;
 pub mod front_matter;

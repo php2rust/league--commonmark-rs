@@ -42,6 +42,8 @@ use crate::event::{
 use crate::exception::Result;
 use crate::extension::common_mark::node::block::{TYPE_BULLET, TYPE_ORDERED};
 use crate::extension::common_mark::renderer::block::ListBlockRenderer;
+use crate::renderer::string_option;
+use crate::util::preg;
 
 /// `TableOfContentsExtension`.
 #[derive(Debug, Default, Clone, Copy)]
@@ -123,9 +125,16 @@ impl ExtensionInterface for TableOfContentsExtension {
             .get("table_of_contents/position")?;
         if matches!(&position, Value::String(p) if p.as_bytes() == POSITION_PLACEHOLDER.as_bytes())
         {
+            // Lines starting with a letter are skipped at priority 249, so a
+            // placeholder like "TOC" must be checked for before that
+            let placeholder = string_option(
+                &environment.get_configuration(),
+                "table_of_contents/placeholder",
+            )?;
+            let starts_with_letter = preg::is_match(r"/^[ \t]*\pL/u", &placeholder)?;
             environment.add_block_start_parser(
                 Rc::new(TableOfContentsPlaceholderParser::block_start_parser()),
-                200,
+                if starts_with_letter { 250 } else { 200 },
             )?;
             // If a placeholder cannot be replaced with a TOC element this
             // renderer will ensure the parser won't error out

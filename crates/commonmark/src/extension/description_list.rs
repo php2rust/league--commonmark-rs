@@ -180,7 +180,7 @@ impl BlockStartParserInterface for DescriptionStartParser {
             return Ok(BlockStart::none());
         }
 
-        let start = cursor.get_position();
+        let start = cursor.get_column();
 
         cursor.advance_to_next_non_space_or_tab();
         if cursor.match_in_place(r"/\G:[ \t]+/")?.is_none() {
@@ -189,7 +189,7 @@ impl BlockStartParserInterface for DescriptionStartParser {
 
         // Relative to the containing block, whose own markers or indentation
         // come before `start`
-        let indentation = cursor.get_position() - start;
+        let indentation = cursor.get_column() - start;
         let description = |tight| shared(DescriptionContinueParser::new(tight, indentation));
 
         let terms = parser_state.get_paragraph_content();

@@ -79,6 +79,11 @@ impl ExtensionInterface for SmartPunctExtension {
         let configuration = environment.get_configuration();
         let option = |key: &str| string_option(&configuration, key);
 
+        let unpaired_quotes = ReplaceUnpairedQuotesListener::new(
+            &option("smartpunct/double_quote_opener")?,
+            &option("smartpunct/double_quote_closer")?,
+        );
+
         environment
             .add_inline_parser(Rc::new(QuoteParser), 10)?
             .add_inline_parser(Rc::new(DashParser), 0)?
@@ -94,10 +99,10 @@ impl ExtensionInterface for SmartPunctExtension {
             )))?
             .add_event_listener(
                 DOCUMENT_PARSED_EVENT,
-                Rc::new(|event| {
+                Rc::new(move |event| {
                     event
                         .downcast_mut::<DocumentParsedEvent>()
-                        .map_or(Ok(()), |event| ReplaceUnpairedQuotesListener.invoke(event))
+                        .map_or(Ok(()), |event| unpaired_quotes.invoke(event))
                 }),
                 0,
             )?
@@ -195,16 +200,18 @@ impl InlineParserInterface for QuoteParser {
         let position = cursor.get_position();
 
         let (left_flanking, right_flanking) = Self::determine_flanking(&char_before, &char_after)?;
+        // As in cmark, a quote right after `(` or `[` can open a quotation
+        // even if punctuation follows, as in `("*Foo*")`.
+        let after_bracket = matches!(char_before.as_str(), "(" | "[");
         // As in cmark, a single quote right after `]` or `)` can't open a
         // quotation, as in `[Foo](/url)'s`. Double quotes still can: they're
-        // never apostrophes, and unpaired ones would lose any custom quote
-        // characters.
+        // never apostrophes.
         let is_apostrophe = char == "'" && matches!(char_before.as_str(), "]" | ")");
-        let can_open = left_flanking && !right_flanking && !is_apostrophe;
+        let can_open = left_flanking && (!right_flanking || after_bracket) && !is_apostrophe;
         let can_close = right_flanking;
 
         // Kept so an unpaired double quote can still be turned into the
-        // right curly quote
+        // right opening or closing quote
         let node = Quote::node(char.as_str());
         node.data_mut().set("delim", Value::Bool(true))?;
         node.data_mut().set("can_close", Value::Bool(can_close))?;
@@ -278,8 +285,13 @@ impl DelimiterProcessorInterface for QuoteProcessor {
     }
 
     fn process(&self, opener: &Node, closer: &Node, _delimiter_use: i64) -> Result<()> {
-        opener.insert_after(&Quote::node(self.opener.as_str()))?;
-        closer.insert_before(&Quote::node(self.closer.as_str()))
+        let paired = |character: &str| -> Result<Node> {
+            let quote = Quote::node(character);
+            quote.data_mut().set("paired", Value::Bool(true))?;
+            Ok(quote)
+        };
+        opener.insert_after(&paired(&self.opener)?)?;
+        closer.insert_before(&paired(&self.closer)?)
     }
 
     fn is_non_wrapping(&self) -> bool {
@@ -396,30 +408,52 @@ impl InlineParserInterface for EscapedEllipsesParser {
     }
 }
 
-/// `ReplaceUnpairedQuotesListener`: identifies any lingering [`Quote`]
-/// nodes that were missing pairs and converts them into `Text` nodes.
-#[derive(Debug, Default, Clone, Copy)]
-pub struct ReplaceUnpairedQuotesListener;
+/// `ReplaceUnpairedQuotesListener`: converts all [`Quote`] nodes into `Text`
+/// nodes, giving the ones that were missing pairs their final characters.
+#[derive(Debug, Clone)]
+pub struct ReplaceUnpairedQuotesListener {
+    double_quote_opener: String,
+    double_quote_closer: String,
+}
+
+impl Default for ReplaceUnpairedQuotesListener {
+    fn default() -> Self {
+        Self::new(DOUBLE_QUOTE_OPENER, DOUBLE_QUOTE_CLOSER)
+    }
+}
 
 impl ReplaceUnpairedQuotesListener {
+    /// `new ReplaceUnpairedQuotesListener($doubleQuoteOpener,
+    /// $doubleQuoteCloser)`.
+    pub fn new(double_quote_opener: &str, double_quote_closer: &str) -> Self {
+        Self {
+            double_quote_opener: double_quote_opener.to_owned(),
+            double_quote_closer: double_quote_closer.to_owned(),
+        }
+    }
+
     /// `__invoke($event)`.
     ///
     /// # Errors
     ///
     /// When the tree cannot be changed.
-    #[expect(clippy::unused_self, reason = "PHP's __invoke() is a method")]
-    pub fn invoke(self, event: &DocumentParsedEvent) -> Result<()> {
+    pub fn invoke(&self, event: &DocumentParsedEvent) -> Result<()> {
         let query = Query::new().r#where(vec![Query::r#type(QUOTE)]);
         for quote in query.find_all(event.get_document(), None) {
             let mut literal = quote.literal().unwrap_or_default();
-            if literal == SINGLE_QUOTE {
+            // Paired quotes already have the configured characters, which can be
+            // straight quotes too
+            let paired = quote.data().get_or("paired", Value::Bool(false))?;
+            if !paired.is_truthy() && literal == SINGLE_QUOTE {
+                // Usually an apostrophe, which stays the same whatever the
+                // configured quotes are
                 SINGLE_QUOTE_CLOSER.clone_into(&mut literal);
-            } else if literal == DOUBLE_QUOTE {
+            } else if !paired.is_truthy() && literal == DOUBLE_QUOTE {
                 let can_close = quote.data().get_or("can_close", Value::Bool(false))?;
                 if can_close.is_truthy() {
-                    DOUBLE_QUOTE_CLOSER
+                    &self.double_quote_closer
                 } else {
-                    DOUBLE_QUOTE_OPENER
+                    &self.double_quote_opener
                 }
                 .clone_into(&mut literal);
             }

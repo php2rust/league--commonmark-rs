@@ -85,10 +85,14 @@ impl BlockStartParserInterface for TableOfContentsPlaceholderStartParser {
             return Ok(BlockStart::none());
         };
 
-        // The placeholder must be the only thing on the line
+        // The placeholder must be the only thing on the line. As in a paragraph,
+        // up to three spaces may come before it, and any spaces or tabs after it.
         let quoted =
             String::from_utf8_lossy(&preg_quote(placeholder.as_bytes(), Some(b'/'))).into_owned();
-        if cursor.match_in_place(&format!("/\\G{quoted}$/"))?.is_none() {
+        if cursor
+            .match_in_place(&format!("/\\G {{0,3}}{quoted}[ \\t]*+$/"))?
+            .is_none()
+        {
             return Ok(BlockStart::none());
         }
 

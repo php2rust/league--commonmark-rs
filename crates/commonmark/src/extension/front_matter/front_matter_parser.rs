@@ -44,37 +44,48 @@ impl FrontMatterParser {
     /// `findFrontMatter($content)`: the leading `---` block, including its
     /// closing `---` line, or `None` if there isn't one.
     ///
-    /// Matches exactly what `/\A---\R.*?\R---(?:\R|\z)/s` would if `\R`
-    /// excluded `\x85` (see `newline_length_at()`), without the backtrack
-    /// limit that regex hits at about 1MB.
+    /// Matches exactly what `/\A---[ \t]*\R(?:.*?\R)??---[ \t]*(?:\R|\z)/s` would
+    /// if `\R` excluded `\x85` (see `newline_length_at()`), without the
+    /// backtrack limit that regex hits at about 1MB. As in Jekyll, spaces and
+    /// tabs may follow either `---`, and there may be nothing between the two.
     fn find_front_matter(content: &str) -> Option<&str> {
         let bytes = content.as_bytes();
-        let mut body_start = Self::newline_length_at(bytes, 3);
-        if body_start == 0 || !bytes.starts_with(b"---") {
+        if !bytes.starts_with(b"---") {
             return None;
         }
 
-        body_start += 3;
-        if body_start >= bytes.len() {
+        let opening_end = 3 + Self::blank_length_at(bytes, 3);
+        let opening_length = Self::newline_length_at(bytes, opening_end);
+        let body_start = opening_end + opening_length;
+        if opening_length == 0 || body_start >= bytes.len() {
             return None;
         }
 
-        let mut from = body_start + 1;
+        let mut from = body_start;
         while let Some(pos) = find(bytes, b"---", from) {
             from = pos + 1;
-            // The closing `---` must start a line, and that line break
-            // can't be the one ending the opening `---`
+            // The closing `---` must start a line
             if Self::newline_length_at(bytes, pos - 1) == 0 {
                 continue;
             }
 
-            let closing_newline = Self::newline_length_at(bytes, pos + 3);
-            if closing_newline > 0 || pos + 3 == bytes.len() {
-                return content.get(..pos + 3 + closing_newline);
+            let closing_end = pos + 3 + Self::blank_length_at(bytes, pos + 3);
+            let closing_newline = Self::newline_length_at(bytes, closing_end);
+            if closing_newline > 0 || closing_end == bytes.len() {
+                return content.get(..closing_end + closing_newline);
             }
         }
 
         None
+    }
+
+    /// `strspn($content, " \t", $offset)`.
+    fn blank_length_at(content: &[u8], offset: usize) -> usize {
+        content
+            .iter()
+            .skip(offset)
+            .take_while(|b| matches!(b, b' ' | b'\t'))
+            .count()
     }
 
     /// `newlineLengthAt($content, $offset)`: the length in bytes of
@@ -128,6 +139,12 @@ fn find(haystack: &[u8], needle: &[u8], offset: usize) -> Option<usize> {
 
 impl FrontMatterParserInterface for FrontMatterParser {
     fn parse(&self, markdown_content: &str) -> Result<MarkdownInputWithFrontMatter> {
+        // Strip any leading UTF-8 BOM, as MarkdownInput does, so that it
+        // doesn't hide the front matter
+        let markdown_content = markdown_content
+            .strip_prefix('\u{FEFF}')
+            .unwrap_or(markdown_content);
+
         let mut cursor = Cursor::new(markdown_content);
 
         // Locate the front matter
@@ -141,7 +158,8 @@ impl FrontMatterParserInterface for FrontMatterParser {
         // match in that line, so it runs on that line alone (on the whole
         // front matter it would hit the regex limits of large ones)
         let last_line = front_matter.rfind("---").unwrap_or_default();
-        let Ok(trimmed) = preg::replace("/---\\R?$/", "", &front_matter[last_line..]) else {
+        let Ok(trimmed) = preg::replace("/---[ \\t]*+\\R?$/", "", &front_matter[last_line..])
+        else {
             return MarkdownInputWithFrontMatter::new(markdown_content, 0, Value::Null);
         };
         let front_matter = format!("{}{trimmed}", &front_matter[..last_line]);

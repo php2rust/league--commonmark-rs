@@ -96,7 +96,7 @@ impl Aware for TaskListItemMarkerParser {}
 
 impl InlineParserInterface for TaskListItemMarkerParser {
     fn get_match_definition(&self) -> InlineParserMatch {
-        InlineParserMatch::one_of(&["[ ]", "[x]"])
+        InlineParserMatch::regex(r"\[[x \t\x0b\f]\]")
     }
 
     fn parse(&self, inline_context: &mut InlineParserContext) -> Result<bool> {
@@ -135,7 +135,7 @@ impl InlineParserInterface for TaskListItemMarkerParser {
             return Ok(false);
         }
 
-        let is_checked = inline_context.get_full_match() != "[ ]";
+        let is_checked = inline_context.get_full_match().eq_ignore_ascii_case("[x]");
         container.append_child(&TaskListItemMarker::node(is_checked))?;
 
         Ok(true)

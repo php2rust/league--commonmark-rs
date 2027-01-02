@@ -31,7 +31,7 @@ fn testWithConsecutiveMerging(#[case] paragraph_nodes: Vec<Node>, #[case] expect
     document.append_child(&paragraph).unwrap();
     paragraph.replace_children(paragraph_nodes).unwrap();
 
-    ReplaceUnpairedQuotesListener
+    ReplaceUnpairedQuotesListener::default()
         .invoke(&DocumentParsedEvent::new(document))
         .unwrap();
 
@@ -54,7 +54,7 @@ fn testWhenMergingNotPossible() {
         .replace_children([Quote::node("\""), strong])
         .unwrap();
 
-    ReplaceUnpairedQuotesListener
+    ReplaceUnpairedQuotesListener::default()
         .invoke(&DocumentParsedEvent::new(document))
         .unwrap();
 

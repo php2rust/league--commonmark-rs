@@ -8,6 +8,7 @@
 )]
 
 use std::cell::RefCell;
+use std::collections::HashSet;
 use std::rc::Rc;
 
 use php2rs_compatibility_tools::value::{Object, PhpArray, Value, ops};
@@ -18,9 +19,8 @@ use crate::event::{DOCUMENT_PARSED_EVENT, DocumentParsedEvent};
 use crate::exception::{Error, Result};
 use crate::extension::common_mark::node::block::Heading;
 use crate::node::node_iterator::FLAG_BLOCKS_ONLY;
-use crate::node::string_container_helper::get_child_text;
 use crate::node::{ABSTRACT_INLINE, Node, NodeValue, RAW_MARKUP_CONTAINER_INTERFACE};
-use crate::normalizer::NormalizerObject;
+use crate::normalizer::{NormalizerObject, UNIQUE_SLUG_NORMALIZER_INTERFACE};
 use crate::renderer::{
     ChildNodeRendererInterface, ConfigurationSlot, NodeRendererInterface, XmlNodeRendererInterface,
 };
@@ -129,6 +129,13 @@ impl NodeValue for HeadingPermalink {
     }
 }
 
+/// The options of `addHeadingLink()`.
+struct HeadingLinkOptions {
+    id_prefix: String,
+    apply_to_heading: bool,
+    heading_class: String,
+}
+
 /// `HeadingPermalinkProcessor`: adds a [`HeadingPermalink`] to each
 /// heading when the document is parsed.
 #[derive(Debug, Default)]
@@ -190,70 +197,145 @@ impl HeadingPermalinkProcessor {
             id_prefix.push('-');
         }
 
+        let options = HeadingLinkOptions {
+            id_prefix,
+            apply_to_heading,
+            heading_class,
+        };
+        let is_unique = self
+            .slug_normalizer
+            .borrow()
+            .as_ref()
+            .is_some_and(|normalizer| normalizer.instance_of(UNIQUE_SLUG_NORMALIZER_INTERFACE));
+
+        let mut headings = Vec::new();
+        let mut custom_ids = HashSet::new();
+
         for node in e.get_document().iterator(FLAG_BLOCKS_ONLY) {
             let level = node.downcast::<Heading>().map(|heading| heading.level);
-            if let Some(level) = level
-                && level >= min
-                && level <= max
-            {
-                self.add_heading_link(
-                    &config,
-                    &node,
-                    slug_length,
-                    &id_prefix,
-                    apply_to_heading,
-                    &heading_class,
-                )?;
+            if !level.is_some_and(|level| level >= min && level <= max) {
+                continue;
             }
+
+            let custom_id = if apply_to_heading {
+                Self::get_custom_id(&node)?
+            } else {
+                None
+            };
+            if is_unique && let Some(custom_id) = &custom_id {
+                custom_ids.insert(custom_id.clone());
+            }
+            headings.push((node, custom_id));
+        }
+
+        let mut colliding = Vec::new();
+
+        // Each heading is finished before the next one is normalized, as custom
+        // normalizers may look at the IDs of earlier headings
+        for (heading, custom_id) in headings {
+            let slug = self.generate_slug(&Self::get_slug_text(&heading)?, slug_length);
+
+            if custom_id.is_none() && custom_ids.contains(&slug) {
+                colliding.push((heading, slug));
+                continue;
+            }
+
+            Self::add_heading_link(&config, &heading, custom_id.unwrap_or(slug), &options)?;
+        }
+
+        // These go last so that the other headings keep the slugs they would
+        // have had anyway
+        for (heading, base_slug) in colliding {
+            let mut slug = base_slug.clone();
+
+            // Retrying with the slug instead of the heading's text, which can be
+            // much longer, keeps this linear. Each ID can only collide once,
+            // which also ends the loop if a custom normalizer keeps returning it.
+            while custom_ids.remove(&slug) {
+                slug = self.generate_slug(&base_slug, slug_length);
+            }
+
+            Self::add_heading_link(&config, &heading, slug, &options)?;
         }
         Ok(())
     }
 
-    fn add_heading_link(
-        &self,
-        config: &ReadOnlyConfiguration,
-        heading: &Node,
-        slug_length: i64,
-        id_prefix: &str,
-        apply_to_heading: bool,
-        heading_class: &str,
-    ) -> Result<()> {
-        let text = get_child_text(heading, &[RAW_MARKUP_CONTAINER_INTERFACE]);
+    /// `generateSlug($heading, $text, $slugLength)`.
+    fn generate_slug(&self, text: &str, slug_length: i64) -> String {
         // The context has no `node` entry: a node is not a PHP value here.
         let mut context = PhpArray::new();
         context.insert("length", Value::from(slug_length));
         let normalizer = self.slug_normalizer.borrow().clone();
-        let mut slug = normalizer
+        normalizer
             .as_ref()
             .and_then(|normalizer| normalizer.downcast_ref::<NormalizerObject>())
-            .and_then(|normalizer| normalizer.with(|n| n.normalize(&text, &context)))
-            .unwrap_or_default();
+            .and_then(|normalizer| normalizer.with(|n| n.normalize(text, &context)))
+            .unwrap_or_default()
+    }
 
-        if apply_to_heading {
-            // The id may have been set by other code, so it isn't
-            // guaranteed to be a usable string
-            let existing_id = if heading.data().has("attributes/id")? {
-                heading.data().get("attributes/id")?
-            } else {
-                Value::Null
-            };
-            if let Value::String(existing_id) = &existing_id
-                && !existing_id.as_bytes().is_empty()
-            {
-                slug = existing_id.to_string_lossy().into_owned();
+    /// `getCustomId($heading)`.
+    fn get_custom_id(heading: &Node) -> Result<Option<String>> {
+        // The id may have been set by other code, so it isn't guaranteed to be a
+        // usable string
+        let data = heading.data();
+        if !data.has("attributes/id")? {
+            return Ok(None);
+        }
+        Ok(match data.get("attributes/id")? {
+            Value::String(id) if !id.as_bytes().is_empty() => {
+                Some(id.to_string_lossy().into_owned())
             }
-            heading
-                .data_mut()
-                .set("attributes/id", Value::from(format!("{id_prefix}{slug}")))?;
+            _ => None,
+        })
+    }
+
+    /// `getSlugText($heading)`: the heading's text, except that nodes can
+    /// provide different text to be used for the slug.
+    ///
+    /// The `heading_permalink/slug_text` data is only meant to be used by this
+    /// library's own extensions.
+    fn get_slug_text(heading: &Node) -> Result<String> {
+        let mut text = String::new();
+
+        for child in heading.iterator(0) {
+            if !child.is_string_container() || child.is_instance_of(RAW_MARKUP_CONTAINER_INTERFACE)
+            {
+                continue;
+            }
+
+            let slug_text = child
+                .data()
+                .get_or("heading_permalink/slug_text", Value::Null)?;
+            match slug_text {
+                Value::String(slug_text) => text.push_str(&slug_text.to_string_lossy()),
+                _ => text.push_str(&child.literal().unwrap_or_default()),
+            }
         }
 
-        if !heading_class.is_empty() {
-            heading
-                .data_mut()
-                .append("attributes/class", Value::from(heading_class))?;
+        Ok(text)
+    }
+
+    fn add_heading_link(
+        config: &ReadOnlyConfiguration,
+        heading: &Node,
+        slug: String,
+        options: &HeadingLinkOptions,
+    ) -> Result<()> {
+        if options.apply_to_heading {
+            heading.data_mut().set(
+                "attributes/id",
+                Value::from(format!("{}{slug}", options.id_prefix)),
+            )?;
         }
 
-        let heading_link_anchor = HeadingPermalink::node(slug);
+        if !options.heading_class.is_empty() {
+            heading.data_mut().append(
+                "attributes/class",
+                Value::from(options.heading_class.as_str()),
+            )?;
+        }
+
+        let heading_link_anchor = HeadingPermalink::node(slug.as_str());
 
         match config.get("heading_permalink/insert")? {
             Value::String(insert) if insert.as_bytes() == INSERT_BEFORE.as_bytes() => {
@@ -262,7 +344,16 @@ impl HeadingPermalinkProcessor {
             Value::String(insert) if insert.as_bytes() == INSERT_AFTER.as_bytes() => {
                 heading.append_child(&heading_link_anchor)
             }
-            Value::String(insert) if insert.as_bytes() == INSERT_NONE.as_bytes() => Ok(()),
+            Value::String(insert) if insert.as_bytes() == INSERT_NONE.as_bytes() => {
+                // Without an anchor node, this is how the Table of Contents
+                // knows that the heading has an ID
+                if options.apply_to_heading {
+                    heading
+                        .data_mut()
+                        .set("heading_permalink/slug", Value::from(slug))?;
+                }
+                Ok(())
+            }
             _ => Err(Error::InvalidConfiguration(
                 "Invalid configuration value for heading_permalink/insert; expected 'before', 'after', or 'none'".to_owned(),
             )),

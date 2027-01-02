@@ -19,7 +19,7 @@ use php2rs_compatibility_tools::value::{Value, ops};
 
 pub use self::html_renderer::HtmlRenderer;
 use crate::config::ReadOnlyConfiguration;
-use crate::environment::Aware;
+use crate::environment::{Aware, WeakEnvironment};
 use crate::exception::{Error, Result};
 use crate::node::Node;
 use crate::output::RenderedContent;
@@ -126,7 +126,15 @@ impl HtmlDecorator {
     }
 }
 
-impl Aware for HtmlDecorator {}
+impl Aware for HtmlDecorator {
+    fn set_environment(&self, environment: &WeakEnvironment) {
+        self.inner.set_environment(environment);
+    }
+
+    fn set_configuration(&self, configuration: &ReadOnlyConfiguration) -> Result<()> {
+        self.inner.set_configuration(configuration)
+    }
+}
 
 impl NodeRendererInterface for HtmlDecorator {
     fn render(
@@ -134,10 +142,9 @@ impl NodeRendererInterface for HtmlDecorator {
         node: &Node,
         child_renderer: &dyn ChildNodeRendererInterface,
     ) -> Result<Option<Html>> {
-        let contents = self
-            .inner
-            .render(node, child_renderer)?
-            .unwrap_or_else(Html::empty);
+        let Some(contents) = self.inner.render(node, child_renderer)? else {
+            return Ok(None);
+        };
         let closing = if self.self_closing {
             Closing::SelfClosing
         } else {

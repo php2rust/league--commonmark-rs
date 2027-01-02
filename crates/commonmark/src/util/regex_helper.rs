@@ -77,7 +77,7 @@ pub const REGEX_PUNCTUATION: &str = r"/^[\p{P}\p{S}]/u";
 /// `RegexHelper::REGEX_UNSAFE_PROTOCOL`.
 pub const REGEX_UNSAFE_PROTOCOL: &str = r"/^(?:javascript|vbscript|file|data):/i";
 /// `RegexHelper::REGEX_SAFE_DATA_PROTOCOL`.
-pub const REGEX_SAFE_DATA_PROTOCOL: &str = r"/^data:image\/(?:png|gif|jpeg|webp)/i";
+pub const REGEX_SAFE_DATA_PROTOCOL: &str = r"/^data:image\/(?:png|gif|jpeg|webp)[;,]/i";
 /// `RegexHelper::REGEX_NON_SPACE`.
 pub const REGEX_NON_SPACE: &str = r"/[^ \t\f\v\r\n]/";
 /// `RegexHelper::REGEX_WHITESPACE_CHAR`.
@@ -188,7 +188,7 @@ pub fn get_html_block_open_regex(r#type: i64) -> Result<&'static str> {
         html_block::TYPE_2_COMMENT => r"/^<!--/",
         html_block::TYPE_3 => r"/^<[?]/",
         html_block::TYPE_4 => r"/^<![A-Z]/i",
-        html_block::TYPE_5_CDATA => r"/^<!\[CDATA\[/i",
+        html_block::TYPE_5_CDATA => r"/^<!\[CDATA\[/",
         html_block::TYPE_6_BLOCK_ELEMENT => {
             r"%^</?+(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[123456]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?:\s++|[/]?+[>]|$)%i"
         }

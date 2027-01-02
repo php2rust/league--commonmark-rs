@@ -122,7 +122,7 @@ impl NodeRendererInterface for FootnoteBackrefRenderer {
                 "a",
                 attributes_from_array(&attrs.export()),
                 htmlspecialchars(&symbol),
-                Closing::SelfClosing,
+                Closing::Normal,
             )
         ))))
     }
@@ -325,7 +325,6 @@ impl NodeRendererInterface for FootnoteRenderer {
                 mb::strtolower(reference_of(node).get_label())
             )),
         )?;
-        attrs.set("role", Value::from("doc-endnote"))?;
 
         Ok(Some(
             HtmlElement::new(

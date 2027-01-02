@@ -10,7 +10,7 @@
 
 use std::rc::Rc;
 
-use php2rs_compatibility_tools::value::url::parse_url;
+use php2rs_compatibility_tools::value::url::{parse_url, rawurldecode};
 use php2rs_compatibility_tools::value::{Value, ops};
 
 use crate::config::{Configuration, Expect, ReadOnlyConfiguration};
@@ -196,7 +196,19 @@ impl ExternalLinkProcessor {
                 .get(matched.len()..)
                 .unwrap_or_default()
                 .replace('\\', "/");
-            url = format!("//{}", rest.trim_start_matches('/'));
+            let rest = rest.trim_start_matches('/');
+
+            // parse_url() also rejects some ports that browsers accept (like "000443"), and can mistake a colon in the
+            // path for one, so we only give it the part before the path, without the port
+            let authority = rest.split(['/', '?', '#']).next().unwrap_or_default();
+            let host = match authority.rsplit_once(':') {
+                Some((host, port)) if port.bytes().all(|b| b.is_ascii_digit()) => host,
+                _ => authority,
+            };
+            url = format!("//{host}");
+        } else if !preg::is_match("~^[a-z][a-z0-9+.-]*://~i", &url).unwrap_or(false) {
+            // Other schemes only have a host after "//", but parse_url() takes "tel:112" for a host with a port
+            return None;
         }
 
         let host = parse_url(url.as_bytes())?.host?;
@@ -213,18 +225,37 @@ impl ExternalLinkProcessor {
             other => vec![other.clone()],
         };
 
+        // A trailing dot denotes the DNS root, so "example.com." is the same host as "example.com"
+        let host = host.trim_end_matches('.');
+
         // Host names are case-insensitive
         for c in &compare_to {
             let c = to_string(c);
             if c.starts_with('/') {
+                // Not decoded, because the bytes of a letter like "é" could pass for a word boundary
                 if preg::is_match(&format!("{c}i"), host).unwrap_or(false) {
                     return true;
                 }
-            } else if mb::strtolower(&c) == mb::strtolower(host) {
+            } else if Self::normalize_host(&c) == Self::normalize_host(host) {
                 return true;
             }
         }
 
         false
+    }
+
+    /// `normalizeHost($host)`: the parser percent-encodes non-ASCII characters, which browsers decode again in
+    /// host names.
+    fn normalize_host(host: &str) -> String {
+        let decoded = rawurldecode(host.as_bytes());
+        // `mb_strtolower()` gives a `?` for bytes that are not valid UTF-8
+        let mut text = String::with_capacity(decoded.len());
+        for chunk in decoded.utf8_chunks() {
+            text.push_str(chunk.valid());
+            if !chunk.invalid().is_empty() {
+                text.push('?');
+            }
+        }
+        mb::strtolower(text.trim_end_matches('.'))
     }
 }

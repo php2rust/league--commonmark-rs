@@ -1,7 +1,7 @@
 # Differences from PHP
 
 This is the complete list of the known differences between `php2rs-league-commonmark` and
-`league/commonmark` 2.12.0 (with `league/config` 1.2.0 and `dflydev/dot-access-data` 3.0.3).
+`league/commonmark` 2.13.3 (with `league/config` 1.2.0 and `dflydev/dot-access-data` 3.0.3).
 Each one has its reason, and the test that fixes the behaviour of the port. "Types" in the last
 column means that the compiler enforces it. "None" means that no test covers the difference.
 

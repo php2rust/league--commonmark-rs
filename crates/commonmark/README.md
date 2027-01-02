@@ -7,8 +7,8 @@ _php2rust is an independent project. It is not affiliated with, or endorsed by, 
 # php2rs-league-commonmark
 
 A port of
-[league/commonmark](https://github.com/thephpleague/commonmark) 2.12.0
-(`e2a3df68`), with the parts of league/config v1.2.0 (`754b3604`) and
+[league/commonmark](https://github.com/thephpleague/commonmark) 2.13.3
+(`cec95a47`), with the parts of league/config v1.2.0 (`754b3604`) and
 dflydev/dot-access-data v3.0.3 (`a23a2bf4`) that it uses. It has
 the CommonMark core, all bundled extensions, Xml and the extension API. This port
 is MIT; the upstream notices (league/commonmark: BSD 3-Clause, Colin

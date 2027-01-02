@@ -665,9 +665,18 @@ fn is(value: &Value, expected: &str) -> bool {
             "mixed" => true,
             // `is_callable()` of an object: a `Closure`, or an object with
             // `__invoke()` (which its `instanceof` check reports).
-            "callable" => {
-                matches!(value, Value::Object(o) if o.class() == "Closure" || o.instance_of("__invoke"))
-            }
+            // A string or a pair only needs the syntax of a callable.
+            "callable" => match value {
+                Value::Object(o) => o.class() == "Closure" || o.instance_of("__invoke"),
+                Value::String(_) => value.is_truthy(),
+                Value::Array(pair) if pair.len() == 2 => {
+                    matches!(
+                        pair.get(&Key::Int(0)),
+                        Some(Value::String(_) | Value::Object(_))
+                    ) && matches!(pair.get(&Key::Int(1)), Some(Value::String(_)))
+                }
+                _ => false,
+            },
             class => {
                 matches!(value, Value::Object(o) if o.class() == class || o.instance_of(class))
             }
