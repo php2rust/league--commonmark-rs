@@ -252,6 +252,32 @@ fn testAttributesAreRendered(#[case] input: &str, #[case] expected: &str) {
     assert_eq!(convert(&converter, input), expected);
 }
 
+#[rstest]
+#[case::list(
+    "Term\n:\t- a\n\t- b\n",
+    "<dl>\n<dt>Term</dt>\n<dd><ul>\n<li>a</li>\n<li>b</li>\n</ul></dd>\n</dl>\n"
+)]
+#[case::indented_code(
+    "Term\n:\ta\n\n\t\tcode\n",
+    "<dl>\n<dt>Term</dt>\n<dd><p>a</p>\n<pre><code>code\n</code></pre></dd>\n</dl>\n"
+)]
+#[case::fenced_code(
+    "Term\n:\t```\n\tcode\n\t```\n",
+    "<dl>\n<dt>Term</dt>\n<dd><pre><code>code\n</code></pre></dd>\n</dl>\n"
+)]
+fn testTabAfterColonIsTheSameAsSpaces(#[case] input: &str, #[case] expected: &str) {
+    let converter = converter();
+
+    assert_eq!(convert(&converter, input), expected);
+    assert_eq!(
+        convert(
+            &converter,
+            &input.replace(":\t", ":   ").replace('\t', "    ")
+        ),
+        expected
+    );
+}
+
 #[test]
 fn testDefaultAttributesAreRendered() {
     let class = |name: &str| {

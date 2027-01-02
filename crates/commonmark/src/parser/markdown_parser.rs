@@ -84,14 +84,20 @@ impl MarkdownParser {
         self.environment.dispatch(&mut pre_parsed_event)?;
         let markdown_input = pre_parsed_event.into_markdown();
 
+        let mut parsed_size = 0;
         for (line_number, line) in markdown_input.get_lines() {
             self.line_number = line_number;
             self.parse_line(line)?;
+            parsed_size += line.len() + 1;
         }
 
         // finalizeAndProcess
         self.close_block_parsers(self.active_block_parsers.len(), self.line_number)?;
-        self.process_inlines(i64::try_from(input.len()).unwrap_or(i64::MAX))?;
+        // A listener may have replaced the input with a longer one, whose
+        // content doesn't have to match its lines. The size of those is
+        // approximate: one byte per line ending, and none after the last line.
+        let input_size = input.len().max(parsed_size.saturating_sub(1));
+        self.process_inlines(i64::try_from(input_size).unwrap_or(i64::MAX))?;
 
         self.environment
             .dispatch(&mut DocumentParsedEvent::new(document.clone()))?;

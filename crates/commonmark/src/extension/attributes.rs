@@ -468,6 +468,13 @@ impl BlockStartParserInterface for AttributesBlockStartParser {
         cursor: &mut Cursor,
         parser_state: &MarkdownParserState,
     ) -> Result<Option<BlockStart>> {
+        // This is indented code, unless it follows a paragraph line, which
+        // indented code cannot interrupt
+        let container = parser_state.get_active_block_parser().borrow().get_block();
+        if cursor.is_indented() && !container.is::<Paragraph>() {
+            return Ok(BlockStart::none());
+        }
+
         let original_position = cursor.get_position();
         let attributes = parse_attributes(cursor)?;
 
@@ -479,7 +486,6 @@ impl BlockStartParserInterface for AttributesBlockStartParser {
             return Ok(BlockStart::none());
         }
 
-        let container = parser_state.get_active_block_parser().borrow().get_block();
         Ok(Some(
             BlockStart::of(vec![shared(AttributesBlockContinueParser::new(
                 &attributes,
@@ -578,18 +584,22 @@ impl BlockContinueParserInterface for AttributesBlockContinueParser {
         cursor: &mut Cursor,
         _active_block_parser: &SharedBlockContinueParser,
     ) -> Result<Option<BlockContinue>> {
-        cursor.advance_to_next_non_space_or_tab();
+        // An indented line is code, unless these attributes started right
+        // after a paragraph line and may be indented too
+        if !cursor.is_indented() || self.container.is::<Paragraph>() {
+            cursor.advance_to_next_non_space_or_tab();
 
-        // Does this next line also have attributes?
-        let attributes = parse_attributes(cursor)?;
-        cursor.advance_to_next_non_space_or_tab();
-        if cursor.is_at_end() && !attributes.is_empty() {
-            // It does! Merge them into what we parsed previously
-            self.class_first = self.class_first || self.has_class;
-            self.absorb(&attributes);
+            // Does this next line also have attributes?
+            let attributes = parse_attributes(cursor)?;
+            cursor.advance_to_next_non_space_or_tab();
+            if cursor.is_at_end() && !attributes.is_empty() {
+                // It does! Merge them into what we parsed previously
+                self.class_first = self.class_first || self.has_class;
+                self.absorb(&attributes);
 
-            // Tell the core parser we've consumed everything
-            return Ok(Some(BlockContinue::at(cursor)));
+                // Tell the core parser we've consumed everything
+                return Ok(Some(BlockContinue::at(cursor)));
+            }
         }
 
         // Okay, so there are no attributes on the next line

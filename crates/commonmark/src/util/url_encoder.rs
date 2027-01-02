@@ -8,6 +8,7 @@ use std::str;
 
 use php2rs_compatibility_tools::value::url::rawurlencode;
 
+use super::preg;
 use crate::exception::{Error, Result};
 
 /// Whether an ASCII byte is kept as-is (`ENCODE_CACHE` holds it, not a
@@ -17,6 +18,9 @@ const fn is_kept(b: u8) -> bool {
         b'!' | b'#' | b'$' | b'&' | b'\'' | b'(' | b')' | b'*' | b'+' | b',' | b'-' | b'.' | b'/'
         | b'0'..=b'9' | b':' | b';' | b'=' | b'?' | b'@' | b'A'..=b'Z' | b'_' | b'a'..=b'z' | b'~')
 }
+
+/// The encoded brackets around an IPv6 host.
+const ENCODED_IPV6_HOST: &str = r"~^(?:[a-z][a-z0-9+.-]*+:)?//(?:[^/?#@]*+@)?\K%5B([0-9a-f]*+:[0-9a-f:.]++)%5D(?=(?::\d*)?(?:[/?#]|$))~iD";
 
 /// `UrlEncoder::unescapeAndEncode($uri)`.
 pub fn unescape_and_encode(uri: &str) -> String {
@@ -66,7 +70,9 @@ pub fn unescape_and_encode(uri: &str) -> String {
         i += 1;
     }
 
-    result
+    // Browsers reject a URL if the brackets around an IPv6 host are encoded, as
+    // in "http://%5B::1%5D/"
+    preg::replace(ENCODED_IPV6_HOST, "[$1]", &result).unwrap_or(result)
 }
 
 /// `UrlEncoder::unescapeAndEncode($uri)` for bytes.

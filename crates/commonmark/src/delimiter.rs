@@ -202,6 +202,7 @@ pub struct DelimiterStack {
     brackets_arena: Vec<Bracket>,
     brackets: Option<BracketId>,
     missing_index_cache: HashMap<DelimiterId, i64>,
+    match_position: i64,
     remaining_delimiters: i64,
 }
 
@@ -220,6 +221,7 @@ impl DelimiterStack {
             brackets_arena: Vec::new(),
             brackets: None,
             missing_index_cache: HashMap::new(),
+            match_position: -1,
             remaining_delimiters: maximum_stack_size,
         }
     }
@@ -256,13 +258,33 @@ impl DelimiterStack {
             return;
         }
         self.remaining_delimiters -= cost;
-        new_delimiter.previous = self.top;
         let id = self.delimiters.len();
+        // Remove this in 3.0, when every delimiter must have an index and
+        // there's nothing left to work out
+        if new_delimiter.index.is_none() {
+            // Keep these in order, even if they come from the same match
+            let bracket_position = self.get_last_bracket().map_or(-1, Bracket::get_position);
+            let index = self
+                .get_index(self.top)
+                .max(bracket_position)
+                .max(self.match_position)
+                + 1;
+            self.missing_index_cache.insert(id, index);
+        }
+
+        new_delimiter.previous = self.top;
         self.delimiters.push(new_delimiter);
         if let Some(top) = self.top {
             self.delimiters[top].next = Some(id);
         }
         self.top = Some(id);
+    }
+
+    /// `setMatchPosition($position)`: where the text being parsed starts,
+    /// which is used for delimiters that are added without an index
+    /// (deprecated upstream).
+    pub const fn set_match_position(&mut self, position: i64) {
+        self.match_position = position;
     }
 
     /// `addBracket($node, $index, $image)`.
@@ -289,7 +311,7 @@ impl DelimiterStack {
 
     /// `findEarliest($stackBottom)` (private in PHP; upstream's tests
     /// call it).
-    pub fn find_earliest(&mut self, stack_bottom: i64) -> Option<DelimiterId> {
+    pub fn find_earliest(&self, stack_bottom: i64) -> Option<DelimiterId> {
         // Move back to first relevant delim.
         let mut delimiter = self.top;
         let mut last_checked = None;
@@ -365,7 +387,7 @@ impl DelimiterStack {
         }
     }
 
-    fn bottom_position(&mut self, stack_bottom: StackBottom) -> i64 {
+    fn bottom_position(&self, stack_bottom: StackBottom) -> i64 {
         match stack_bottom {
             StackBottom::Position(position) => position,
             StackBottom::Delimiter(delimiter) => self.get_index(delimiter),
@@ -420,7 +442,7 @@ impl DelimiterStack {
     /// `nearest` down to `lowest_position`: the opener with the number of
     /// delimiters to use, and whether there was a potential opener.
     fn find_opener(
-        &mut self,
+        &self,
         nearest: Option<DelimiterId>,
         closer: DelimiterId,
         lowest_position: i64,
@@ -584,7 +606,7 @@ impl DelimiterStack {
     }
 
     /// `getIndex($delimiter)` (private in PHP; upstream's tests call it).
-    pub fn get_index(&mut self, delimiter: Option<DelimiterId>) -> i64 {
+    pub fn get_index(&self, delimiter: Option<DelimiterId>) -> i64 {
         let Some(delimiter) = delimiter else {
             return -1;
         };
@@ -594,31 +616,8 @@ impl DelimiterStack {
         if let Some(&index) = self.missing_index_cache.get(&delimiter) {
             return index;
         }
-        let mut i = 0;
-        let mut prev = self.delimiters[delimiter].previous;
-        while let Some(p) = prev {
-            i += 1;
-            if let Some(index) = self.delimiters[p].index {
-                self.missing_index_cache.insert(delimiter, index + i);
-                return index + i;
-            }
-            prev = self.delimiters[p].previous;
-        }
-        let mut j = 0;
-        let mut next = self.delimiters[delimiter].next;
-        while let Some(n) = next {
-            j += 1;
-            if let Some(index) = self.delimiters[n].index {
-                self.missing_index_cache.insert(delimiter, index - j);
-                return index - j;
-            }
-            next = self.delimiters[n].next;
-        }
-        // No index was defined on this delimiter, and none could be
-        // guesstimated based on the stack.
-        let previous = self.delimiters[delimiter].previous;
-        let index = self.get_index(previous) + 1;
-        self.missing_index_cache.insert(delimiter, index);
-        index
+        // This delimiter isn't on the stack, either because it was removed or
+        // because it was never pushed
+        self.get_index(self.delimiters[delimiter].previous) + 1
     }
 }

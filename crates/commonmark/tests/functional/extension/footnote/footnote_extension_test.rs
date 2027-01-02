@@ -2,14 +2,24 @@
 
 use php2rs_compatibility_tools::value::PhpArray;
 use php2rs_league_commonmark::converter::MarkdownConverter;
-use php2rs_league_commonmark::environment::{Environment, ExtensionInterface};
+use php2rs_league_commonmark::environment::{Aware, Environment, ExtensionInterface};
+use php2rs_league_commonmark::exception::Result;
+use php2rs_league_commonmark::extension::attributes::AttributesExtension;
 use php2rs_league_commonmark::extension::autolink::AutolinkExtension;
 use php2rs_league_commonmark::extension::common_mark::CommonMarkCoreExtension;
+use php2rs_league_commonmark::extension::common_mark::node::inline::Link;
+use php2rs_league_commonmark::extension::description_list::DescriptionListExtension;
 use php2rs_league_commonmark::extension::footnote::FootnoteExtension;
+use php2rs_league_commonmark::extension::footnote::node::FOOTNOTE;
 use php2rs_league_commonmark::extension::smart_punct::SmartPunctExtension;
 use php2rs_league_commonmark::extension::strikethrough::StrikethroughExtension;
+use php2rs_league_commonmark::node::query::Query;
+use php2rs_league_commonmark::parser::inline::{InlineParserInterface, InlineParserMatch};
+use php2rs_league_commonmark::parser::inline_parser_context::InlineParserContext;
+use php2rs_league_commonmark::parser::markdown_parser::MarkdownParser;
 use php2rs_league_commonmark::share;
 use php2rs_league_commonmark::util::preg;
+use rstest::rstest;
 
 use crate::support::{convert, json, trim};
 
@@ -33,13 +43,13 @@ fn testFootnote() {
         (
             "Here[^note1]\n\n[^note1]: There",
             "<p>Here<sup id=\"fnref:note1\"><a class=\"footnote-ref\" href=\"#fn:note1\" role=\"doc-noteref\">1</a></sup></p>
-<div class=\"footnotes\" role=\"doc-endnotes\"><hr /><ol><li class=\"footnote\" id=\"fn:note1\" role=\"doc-endnote\"><p>There&nbsp;<a class=\"footnote-backref\" rev=\"footnote\" href=\"#fnref:note1\" role=\"doc-backlink\">↩</a></p></li></ol></div>",
+<div class=\"footnotes\" role=\"doc-endnotes\"><hr /><ol><li class=\"footnote\" id=\"fn:note1\"><p>There&nbsp;<a class=\"footnote-backref\" rev=\"footnote\" href=\"#fnref:note1\" role=\"doc-backlink\">↩</a></p></li></ol></div>",
             "[]",
         ),
         (
             "Here[^note1]\n\n[^note1]: There",
             "<p>Here<sup id=\"customfnref:note1\"><a class=\"footnote-ref\" href=\"#customfn:note1\" role=\"doc-noteref\">1</a></sup></p>
-<div class=\"footnotes\" role=\"doc-endnotes\"><hr /><ol><li class=\"footnote\" id=\"customfn:note1\" role=\"doc-endnote\"><p>There&nbsp;<a class=\"footnote-backref\" rev=\"footnote\" href=\"#customfnref:note1\" role=\"doc-backlink\">↩</a></p></li></ol></div>",
+<div class=\"footnotes\" role=\"doc-endnotes\"><hr /><ol><li class=\"footnote\" id=\"customfn:note1\"><p>There&nbsp;<a class=\"footnote-backref\" rev=\"footnote\" href=\"#customfnref:note1\" role=\"doc-backlink\">↩</a></p></li></ol></div>",
             r#"{"ref_id_prefix": "customfnref:", "footnote_id_prefix": "customfn:"}"#,
         ),
         // The configured prefixes are emitted verbatim in the ids, so the
@@ -47,14 +57,14 @@ fn testFootnote() {
         (
             "Here[^note1]\n\n[^note1]: There",
             "<p>Here<sup id=\"Fnref:note1\"><a class=\"footnote-ref\" href=\"#Fn:note1\" role=\"doc-noteref\">1</a></sup></p>
-<div class=\"footnotes\" role=\"doc-endnotes\"><hr /><ol><li class=\"footnote\" id=\"Fn:note1\" role=\"doc-endnote\"><p>There&nbsp;<a class=\"footnote-backref\" rev=\"footnote\" href=\"#Fnref:note1\" role=\"doc-backlink\">↩</a></p></li></ol></div>",
+<div class=\"footnotes\" role=\"doc-endnotes\"><hr /><ol><li class=\"footnote\" id=\"Fn:note1\"><p>There&nbsp;<a class=\"footnote-backref\" rev=\"footnote\" href=\"#Fnref:note1\" role=\"doc-backlink\">↩</a></p></li></ol></div>",
             r#"{"ref_id_prefix": "Fnref:", "footnote_id_prefix": "Fn:"}"#,
         ),
         // Labels are still lowercased on both halves of each link
         (
             "Here[^Note1]\n\n[^Note1]: There",
             "<p>Here<sup id=\"fnref:note1\"><a class=\"footnote-ref\" href=\"#fn:note1\" role=\"doc-noteref\">1</a></sup></p>
-<div class=\"footnotes\" role=\"doc-endnotes\"><hr /><ol><li class=\"footnote\" id=\"fn:note1\" role=\"doc-endnote\"><p>There&nbsp;<a class=\"footnote-backref\" rev=\"footnote\" href=\"#fnref:note1\" role=\"doc-backlink\">↩</a></p></li></ol></div>",
+<div class=\"footnotes\" role=\"doc-endnotes\"><hr /><ol><li class=\"footnote\" id=\"fn:note1\"><p>There&nbsp;<a class=\"footnote-backref\" rev=\"footnote\" href=\"#fnref:note1\" role=\"doc-backlink\">↩</a></p></li></ol></div>",
             "[]",
         ),
         // Only the first definition of a label is used, and the others are
@@ -62,7 +72,7 @@ fn testFootnote() {
         (
             "Here[^note1]\n\n[^note1]: First\n\n[^note1]: Second",
             "<p>Here<sup id=\"fnref:note1\"><a class=\"footnote-ref\" href=\"#fn:note1\" role=\"doc-noteref\">1</a></sup></p>
-<div class=\"footnotes\" role=\"doc-endnotes\"><hr /><ol><li class=\"footnote\" id=\"fn:note1\" role=\"doc-endnote\"><p>First&nbsp;<a class=\"footnote-backref\" rev=\"footnote\" href=\"#fnref:note1\" role=\"doc-backlink\">↩</a></p></li></ol></div>",
+<div class=\"footnotes\" role=\"doc-endnotes\"><hr /><ol><li class=\"footnote\" id=\"fn:note1\"><p>First&nbsp;<a class=\"footnote-backref\" rev=\"footnote\" href=\"#fnref:note1\" role=\"doc-backlink\">↩</a></p></li></ol></div>",
             "[]",
         ),
         // Labels are not key paths, so one label being a prefix of another
@@ -70,8 +80,8 @@ fn testFootnote() {
         (
             "[^a] and [^a.b]\n\n[^a]: note a\n\n[^a.b]: note ab",
             "<p><sup id=\"fnref:a\"><a class=\"footnote-ref\" href=\"#fn:a\" role=\"doc-noteref\">1</a></sup> and <sup id=\"fnref:a.b\"><a class=\"footnote-ref\" href=\"#fn:a.b\" role=\"doc-noteref\">2</a></sup></p>
-<div class=\"footnotes\" role=\"doc-endnotes\"><hr /><ol><li class=\"footnote\" id=\"fn:a\" role=\"doc-endnote\"><p>note a&nbsp;<a class=\"footnote-backref\" rev=\"footnote\" href=\"#fnref:a\" role=\"doc-backlink\">↩</a></p></li>
-<li class=\"footnote\" id=\"fn:a.b\" role=\"doc-endnote\"><p>note ab&nbsp;<a class=\"footnote-backref\" rev=\"footnote\" href=\"#fnref:a.b\" role=\"doc-backlink\">↩</a></p></li></ol></div>",
+<div class=\"footnotes\" role=\"doc-endnotes\"><hr /><ol><li class=\"footnote\" id=\"fn:a\"><p>note a&nbsp;<a class=\"footnote-backref\" rev=\"footnote\" href=\"#fnref:a\" role=\"doc-backlink\">↩</a></p></li>
+<li class=\"footnote\" id=\"fn:a.b\"><p>note ab&nbsp;<a class=\"footnote-backref\" rev=\"footnote\" href=\"#fnref:a.b\" role=\"doc-backlink\">↩</a></p></li></ol></div>",
             "[]",
         ),
         // "." and "/" are interchangeable key path delimiters, so these
@@ -79,8 +89,8 @@ fn testFootnote() {
         (
             "[^a.b] and [^a/b]\n\n[^a.b]: dot\n\n[^a/b]: slash",
             "<p><sup id=\"fnref:a.b\"><a class=\"footnote-ref\" href=\"#fn:a.b\" role=\"doc-noteref\">1</a></sup> and <sup id=\"fnref:a/b\"><a class=\"footnote-ref\" href=\"#fn:a/b\" role=\"doc-noteref\">2</a></sup></p>
-<div class=\"footnotes\" role=\"doc-endnotes\"><hr /><ol><li class=\"footnote\" id=\"fn:a.b\" role=\"doc-endnote\"><p>dot&nbsp;<a class=\"footnote-backref\" rev=\"footnote\" href=\"#fnref:a.b\" role=\"doc-backlink\">↩</a></p></li>
-<li class=\"footnote\" id=\"fn:a/b\" role=\"doc-endnote\"><p>slash&nbsp;<a class=\"footnote-backref\" rev=\"footnote\" href=\"#fnref:a/b\" role=\"doc-backlink\">↩</a></p></li></ol></div>",
+<div class=\"footnotes\" role=\"doc-endnotes\"><hr /><ol><li class=\"footnote\" id=\"fn:a.b\"><p>dot&nbsp;<a class=\"footnote-backref\" rev=\"footnote\" href=\"#fnref:a.b\" role=\"doc-backlink\">↩</a></p></li>
+<li class=\"footnote\" id=\"fn:a/b\"><p>slash&nbsp;<a class=\"footnote-backref\" rev=\"footnote\" href=\"#fnref:a/b\" role=\"doc-backlink\">↩</a></p></li></ol></div>",
             "[]",
         ),
     ];
@@ -110,11 +120,11 @@ fn testFootnotesWithCustomOptions() {
     let cases = [
         (
             "Here[^note1]\n\n[^note1]: There",
-            "<p>Here<sup id=\"fnref:note1\"><a class=\"custom-ref\" href=\"#fn:note1\" role=\"doc-noteref\">1</a></sup></p>\n<div class=\"custom-notes\" role=\"doc-endnotes\"><ol><li class=\"custom-footnote\" id=\"fn:note1\" role=\"doc-endnote\"><p>There&nbsp;<a class=\"custom-backref\" rev=\"footnote\" href=\"#fnref:note1\" role=\"doc-backlink\">↩ 🦄️ &lt;3 You</a></p></li></ol></div>",
+            "<p>Here<sup id=\"fnref:note1\"><a class=\"custom-ref\" href=\"#fn:note1\" role=\"doc-noteref\">1</a></sup></p>\n<div class=\"custom-notes\" role=\"doc-endnotes\"><ol><li class=\"custom-footnote\" id=\"fn:note1\"><p>There&nbsp;<a class=\"custom-backref\" rev=\"footnote\" href=\"#fnref:note1\" role=\"doc-backlink\">↩ 🦄️ &lt;3 You</a></p></li></ol></div>",
         ),
         (
             "_Here_[^note1]\n\n[^note1]: **There**",
-            "<p><em>Here</em><sup id=\"fnref:note1\"><a class=\"custom-ref\" href=\"#fn:note1\" role=\"doc-noteref\">1</a></sup></p>\n<div class=\"custom-notes\" role=\"doc-endnotes\"><ol><li class=\"custom-footnote\" id=\"fn:note1\" role=\"doc-endnote\"><p><strong>There</strong>&nbsp;<a class=\"custom-backref\" rev=\"footnote\" href=\"#fnref:note1\" role=\"doc-backlink\">↩ 🦄️ &lt;3 You</a></p></li></ol></div>",
+            "<p><em>Here</em><sup id=\"fnref:note1\"><a class=\"custom-ref\" href=\"#fn:note1\" role=\"doc-noteref\">1</a></sup></p>\n<div class=\"custom-notes\" role=\"doc-endnotes\"><ol><li class=\"custom-footnote\" id=\"fn:note1\"><p><strong>There</strong>&nbsp;<a class=\"custom-backref\" rev=\"footnote\" href=\"#fnref:note1\" role=\"doc-backlink\">↩ 🦄️ &lt;3 You</a></p></li></ol></div>",
         ),
         (
             "Disabled inline notes^[note1]",
@@ -134,7 +144,7 @@ fn testFootnotesWithEmptySymbol() {
     let converter = converter(r#"{"backref_symbol": ""}"#);
 
     let input = "Here[^note1]\n\n[^note1]: There";
-    let expected = "<p>Here<sup id=\"fnref:note1\"><a class=\"footnote-ref\" href=\"#fn:note1\" role=\"doc-noteref\">1</a></sup></p>\n<div class=\"footnotes\" role=\"doc-endnotes\"><hr /><ol><li class=\"footnote\" id=\"fn:note1\" role=\"doc-endnote\"><p>There&nbsp;<a class=\"footnote-backref\" rev=\"footnote\" href=\"#fnref:note1\" role=\"doc-backlink\" /></p></li></ol></div>";
+    let expected = "<p>Here<sup id=\"fnref:note1\"><a class=\"footnote-ref\" href=\"#fn:note1\" role=\"doc-noteref\">1</a></sup></p>\n<div class=\"footnotes\" role=\"doc-endnotes\"><hr /><ol><li class=\"footnote\" id=\"fn:note1\"><p>There&nbsp;<a class=\"footnote-backref\" rev=\"footnote\" href=\"#fnref:note1\" role=\"doc-backlink\"></a></p></li></ol></div>";
 
     assert_eq!(trim(&convert(&converter, input)), expected);
 }
@@ -398,6 +408,60 @@ fn testAutolinkedUrlAfterFootnoteInLinkText() {
     );
 }
 
+#[rstest]
+#[case::path(
+    "See http://a.b/c[^1]",
+    "<p>See <a href=\"http://a.b/c\">http://a.b/c</a>(ref)</p>"
+)]
+#[case::query(
+    "See http://a.b/?c=1[^1].",
+    "<p>See <a href=\"http://a.b/?c=1\">http://a.b/?c=1</a>(ref).</p>"
+)]
+#[case::query_with_brackets(
+    "See http://a.b/?c[]=1&d[e]=2[^1]",
+    "<p>See <a href=\"http://a.b/?c[]=1&amp;d[e]=2\">http://a.b/?c[]=1&amp;d[e]=2</a>(ref)</p>"
+)]
+#[case::www(
+    "www.a.b/?c=1[^1]",
+    "<p><a href=\"http://www.a.b/?c=1\">www.a.b/?c=1</a>(ref)</p>"
+)]
+#[case::after_non_ascii_text(
+    "请看http://a.b/?c=1[^1]",
+    "<p>请看<a href=\"http://a.b/?c=1\">http://a.b/?c=1</a>(ref)</p>"
+)]
+#[case::two_footnotes(
+    "http://a.b/?c=1[^1][^2]",
+    "<p><a href=\"http://a.b/?c=1\">http://a.b/?c=1</a>(ref)(ref)</p>"
+)]
+#[case::two_urls(
+    "http://a.b/?c=1[^1] http://a.b/?c=2[^2]",
+    "<p><a href=\"http://a.b/?c=1\">http://a.b/?c=1</a>(ref) <a href=\"http://a.b/?c=2\">http://a.b/?c=2</a>(ref)</p>"
+)]
+#[case::link_text(
+    "[see http://a.b/?c=1[^1]](/u)",
+    "<p><a href=\"/u\">see http://a.b/?c=1(ref)</a></p>"
+)]
+#[case::link_text_query_with_brackets(
+    "[see http://a.b/?c[d]=1[^1]](/u)",
+    "<p><a href=\"/u\">see http://a.b/?c[d]=1(ref)</a></p>"
+)]
+#[case::unmatched_bracket(
+    "[see http://a.b/?c=1[^1]",
+    "<p>[see <a href=\"http://a.b/?c=1\">http://a.b/?c=1</a>(ref)</p>"
+)]
+fn testFootnoteAfterAutolinkedUrl(#[case] string: &str, #[case] expected: &str) {
+    let html = replace_references(&convert(
+        &with_extension(AutolinkExtension),
+        &format!("{string}\n\n[^1]: first\n\n[^2]: second"),
+    ));
+
+    assert!(
+        html.starts_with(&format!("{expected}\n<div class=\"footnotes\"")),
+        "{html}"
+    );
+    assert!(html.contains("first"), "{html}");
+}
+
 #[test]
 fn testApostropheAfterFootnote() {
     let html = replace_references(&convert(
@@ -431,4 +495,135 @@ fn testCodeSpanAfterVeryLongReferenceLabel() {
     );
 
     assert!(!html.contains("<b>"));
+}
+
+#[rstest]
+#[case::blank_line_before_the_next_item(
+    "- a\n- [^1]: n\n\n- b\n",
+    "<ul>\n<li>\n<p>a</p>\n</li>\n<li></li>\n<li>\n<p>b</p>\n</li>\n</ul>\n"
+)]
+#[case::blank_line_before_the_next_block_of_the_item(
+    "- [^1]: n\n\n  b\n",
+    "<ul>\n<li>\n<p>b</p>\n</li>\n</ul>\n"
+)]
+#[case::blank_line_after_an_empty_footnote(
+    "- [^1]:\n\n- b\n",
+    "<ul>\n<li></li>\n<li>\n<p>b</p>\n</li>\n</ul>\n"
+)]
+#[case::blank_line_after_a_footnote_ending_with_a_list(
+    "- [^1]: n\n\n      - x\n\n- b\n",
+    "<ul>\n<li></li>\n<li>\n<p>b</p>\n</li>\n</ul>\n"
+)]
+#[case::blank_line_after_a_footnote_in_a_footnote(
+    "- [^1]: [^2]: m\n\n- b\n",
+    "<ul>\n<li></li>\n<li>\n<p>b</p>\n</li>\n</ul>\n"
+)]
+#[case::blank_line_after_a_footnote_in_a_nested_list(
+    "- a\n  - [^1]: n\n\n- c\n",
+    "<ul>\n<li>\n<p>a</p>\n<ul>\n<li></li>\n</ul>\n</li>\n<li>\n<p>c</p>\n</li>\n</ul>\n"
+)]
+#[case::blank_line_before_the_next_block_of_a_description(
+    "T\n: [^1]: n\n\n  b\n",
+    "<dl>\n<dt>T</dt>\n<dd><p>b</p></dd>\n</dl>\n"
+)]
+#[case::no_blank_line(
+    "- a\n- [^1]: n\n- b\n",
+    "<ul>\n<li>a</li>\n<li></li>\n<li>b</li>\n</ul>\n"
+)]
+#[case::no_blank_line_after_a_lazy_continuation_line(
+    "- [^1]: n\nlazy\n- b\n",
+    "<ul>\n<li></li>\n<li>b</li>\n</ul>\n"
+)]
+#[case::blank_line_inside_the_footnote_only(
+    "- [^1]: n\n\n      m\n- b\n",
+    "<ul>\n<li></li>\n<li>b</li>\n</ul>\n"
+)]
+#[case::blank_line_after_the_last_item(
+    "- a\n- [^1]: n\n\n",
+    "<ul>\n<li>a</li>\n<li></li>\n</ul>\n"
+)]
+fn testBlankLineAfterFootnoteMakesListLoose(#[case] input: &str, #[case] expected_list: &str) {
+    assert_eq!(
+        convert(&with_extension(DescriptionListExtension), input),
+        expected_list
+    );
+}
+
+#[rstest]
+#[case::one_line("[^1]: a", 3)]
+#[case::trailing_blank_lines("[^1]: a\n\n\n", 3)]
+#[case::followed_by_another_block("[^1]: a\n\n# b\n", 3)]
+#[case::several_paragraphs("[^1]: a\n\n    b\n    c\n\n", 6)]
+#[case::nested_blocks("[^1]: a\n\n    > - b\n    > - c\n\nd\n", 6)]
+#[case::empty("[^1]:\n\nb\n", 3)]
+fn testFootnoteLineRange(#[case] definition: &str, #[case] expected_end_line: i64) {
+    let environment = Environment::new(&PhpArray::new()).unwrap();
+    environment
+        .add_extension(share(CommonMarkCoreExtension))
+        .unwrap();
+    environment.add_extension(share(FootnoteExtension)).unwrap();
+
+    let document = MarkdownParser::new(environment)
+        .parse(format!("Here[^1]\n\n{definition}").as_bytes())
+        .unwrap();
+    let footnote = Query::new()
+        .r#where(vec![Query::r#type(FOOTNOTE)])
+        .find_one(&document)
+        .unwrap();
+
+    assert_eq!(footnote.start_line(), Some(3));
+    assert_eq!(footnote.end_line(), Some(expected_end_line));
+}
+
+#[test]
+fn testImageWithBracketInAttributesIsNotTakenForFootnote() {
+    let html = convert(
+        &with_extension(AttributesExtension),
+        "![^{title=\"]\"}](/img.png)",
+    );
+
+    assert_eq!(trim(&html), "<p><img src=\"/img.png\" alt=\"^\" /></p>");
+}
+
+/// The anonymous image parser of the test.
+#[derive(Debug)]
+struct SizedImageParser;
+
+impl Aware for SizedImageParser {}
+
+impl InlineParserInterface for SizedImageParser {
+    fn get_match_definition(&self) -> InlineParserMatch {
+        InlineParserMatch::regex(r"!\[([^\]]*)\]\((\S+) =\d+x\d+\)")
+    }
+
+    fn parse(&self, inline_context: &mut InlineParserContext) -> Result<bool> {
+        let length = inline_context.get_full_match_length();
+        inline_context.get_cursor().advance_by(length, false);
+        let [alt, url] = inline_context.get_sub_matches() else {
+            panic!("{:?}", inline_context.get_matches());
+        };
+        let image = Link::image(url.as_str(), Some(alt), None)?;
+        inline_context.get_container().append_child(&image)?;
+
+        Ok(true)
+    }
+}
+
+#[test]
+fn testOtherParsersCanHandleImagesFirst() {
+    let environment = Environment::new(&PhpArray::new()).unwrap();
+    environment
+        .add_extension(share(CommonMarkCoreExtension))
+        .unwrap();
+    environment.add_extension(share(FootnoteExtension)).unwrap();
+    environment
+        .add_inline_parser(share(SizedImageParser), 20)
+        .unwrap();
+
+    let html = convert(
+        &MarkdownConverter::new(environment),
+        "![^_^](/img.png =10x20)",
+    );
+
+    assert_eq!(trim(&html), "<p><img src=\"/img.png\" alt=\"^_^\" /></p>");
 }

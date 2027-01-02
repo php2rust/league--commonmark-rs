@@ -3,7 +3,7 @@
 use php2rs_league_commonmark::delimiter::Delimiter;
 use php2rs_league_commonmark::delimiter::processor::DelimiterProcessorInterface;
 use php2rs_league_commonmark::extension::smart_punct::{
-    DOUBLE_QUOTE_CLOSER, DOUBLE_QUOTE_OPENER, QuoteProcessor, SINGLE_QUOTE_CLOSER,
+    DOUBLE_QUOTE_CLOSER, DOUBLE_QUOTE_OPENER, Quote, QuoteProcessor, SINGLE_QUOTE_CLOSER,
     SINGLE_QUOTE_OPENER,
 };
 use php2rs_league_commonmark::node::Node;
@@ -68,6 +68,8 @@ fn testDoubleQuoteProcessor() {
     let closer = Text::node("");
     let _owner = owner(&opener, &closer);
     processor.process(&opener, &closer, 1).unwrap();
+    assert!(opener.next().unwrap().is::<Quote>());
+    assert!(closer.previous().unwrap().is::<Quote>());
     assert_eq!(opener.next().unwrap().literal().as_deref(), Some("“"));
     assert_eq!(closer.previous().unwrap().literal().as_deref(), Some("”"));
 }

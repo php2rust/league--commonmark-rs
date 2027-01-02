@@ -92,6 +92,25 @@ fn testRenderDisallowUnsafeLink() {
 }
 
 #[test]
+fn testRenderDisallowUnsafeLinkIgnoresHrefAttribute() {
+    let inline = Link::node("javascript:void(0)", None, None).unwrap();
+    inline
+        .data_mut()
+        .set("attributes/id", Value::from("foo"))
+        .unwrap();
+    inline
+        .data_mut()
+        .set("attributes/href", Value::from("https://example.com"))
+        .unwrap();
+
+    let result = element(
+        renderer(r#"{"allow_unsafe_links": false}"#)
+            .render(&inline, &FakeChildNodeRenderer::default()),
+    );
+    assert_eq!(result.to_string(), "<a id=\"foo\"></a>");
+}
+
+#[test]
 fn testRenderWithInvalidType() {
     assert_error(
         renderer("{}").render(&other_inline(false), &FakeChildNodeRenderer::default()),

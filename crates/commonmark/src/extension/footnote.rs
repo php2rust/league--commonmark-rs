@@ -23,7 +23,8 @@ pub use self::event::{
 use self::node::{FOOTNOTE, FOOTNOTE_BACKREF, FOOTNOTE_CONTAINER, FOOTNOTE_REF};
 pub use self::node::{Footnote, FootnoteBackref, FootnoteContainer, FootnoteRef};
 pub use self::parser::{
-    AnonymousFootnoteRefParser, FootnoteParser, FootnoteRefParser, FootnoteStartParser,
+    AnonymousFootnoteRefParser, FootnoteBangParser, FootnoteParser, FootnoteRefParser,
+    FootnoteStartParser,
 };
 pub use self::renderer::{
     FootnoteBackrefRenderer, FootnoteContainerRenderer, FootnoteRefRenderer, FootnoteRenderer,
@@ -82,6 +83,9 @@ impl ExtensionInterface for FootnoteExtension {
         environment
             .add_block_start_parser(Rc::new(FootnoteStartParser), 51)?
             .add_inline_parser(Rc::new(FootnoteRefParser::default()), 51)?
+            // Only needs to run before the core BangParser, so other parsers can
+            // still handle "![" first
+            .add_inline_parser(Rc::new(FootnoteBangParser), 11)?
             .add_renderer(
                 FOOTNOTE_CONTAINER,
                 Rc::new(FootnoteContainerRenderer::default()),

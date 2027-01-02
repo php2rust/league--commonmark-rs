@@ -22,3 +22,19 @@ fn testAddDifferentPriorities() {
     let items: Vec<&str> = list.iter().copied().collect();
     assert_eq!(items, ["bar", "foo", "baz"]);
 }
+
+#[test]
+fn testNestedIteration() {
+    let mut list = PrioritizedList::default();
+    list.add("foo", 10);
+    list.add("bar", 0);
+
+    let mut pairs = Vec::new();
+    for outer in list.iter() {
+        for inner in list.iter() {
+            pairs.push(format!("{outer}/{inner}"));
+        }
+    }
+
+    assert_eq!(pairs, ["foo/foo", "foo/bar", "bar/foo", "bar/bar"]);
+}

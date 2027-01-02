@@ -3,6 +3,8 @@
 //!
 //! Upstream: league/commonmark src/Extension/TableOfContents/TableOfContentsGenerator.php src/Extension/TableOfContents/TableOfContentsGeneratorInterface.php
 
+use php2rs_compatibility_tools::value::Value;
+
 use super::node::TableOfContents;
 use super::normalizer::{
     AsIsNormalizerStrategy, FlatNormalizerStrategy, NormalizerStrategyInterface,
@@ -14,8 +16,8 @@ use crate::extension::common_mark::node::block::{
 };
 use crate::extension::common_mark::node::inline::Link;
 use crate::extension::heading_permalink::HeadingPermalink;
+use crate::node::inline::Newline;
 use crate::node::node_iterator::FLAG_BLOCKS_ONLY;
-use crate::node::string_container_helper::get_child_text;
 use crate::node::{Node, RAW_MARKUP_CONTAINER_INTERFACE};
 
 /// `TableOfContentsGenerator::STYLE_BULLET`.
@@ -99,14 +101,48 @@ impl TableOfContentsGenerator {
         Ok(toc)
     }
 
-    /// The `HeadingPermalink` children of the headings.
-    fn get_heading_links(document: &Node) -> Vec<Node> {
-        document
+    /// `getHeadingLinks($document)`: the headings which can be linked to, each
+    /// with its slug.
+    fn get_heading_links(document: &Node) -> Result<Vec<(Node, String)>> {
+        let mut links = Vec::new();
+        for node in document
             .iterator(FLAG_BLOCKS_ONLY)
             .filter(Node::is::<Heading>)
-            .flat_map(|node| node.children())
-            .filter(Node::is::<HeadingPermalink>)
-            .collect()
+        {
+            let linked = links.len();
+            for child in node.children() {
+                if let Some(permalink) = child.downcast::<HeadingPermalink>() {
+                    links.push((node.clone(), permalink.get_slug().to_owned()));
+                }
+            }
+
+            // Only set when the heading has an ID but no anchor node
+            let slug = node.data().get_or("heading_permalink/slug", Value::Null)?;
+            if let Value::String(slug) = slug
+                && links.len() == linked
+            {
+                links.push((node, slug.to_string_lossy().into_owned()));
+            }
+        }
+        Ok(links)
+    }
+
+    /// `getHeadingText($heading)`.
+    ///
+    /// Unlike heading slugs, which join the lines as GitHub does, this keeps
+    /// line breaks so that words stay apart.
+    fn get_heading_text(heading: &Node) -> String {
+        let mut text = String::new();
+        for node in heading.iterator(0) {
+            if node.is::<Newline>() {
+                text.push('\n');
+            } else if node.is_string_container()
+                && !node.is_instance_of(RAW_MARKUP_CONTAINER_INTERFACE)
+            {
+                text.push_str(&node.literal().unwrap_or_default());
+            }
+        }
+        text
     }
 
     fn get_normalizer(&self, toc: &Node) -> Result<Box<dyn NormalizerStrategyInterface>> {
@@ -130,11 +166,7 @@ impl TableOfContentsGeneratorInterface for TableOfContentsGenerator {
 
         let mut first_heading: Option<Node> = None;
 
-        for heading_link in Self::get_heading_links(document) {
-            // Make sure this is actually tied to a heading
-            let Some(heading) = heading_link.parent() else {
-                continue;
-            };
+        for (heading, slug) in Self::get_heading_links(document)? {
             let Some(level) = heading.downcast::<Heading>().map(|heading| heading.level) else {
                 continue;
             };
@@ -153,12 +185,9 @@ impl TableOfContentsGeneratorInterface for TableOfContentsGenerator {
             toc.set_end_line(heading.end_line());
 
             // Create the new link
-            let slug = heading_link
-                .downcast::<HeadingPermalink>()
-                .map_or_else(String::new, |permalink| permalink.get_slug().to_owned());
             let link = Link::node(
                 format!("#{}{slug}", self.fragment_prefix),
-                Some(&get_child_text(&heading, &[RAW_MARKUP_CONTAINER_INTERFACE])),
+                Some(&Self::get_heading_text(&heading)),
                 None,
             )?;
 

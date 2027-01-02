@@ -150,6 +150,26 @@ const EXTRA: &[(&str, &str, &str)] = &[
         "(a)\"b\" c",
         "<p>(a)“b” c</p>\n",
     ),
+    (
+        "double quote between an opening parenthesis and emphasis opens a quotation",
+        "The film (\"*Metropolis*\")",
+        "<p>The film (“<em>Metropolis</em>”)</p>\n",
+    ),
+    (
+        "double quote between an opening bracket and other punctuation opens a quotation",
+        "He agreed [\"...\"]",
+        "<p>He agreed [“…”]</p>\n",
+    ),
+    (
+        "single quote between an opening parenthesis and emphasis opens a quotation",
+        "The film ('*Metropolis*')",
+        "<p>The film (‘<em>Metropolis</em>’)</p>\n",
+    ),
+    (
+        "quote between an opening bracket and a space does not open a quotation",
+        "(\" a\")",
+        "<p>(” a”)</p>\n",
+    ),
 ];
 
 /// `testSpecExample()` over commonmark.js 0.31.1 `test/smart_punct.txt`
@@ -204,5 +224,46 @@ fn testDoubleQuoteAfterClosingBracketUsesCustomQuoteCharacters() {
             &MarkdownConverter::new(environment),
             "(a)\"b\" and [c](/u)\"d\""
         )
+    );
+}
+
+/// A converter with the CommonMark core and smart punctuation extensions and
+/// the `smartpunct` options (JSON).
+fn converter_with(smartpunct: &str) -> MarkdownConverter {
+    let environment =
+        Environment::new(&json_array(&format!(r#"{{"smartpunct": {smartpunct}}}"#))).unwrap();
+    environment
+        .add_extension(share(CommonMarkCoreExtension))
+        .unwrap();
+    environment
+        .add_extension(share(SmartPunctExtension))
+        .unwrap();
+    MarkdownConverter::new(environment)
+}
+
+#[test]
+fn testUnpairedDoubleQuotesUseCustomQuoteCharacters() {
+    let converter = converter_with(
+        r#"{"double_quote_opener": "«", "double_quote_closer": "»", "single_quote_opener": "‹", "single_quote_closer": "›"}"#,
+    );
+
+    assert_eq!(
+        "<p>«It’s the first paragraph.</p>\n<p>«And ‹the› last.» <em>a</em>»</p>\n",
+        convert(
+            &converter,
+            "\"It's the first paragraph.\n\n\"And 'the' last.\" *a*\""
+        )
+    );
+}
+
+#[test]
+fn testStraightQuotesCanBeConfigured() {
+    let converter = converter_with(
+        r#"{"double_quote_opener": "„", "double_quote_closer": "\"", "single_quote_opener": "'", "single_quote_closer": "'"}"#,
+    );
+
+    assert_eq!(
+        "<p>„It’s 'a' <em>b</em>&quot; „c</p>\n",
+        convert(&converter, "\"It's 'a' *b*\" \"c")
     );
 }

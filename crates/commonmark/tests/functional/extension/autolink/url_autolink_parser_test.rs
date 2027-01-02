@@ -520,6 +520,136 @@ const SHORT_ROWS: &[(&str, &str)] = &[
         "http://x.com/?a=]x",
         "<p><a href=\"http://x.com/?a=]x\">http://x.com/?a=]x</a></p>",
     ),
+    (
+        "Google Meet:\u{a0}https://x.y/a",
+        "<p>Google Meet:\u{a0}<a href=\"https://x.y/a\">https://x.y/a</a></p>",
+    ),
+    (
+        "请看https://x.y/a 谢谢",
+        "<p>请看<a href=\"https://x.y/a\">https://x.y/a</a> 谢谢</p>",
+    ),
+    (
+        "官网：https://x.y/a",
+        "<p>官网：<a href=\"https://x.y/a\">https://x.y/a</a></p>",
+    ),
+    (
+        "「https://x.y/a」",
+        "<p>「<a href=\"https://x.y/a\">https://x.y/a</a>」</p>",
+    ),
+    (
+        "👉https://x.y/a",
+        "<p>👉<a href=\"https://x.y/a\">https://x.y/a</a></p>",
+    ),
+    (
+        "[官网：https://x.y/a](/url)",
+        "<p><a href=\"/url\">官网：https://x.y/a</a></p>",
+    ),
+    (
+        "Google Meet:\u{a0}www.x.y",
+        "<p>Google Meet:\u{a0}www.x.y</p>",
+    ),
+    (
+        "{% embed url=\"https://x.y/a\" %}",
+        "<p>{% embed url=&quot;https://x.y/a&quot; %}</p>",
+    ),
+    ("sftp://x.y/a", "<p>sftp://x.y/a</p>"),
+    (
+        "www.a.com<br>www.b.com",
+        "<p><a href=\"http://www.a.com\">www.a.com</a><br>www.b.com</p>",
+    ),
+    (
+        "http://www.a.com<br>b.com",
+        "<p><a href=\"http://www.a.com\">http://www.a.com</a><br>b.com</p>",
+    ),
+    (
+        "www.a.com<b>www.b.com</b>",
+        "<p><a href=\"http://www.a.com\">www.a.com</a><b>www.b.com</b></p>",
+    ),
+    (
+        "http://localhost<br>b.com",
+        "<p><a href=\"http://localhost\">http://localhost</a><br>b.com</p>",
+    ),
+    (
+        "http://a.com:80<br>b.com",
+        "<p><a href=\"http://a.com:80\">http://a.com:80</a><br>b.com</p>",
+    ),
+    (
+        "http://☎.a<br>b.com",
+        "<p><a href=\"http://☎.a\">http://☎.a</a><br>b.com</p>",
+    ),
+    (
+        "http://a<b.com",
+        "<p><a href=\"http://a\">http://a</a>&lt;b.com</p>",
+    ),
+    ("www.<br>b.com", "<p>www.<br>b.com</p>"),
+    (
+        "http://☎.com www.a💩b.com",
+        "<p><a href=\"http://☎.com\">http://☎.com</a> <a href=\"http://www.a💩b.com\">www.a💩b.com</a></p>",
+    ),
+    (
+        "www.a$b+c=d>e^f`g|h~i.com",
+        "<p><a href=\"http://www.a$b+c=d&gt;e^f`g|h~i.com\">www.a$b+c=d&gt;e^f`g|h~i.com</a></p>",
+    ),
+    (
+        "https://hi.wikipedia.org/wiki/हिन्दी end",
+        "<p><a href=\"https://hi.wikipedia.org/wiki/हिन्दी\">https://hi.wikipedia.org/wiki/हिन्दी</a> end</p>",
+    ),
+    (
+        "https://x.y/?q=हिन्दी#हिन्दी end",
+        "<p><a href=\"https://x.y/?q=हिन्दी#हिन्दी\">https://x.y/?q=हिन्दी#हिन्दी</a> end</p>",
+    ),
+    (
+        "www.x.y/cafe\u{301}/a. end",
+        "<p><a href=\"http://www.x.y/cafe\u{301}/a\">www.x.y/cafe\u{301}/a</a>. end</p>",
+    ),
+    (
+        "[see https://x.y/?q=हिन्दी] end",
+        "<p>[see <a href=\"https://x.y/?q=हिन्दी\">https://x.y/?q=हिन्दी</a>] end</p>",
+    ),
+    (
+        "https://x.y/می\u{200c}خواهم end",
+        "<p><a href=\"https://x.y/می\u{200c}خواهم\">https://x.y/می\u{200c}خواهم</a> end</p>",
+    ),
+    (
+        "https://x.y/?q=ക്\u{200d}ഷ#ക്\u{200d}ഷ end",
+        "<p><a href=\"https://x.y/?q=ക്\u{200d}ഷ#ക്\u{200d}ഷ\">https://x.y/?q=ക്\u{200d}ഷ#ക്\u{200d}ഷ</a> end</p>",
+    ),
+    (
+        "[see https://x.y/?q=می\u{200c}خواهم] end",
+        "<p>[see <a href=\"https://x.y/?q=می\u{200c}خواهم\">https://x.y/?q=می\u{200c}خواهم</a>] end</p>",
+    ),
+    (
+        "http://x.com/?a[]=1&b[x]=2",
+        "<p><a href=\"http://x.com/?a[]=1&amp;b[x]=2\">http://x.com/?a[]=1&amp;b[x]=2</a></p>",
+    ),
+    (
+        "[http://x.com/?a[x]=1](/u)",
+        "<p><a href=\"/u\">http://x.com/?a[x]=1</a></p>",
+    ),
+    (
+        "http://x.com/?a[ b",
+        "<p><a href=\"http://x.com/?a[\">http://x.com/?a[</a> b</p>",
+    ),
+    (
+        "http://x.com/?a=1[^1] b",
+        "<p><a href=\"http://x.com/?a=1\">http://x.com/?a=1</a>[^1] b</p>",
+    ),
+    (
+        "http://x.com/?a=1.[^1] b",
+        "<p><a href=\"http://x.com/?a=1\">http://x.com/?a=1</a>.[^1] b</p>",
+    ),
+    (
+        "请看http://x.com/?a=1[^1]",
+        "<p>请看<a href=\"http://x.com/?a=1\">http://x.com/?a=1</a>[^1]</p>",
+    ),
+    (
+        "http://x.com/?a[x]=1[^1]",
+        "<p><a href=\"http://x.com/?a[x]=1\">http://x.com/?a[x]=1</a>[^1]</p>",
+    ),
+    (
+        "[see http://x.com/?a[x]=1[^1]](/u)",
+        "<p><a href=\"/u\">see http://x.com/?a[x]=1[^1]</a></p>",
+    ),
 ];
 
 /// `dataProviderForAutolinkTests()`.
@@ -560,7 +690,7 @@ fn data_provider_for_autolink_tests() -> Vec<(String, String)> {
 /// The data provider has every row.
 #[test]
 fn data_provider_has_every_row() {
-    assert_eq!(data_provider_for_autolink_tests().len(), 157);
+    assert_eq!(data_provider_for_autolink_tests().len(), 191);
 }
 
 #[test]

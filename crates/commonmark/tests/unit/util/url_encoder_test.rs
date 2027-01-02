@@ -28,6 +28,22 @@ use crate::support::assert_error;
 #[case("}", "%7D")]
 #[case("[", "%5B")]
 #[case("]", "%5D")]
+#[case("http://[::1]", "http://[::1]")]
+#[case("http://[::1]/x", "http://[::1]/x")]
+#[case("http://[2001:DB8::1]:8080/x", "http://[2001:DB8::1]:8080/x")]
+#[case(
+    "http://[::ffff:192.0.2.1]?a[]=1#[b]",
+    "http://[::ffff:192.0.2.1]?a%5B%5D=1#%5Bb%5D"
+)]
+#[case("//üser:pw@[::1]/é[1]", "//%C3%BCser:pw@[::1]/%C3%A9%5B1%5D")]
+#[case("http://%5B::1%5D/x", "http://[::1]/x")]
+#[case("http://example.com/path[1]", "http://example.com/path%5B1%5D")]
+#[case("http://example.com//[::1]/", "http://example.com//%5B::1%5D/")]
+#[case("/x//[::1]/", "/x//%5B::1%5D/")]
+#[case("http://[not-an-ip]/x", "http://%5Bnot-an-ip%5D/x")]
+#[case("http://[::1]@example.com/", "http://%5B::1%5D@example.com/")]
+#[case("http://[::1]:80@example.com/", "http://%5B::1%5D:80@example.com/")]
+#[case("http://[::1]example.com/", "http://%5B::1%5Dexample.com/")]
 #[case("\\", "%5C")]
 #[case("|", "%7C")]
 #[case(";", ";")]

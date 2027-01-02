@@ -29,7 +29,7 @@ fn testDefaultAttributes() {
 
     assert_eq!(attribute(&output, "class"), Some("footnote"));
     assert_eq!(attribute(&output, "id"), Some("fn:label"));
-    assert_eq!(attribute(&output, "role"), Some("doc-endnote"));
+    assert_eq!(attribute(&output, "role"), None);
 }
 
 #[test]

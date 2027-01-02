@@ -1,11 +1,14 @@
 //! Upstream: league/commonmark tests/unit/Extension/Embed/EmbedProcessorTest.php
 
 use php2rs_league_commonmark::event::DocumentParsedEvent;
+use php2rs_league_commonmark::extension::common_mark::node::block::BlockQuote;
 use php2rs_league_commonmark::extension::common_mark::node::inline::Link;
 use php2rs_league_commonmark::extension::embed::{
     Embed, EmbedProcessor, FALLBACK_LINK, FALLBACK_REMOVE,
 };
+use php2rs_league_commonmark::node::Node;
 use php2rs_league_commonmark::node::block::{Document, Paragraph};
+use php2rs_league_commonmark::node::inline::Text;
 use php2rs_league_commonmark::share;
 
 use super::fake_adapter::{FakeAdapter, MockAdapter};
@@ -129,4 +132,29 @@ fn testWithFallbackLink() {
         link.downcast::<Link>().unwrap().url,
         "https://www.youtube.com/watch?v=jsYAYXeVtoM"
     );
+}
+
+#[test]
+fn testReplacesNestedEmbedsWithText() {
+    let adapter = share(FakeAdapter::default());
+    let processor = EmbedProcessor::new(adapter.clone(), FALLBACK_REMOVE);
+
+    // The start parser doesn't create these, but custom parsers and event listeners can
+    let document = Document::node(None);
+    let quote = Node::new(BlockQuote);
+    document.append_child(&quote).unwrap();
+    quote
+        .append_child(&Embed::node("https://example.com/video", None))
+        .unwrap();
+
+    processor
+        .invoke(&DocumentParsedEvent::new(document))
+        .unwrap();
+
+    assert_eq!(adapter.get_updated_embeds(), []);
+    let paragraph = quote.first_child().unwrap();
+    assert!(paragraph.is::<Paragraph>());
+    let text = paragraph.first_child().unwrap();
+    assert!(text.is::<Text>());
+    assert_eq!(text.literal().as_deref(), Some("https://example.com/video"));
 }

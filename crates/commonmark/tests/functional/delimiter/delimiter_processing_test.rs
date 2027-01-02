@@ -82,7 +82,7 @@ impl DelimiterProcessorInterface for TestDelimiterProcessor {
 
 /// `UppercaseDelimiterProcessor`.
 #[derive(Debug)]
-struct UppercaseDelimiterProcessor;
+pub struct UppercaseDelimiterProcessor;
 
 impl Aware for UppercaseDelimiterProcessor {}
 
@@ -116,11 +116,11 @@ impl DelimiterProcessorInterface for UppercaseDelimiterProcessor {
     }
 }
 
-const UPPERCASE_TEXT: &str = "League\\CommonMark\\Tests\\Functional\\Delimiter\\UppercaseText";
+pub const UPPERCASE_TEXT: &str = "League\\CommonMark\\Tests\\Functional\\Delimiter\\UppercaseText";
 
 /// `UppercaseText`.
 #[derive(Debug, Clone)]
-struct UppercaseText;
+pub struct UppercaseText;
 
 impl NodeValue for UppercaseText {
     fn class_chain(&self) -> &'static [&'static str] {
@@ -130,7 +130,7 @@ impl NodeValue for UppercaseText {
 
 /// `UppercaseTextRenderer`.
 #[derive(Debug)]
-struct UppercaseTextRenderer;
+pub struct UppercaseTextRenderer;
 
 impl Aware for UppercaseTextRenderer {}
 

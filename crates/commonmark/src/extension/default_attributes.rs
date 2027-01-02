@@ -27,6 +27,8 @@ use crate::environment::{Aware, Environment, ExtensionInterface};
 use crate::event::{DOCUMENT_PARSED_EVENT, DocumentParsedEvent};
 use crate::exception::{Error, Result};
 use crate::extension::attributes::merge_attributes;
+use crate::extension::heading_permalink::HEADING_PERMALINK;
+use crate::extension::table_of_contents::TABLE_OF_CONTENTS;
 use crate::node::Node;
 
 /// `DefaultAttributesExtension::RESERVED_KEYS`: the keys belonging to
@@ -297,6 +299,8 @@ impl ExtensionInterface for DefaultAttributesExtension {
     }
 
     fn register(&self, environment: &Environment) -> Result<()> {
+        // Runs after the Attributes extension, whichever was added first, so
+        // we can see what the author wrote
         let processor = Rc::new(ApplyDefaultAttributesProcessor::default());
         let listener = Rc::clone(&processor);
         environment.add_event_listener_on(
@@ -307,7 +311,21 @@ impl ExtensionInterface for DefaultAttributesExtension {
                     .map_or(Ok(()), |event| listener.on_document_parsed(event))
             }),
             processor.as_ref(),
-            0,
+            -1,
+        )?;
+
+        // Runs after the Heading Permalink (-100) and Table of Contents (-150)
+        // extensions have added their nodes
+        let listener = Rc::clone(&processor);
+        environment.add_event_listener_on(
+            DOCUMENT_PARSED_EVENT,
+            Rc::new(move |event| {
+                event
+                    .downcast_mut::<DocumentParsedEvent>()
+                    .map_or(Ok(()), |event| listener.on_nodes_generated(event))
+            }),
+            processor.as_ref(),
+            -200,
         )?;
         Ok(())
     }
@@ -329,6 +347,11 @@ enum Resolved {
         callback: Callback,
     },
 }
+
+/// `ApplyDefaultAttributesProcessor::GENERATED_NODES`: nodes which other
+/// extensions only add to the document after the defaults were applied to its
+/// content.
+const GENERATED_NODES: [&str; 2] = [HEADING_PERMALINK, TABLE_OF_CONTENTS];
 
 /// The resolved attributes of each node class.
 type ResolvedMap = HashMap<String, Vec<(Key, Resolved)>>;
@@ -357,19 +380,40 @@ impl ApplyDefaultAttributesProcessor {
     /// When an option cannot be read, a callback throws, or (in the legacy
     /// mode) a string or array callable fails with a `TypeError`.
     pub fn on_document_parsed(&self, event: &DocumentParsedEvent) -> Result<()> {
+        self.apply_attributes(event.get_document(), false)
+    }
+
+    /// `onNodesGenerated($event)`: applies the defaults of the nodes that
+    /// didn't exist yet in [`Self::on_document_parsed`].
+    ///
+    /// The lists and links in a table of contents don't get any, as defaults
+    /// like a `target="_blank"` for links are meant for the ones in the
+    /// content.
+    ///
+    /// # Errors
+    ///
+    /// As [`Self::on_document_parsed`].
+    pub fn on_nodes_generated(&self, event: &DocumentParsedEvent) -> Result<()> {
+        self.apply_attributes(event.get_document(), true)
+    }
+
+    /// `applyAttributes($document, $map)` with the configured classes that are
+    /// generated nodes, or with the others.
+    fn apply_attributes(&self, document: &Node, generated: bool) -> Result<()> {
         if self.resolved.borrow().is_none() {
             let resolved = self.resolve_configured_attributes()?;
             *self.resolved.borrow_mut() = Some(resolved);
         }
 
-        let map = self.resolved.borrow().clone().unwrap_or_default();
+        let mut map = self.resolved.borrow().clone().unwrap_or_default();
+        map.retain(|class, _| GENERATED_NODES.contains(&class.as_str()) == generated);
 
         // Don't bother iterating if no default attributes are configured
         if map.is_empty() {
             return Ok(());
         }
 
-        for node in event.get_document().iterator(0) {
+        for node in document.iterator(0) {
             // Check to see if any default attributes were defined
             let Some(attributes_to_apply) = map.get(node.class()).filter(|a| !a.is_empty()) else {
                 continue;
@@ -393,11 +437,22 @@ impl ApplyDefaultAttributesProcessor {
                 }
             }
 
-            // Merge these attributes into the node
-            if !new_attributes.is_empty() {
-                let merged = merge_attributes(&node.attributes(), &new_attributes);
-                node.data_mut().set("attributes", Value::Array(merged))?;
+            if new_attributes.is_empty() {
+                continue;
             }
+
+            // Merge these attributes into the node, keeping any values it
+            // already has. Classes are combined, not replaced.
+            let existing = node.attributes();
+            let class = Key::from("class");
+            let mut added = PhpArray::new();
+            for (name, value) in new_attributes.iter() {
+                if *name == class || !existing.contains_key(name) {
+                    added.insert(name.clone(), value.clone());
+                }
+            }
+            let merged = merge_attributes(&existing, &added);
+            node.data_mut().set("attributes", Value::Array(merged))?;
         }
         Ok(())
     }

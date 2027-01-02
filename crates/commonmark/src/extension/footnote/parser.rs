@@ -1,7 +1,7 @@
 //! The footnote parsers: definitions (blocks), references and anonymous
 //! (inline) footnotes.
 //!
-//! Upstream: league/commonmark src/Extension/Footnote/Parser/AnonymousFootnoteRefParser.php src/Extension/Footnote/Parser/FootnoteParser.php src/Extension/Footnote/Parser/FootnoteRefParser.php src/Extension/Footnote/Parser/FootnoteStartParser.php
+//! Upstream: league/commonmark src/Extension/Footnote/Parser/AnonymousFootnoteRefParser.php src/Extension/Footnote/Parser/FootnoteBangParser.php src/Extension/Footnote/Parser/FootnoteParser.php src/Extension/Footnote/Parser/FootnoteRefParser.php src/Extension/Footnote/Parser/FootnoteStartParser.php
 
 use std::cell::RefCell;
 
@@ -13,17 +13,18 @@ use crate::config::ReadOnlyConfiguration;
 use crate::environment::{Aware, WeakEnvironment};
 use crate::exception::Result;
 use crate::node::Node;
+use crate::node::inline::Text;
 use crate::normalizer::NormalizerObject;
 use crate::parser::block::{
     BlockContinue, BlockContinueParserInterface, BlockStart, BlockStartParserInterface,
-    SharedBlockContinueParser, shared,
+    ParagraphParser, SharedBlockContinueParser, shared,
 };
 use crate::parser::cursor::INDENT_LEVEL;
 use crate::parser::inline::{InlineParserInterface, InlineParserMatch};
 use crate::parser::{Cursor, InlineParserContext, MarkdownParserState};
 use crate::reference::Reference;
 use crate::renderer::ConfigurationSlot;
-use crate::util::preg;
+use crate::util::{link_parser_helper, preg};
 
 /// `$this->config->get('footnote/footnote_id_prefix')` as a string.
 fn footnote_id_prefix(config: &ConfigurationSlot, class: &str) -> Result<String> {
@@ -151,6 +152,63 @@ impl InlineParserInterface for AnonymousFootnoteRefParser {
     }
 }
 
+/// `FootnoteBangParser`: treats the `!` before a footnote reference as text,
+/// unless it starts an image.
+#[derive(Debug, Default, Clone, Copy)]
+pub struct FootnoteBangParser;
+
+impl Aware for FootnoteBangParser {}
+
+impl FootnoteBangParser {
+    fn is_image(inline_context: &mut InlineParserContext) -> Result<bool> {
+        let mut label = inline_context
+            .get_sub_matches()
+            .first()
+            .cloned()
+            .unwrap_or_default();
+        let length = inline_context.get_full_match_length();
+        let cursor = inline_context.get_cursor();
+        let previous_state = cursor.save_state();
+        cursor.advance_by(length, false);
+
+        let mut is_image = link_parser_helper::parse_inline_link(cursor)?.is_some();
+        if !is_image {
+            let start = cursor.get_position() + 1;
+            let length = link_parser_helper::parse_link_label(cursor)? - 2;
+            if length > 0 {
+                label = cursor.get_substring(start, Some(length));
+            }
+
+            is_image = inline_context.get_reference_map().borrow().contains(&label);
+        }
+
+        inline_context.get_cursor().restore_state(previous_state);
+
+        Ok(is_image)
+    }
+}
+
+impl InlineParserInterface for FootnoteBangParser {
+    fn get_match_definition(&self) -> InlineParserMatch {
+        // Labels with these other characters could end at a different bracket
+        // than the first one
+        InlineParserMatch::regex(r"!\[(\^[^\s\[\]\\`<{]++)\]")
+    }
+
+    fn parse(&self, inline_context: &mut InlineParserContext) -> Result<bool> {
+        if Self::is_image(inline_context)? {
+            return Ok(false);
+        }
+
+        inline_context.get_cursor().advance_by(1, false);
+        inline_context
+            .get_container()
+            .append_child(&Text::node("!"))?;
+
+        Ok(true)
+    }
+}
+
 /// `FootnoteParser`: continues a footnote definition.
 #[derive(Debug)]
 pub struct FootnoteParser {
@@ -187,6 +245,17 @@ impl BlockContinueParserInterface for FootnoteParser {
         }
 
         Ok(BlockContinue::none())
+    }
+
+    fn close_block(&mut self) -> Result<()> {
+        // Leave out trailing blank lines, as looseness checks compare the line
+        // numbers of neighboring blocks
+        let end_line = match self.block.last_child() {
+            Some(last_child) if last_child.is_block() => last_child.end_line(),
+            _ => self.block.start_line(),
+        };
+        self.block.set_end_line(end_line);
+        Ok(())
     }
 
     fn is_container(&self) -> bool {
@@ -280,7 +349,7 @@ impl InlineParserInterface for FootnoteRefParser {
 }
 
 /// `FootnoteStartParser::REGEX_DEFINITION`.
-const REGEX_DEFINITION: &str = "/^\\[\\^([^\\s^\\]]+)\\]\\:\\s?/";
+const REGEX_DEFINITION: &str = "/^\\[\\^([^\\s^\\]]+)\\]\\:[ \\t]*+/";
 
 /// `FootnoteStartParser`: `[^label]:` starts a footnote definition.
 #[derive(Debug, Default, Clone, Copy)]
@@ -294,12 +363,16 @@ impl BlockStartParserInterface for FootnoteStartParser {
         cursor: &mut Cursor,
         parser_state: &MarkdownParserState,
     ) -> Result<Option<BlockStart>> {
-        if cursor.is_indented()
-            || parser_state
-                .get_last_matched_block_parser()
-                .borrow()
-                .can_have_lazy_continuation_lines()
-        {
+        if cursor.is_indented() {
+            return Ok(BlockStart::none());
+        }
+
+        // Footnotes can't interrupt a paragraph, but one with only link
+        // reference definitions so far has no text to interrupt
+        let last_matched = parser_state.get_last_matched_block_parser().borrow();
+        let only_references = last_matched.as_any().is::<ParagraphParser>()
+            && parser_state.get_paragraph_content().is_none();
+        if last_matched.can_have_lazy_continuation_lines() && !only_references {
             return Ok(BlockStart::none());
         }
 

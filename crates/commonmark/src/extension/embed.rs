@@ -26,7 +26,7 @@ use crate::environment::{Aware, Environment, ExtensionInterface};
 use crate::event::{DOCUMENT_PARSED_EVENT, DocumentParsedEvent};
 use crate::exception::{Error, Result};
 use crate::extension::common_mark::node::inline::Link;
-use crate::node::block::Paragraph;
+use crate::node::block::{Document, Paragraph};
 use crate::node::inline::Text;
 use crate::node::{ABSTRACT_BLOCK, Node, NodeValue};
 use crate::parser::block::{
@@ -398,12 +398,17 @@ impl BlockStartParserInterface for EmbedStartParser {
         cursor: &mut Cursor,
         parser_state: &MarkdownParserState,
     ) -> Result<Option<BlockStart>> {
-        if cursor.is_indented()
-            || parser_state.get_paragraph_content().is_some()
-            || !parser_state
+        if cursor.is_indented() {
+            return Ok(BlockStart::none());
+        }
+
+        // Embeds can't interrupt a paragraph
+        let container = parser_state.get_last_matched_block_parser().borrow();
+        if !container.is_container()
+            || parser_state
                 .get_active_block_parser()
                 .borrow()
-                .is_container()
+                .can_have_lazy_continuation_lines()
         {
             return Ok(BlockStart::none());
         }
@@ -427,6 +432,20 @@ impl BlockStartParserInterface for EmbedStartParser {
         // We must be at the end of the line; otherwise, this link was not by
         // itself
         if !cursor.is_at_end() {
+            return Ok(BlockStart::none());
+        }
+
+        // Only a URL directly in the document is embedded; any other is left to
+        // be parsed as a normal paragraph. Lists match every line but can't
+        // contain paragraphs, in which case the line belongs to the list's
+        // parent.
+        let block = container.get_block();
+        let parent = if container.can_contain(&Node::new(Paragraph::default())) {
+            Some(block)
+        } else {
+            block.parent()
+        };
+        if !parent.is_some_and(|parent| parent.is::<Document>()) {
             return Ok(BlockStart::none());
         }
 

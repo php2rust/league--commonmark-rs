@@ -116,7 +116,9 @@ impl TableOfContentsBuilder {
                 continue;
             }
 
-            if node.children().iter().any(Node::is::<HeadingPermalink>) {
+            if node.data().has("heading_permalink/slug")?
+                || node.children().iter().any(Node::is::<HeadingPermalink>)
+            {
                 return node.insert_before(toc);
             }
         }

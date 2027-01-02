@@ -65,6 +65,29 @@ fn testUsesDefaultSlugNormalizer() {
     assert_eq!(slug(&heading), "test-heading");
 }
 
+#[test]
+fn testUsesSlugTextFromNodes() {
+    let processor = HeadingPermalinkProcessor::default();
+    processor
+        .set_environment_ref(&create_environment(&PhpArray::new()))
+        .unwrap();
+
+    let document = Document::node(None);
+    let heading = heading(&document, "Hello ");
+    let text = Text::node("🌍");
+    heading.append_child(&text).unwrap();
+    text.data_mut()
+        .set("heading_permalink/slug_text", Value::from("World"))
+        .unwrap();
+
+    processor
+        .invoke(&DocumentParsedEvent::new(document))
+        .unwrap();
+
+    assert_eq!(slug(&heading), "hello-world");
+    assert_eq!(text.literal().as_deref(), Some("🌍"));
+}
+
 /// The anonymous `TextNormalizerInterface` of
 /// `testCustomSlugNormalizerOption`.
 #[derive(Debug)]

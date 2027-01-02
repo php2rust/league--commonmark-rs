@@ -250,7 +250,9 @@ impl NodeRendererInterface for LinkRenderer {
         let mut attrs = attributes_from_array(&node.attributes());
         let (url, title) = web_resource(node);
 
-        if !is_forbidden(&self.config, LINK_RENDERER, &url)? {
+        if is_forbidden(&self.config, LINK_RENDERER, &url)? {
+            attrs.retain(|(key, _)| key != "href");
+        } else {
             set_attribute(&mut attrs, "href", url);
         }
 

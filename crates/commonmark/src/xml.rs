@@ -49,11 +49,15 @@ impl XmlNodeRendererInterface for FallbackNodeXmlRenderer {
         }
 
         let r#type = if node.is_block() { "block" } else { "inline" };
-        let short_name = class_name
-            .rsplit('\\')
-            .next()
-            .unwrap_or(class_name)
-            .to_ascii_lowercase();
+        let short_name = if class_name.contains("@anonymous") {
+            "anonymous".to_owned()
+        } else {
+            class_name
+                .rsplit('\\')
+                .next()
+                .unwrap_or(class_name)
+                .to_ascii_lowercase()
+        };
 
         let tag = format!("custom_{type}_{short_name}");
         self.class_cache
@@ -139,7 +143,7 @@ impl XmlRenderer {
 
     fn convert_and_escape(value: &Value) -> Result<String> {
         match value {
-            Value::String(s) => Ok(xml::escape(&s.to_string_lossy())),
+            Value::String(s) => Ok(Self::escape(&s.to_string_lossy())),
             Value::Int(_) | Value::Float(_) => Ok(ops::to_string(value)
                 .map_or_else(|_| String::new(), |s| s.to_string_lossy().into_owned())),
             Value::Bool(b) => Ok(if *b { "true" } else { "false" }.to_owned()),
@@ -152,6 +156,20 @@ impl XmlRenderer {
     /// The XML renderer of the node's class: the first renderer the
     /// environment has for it that is an `XmlNodeRendererInterface`, or
     /// `None` for the fallback.
+    /// `escape($string)`: like cmark, replaces the characters that XML 1.0
+    /// doesn't allow, not even as references, with U+FFFD.
+    fn escape(string: &str) -> String {
+        xml::escape(&string.replace(
+            |c: char| {
+                matches!(
+                    c,
+                    '\0'..='\x08' | '\x0b' | '\x0c' | '\x0e'..='\x1f' | '\u{fffe}' | '\u{ffff}'
+                )
+            },
+            "\u{fffd}",
+        ))
+    }
+
     fn find_xml_renderer(&self, node: &Node) -> Result<Option<SharedNodeRenderer>> {
         let class_chain = node.value().class_chain();
         let class = class_chain[0];
@@ -207,7 +225,7 @@ impl DocumentRendererInterface for XmlRenderer {
                 xml.push_str(&Self::tag(&tag_name, &attrs, self_closing)?);
 
                 if let Some(literal) = &literal {
-                    xml.push_str(&xml::escape(literal));
+                    xml.push_str(&Self::escape(literal));
                 }
 
                 if close_immediately && !self_closing {
