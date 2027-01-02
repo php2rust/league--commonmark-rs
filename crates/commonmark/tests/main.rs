@@ -125,8 +125,8 @@ mod functional {
     mod safe_links_test;
     mod spec_test;
     mod delimiter {
-        mod delimiter_processing_test;
-        mod delimiter_without_index_test;
+        pub mod delimiter_processing_test;
+        pub mod delimiter_without_index_test;
     }
 }
 

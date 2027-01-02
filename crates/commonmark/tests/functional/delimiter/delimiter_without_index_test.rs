@@ -30,8 +30,8 @@ fn delimiter_text(literal: &str) -> Result<Node> {
 /// `DoubleBraceParser`: adds `{{` and `}}` to the delimiter stack, with or
 /// without their position. For `{{*`, a single match adds two delimiters.
 #[derive(Debug)]
-struct DoubleBraceParser {
-    with_index: bool,
+pub struct DoubleBraceParser {
+    pub with_index: bool,
 }
 
 impl Aware for DoubleBraceParser {}

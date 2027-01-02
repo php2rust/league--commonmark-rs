@@ -121,7 +121,7 @@ impl TableOfContentsGenerator {
             if let Value::String(slug) = slug
                 && links.len() == linked
             {
-                links.push((node.clone(), slug.to_string_lossy().into_owned()));
+                links.push((node, slug.to_string_lossy().into_owned()));
             }
         }
         Ok(links)

@@ -143,6 +143,7 @@ impl EmailAutolinkCandidateListener {
     /// # Errors
     ///
     /// When the tree cannot be changed.
+    #[expect(clippy::unused_self, reason = "PHP's __invoke() is a method")]
     pub fn invoke(self, event: &DocumentParsedEvent) -> Result<()> {
         let mut candidates = Vec::new();
         let mut depth = 0;

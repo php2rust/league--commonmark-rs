@@ -193,7 +193,7 @@ fn testInlinesOnly() {
 fn get_slugs(html: &str) -> Vec<String> {
     let mut slugs = Vec::new();
     for pattern in [
-        r##"/ id="content-([^"]*)"/"##,
+        r#"/ id="content-([^"]*)"/"#,
         r##"/<li>\s*<a href="#content-([^"]*)"/"##,
     ] {
         for matches in preg::match_all(pattern, html).unwrap() {

@@ -1,5 +1,5 @@
 //! The inputs of upstream's pathological script that versions 2.11.0 to
-//! 2.12.0 added: each must be converted in about linear time.
+//! 2.13.3 added: each must be converted in about linear time.
 //!
 //! The sizes are large enough that quadratic work exceeds the time limit in
 //! a debug build.
@@ -17,6 +17,7 @@ use php2rs_league_commonmark::exception::Result;
 use php2rs_league_commonmark::extension::attributes::AttributesExtension;
 use php2rs_league_commonmark::extension::autolink::AutolinkExtension;
 use php2rs_league_commonmark::extension::common_mark::CommonMarkCoreExtension;
+use php2rs_league_commonmark::extension::emoji::EmojiExtension;
 use php2rs_league_commonmark::extension::footnote::FootnoteExtension;
 use php2rs_league_commonmark::extension::heading_permalink::HeadingPermalinkExtension;
 use php2rs_league_commonmark::extension::strikethrough::StrikethroughExtension;
@@ -27,6 +28,10 @@ use php2rs_league_commonmark::node::inline::Text;
 use php2rs_league_commonmark::share;
 use rstest::rstest;
 
+use super::delimiter::delimiter_processing_test::{
+    UPPERCASE_TEXT, UppercaseDelimiterProcessor, UppercaseTextRenderer,
+};
+use super::delimiter::delimiter_without_index_test::DoubleBraceParser;
 use crate::support::{convert, json_array, trim};
 
 const TIME_LIMIT: Duration = Duration::from_secs(30);
@@ -139,6 +144,42 @@ fn assert_same(expected: &str, actual: &str) {
     String::new(),
 )]
 #[case::rejected_www_autolink_hosts_followed_by_symbols("~www.a_a+".repeat(20_000), String::new())]
+#[case::url_autolink_host_that_alternates_letters_and_symbols(
+    format!("www.{}.com www.x.com", "a+".repeat(100_000)),
+    format!(
+        "<p><a href=\"http://www.{0}.com\">www.{0}.com</a> <a href=\"http://www.x.com\">www.x.com</a></p>",
+        "a+".repeat(100_000)
+    ),
+)]
+#[case::repeated_autolink_prefixes_with_no_dot_or_tag_after_them(
+    "(http://a+".repeat(20_000),
+    String::new(),
+)]
+#[case::url_autolinks_with_many_opening_brackets_in_the_query(
+    format!("http://a.b/?{0}^ http://c.d\n\n[a http://a.b/?{0}^ http://c.d", "a[".repeat(30_000)),
+    {
+        let url = format!("http://a.b/?{}a", "a[".repeat(29_999));
+        let links = format!(
+            "<a href=\"{url}\">{url}</a>[^ <a href=\"http://c.d\">http://c.d</a></p>"
+        );
+        format!("<p>{links}\n<p>[a {links}")
+    },
+)]
+#[case::underscores_that_could_start_an_email_address(
+    "_a".repeat(20_000),
+    format!("<p>{}</p>", "_a".repeat(20_000)),
+)]
+#[case::email_autolinks_before_underscores_that_close_nothing(
+    format!("{}{}a\n", "*a ".repeat(10_000), "a@b.c_ ".repeat(10_000)),
+    format!("<p>{}{}a</p>", "*a ".repeat(10_000), "a@b.c_ ".repeat(10_000)),
+)]
+#[case::email_autolinks_before_underscores_that_close_emphasis(
+    format!("{}a\n", "_a@b.c_ ".repeat(10_000)),
+    format!(
+        "<p>{}a</p>",
+        "<em><a href=\"mailto:a@b.c\">a@b.c</a></em> ".repeat(10_000)
+    ),
+)]
 fn autolinks_are_found_in_linear_time(#[case] input: String, #[case] expected: String) {
     let environment = environment("{}");
     environment.add_extension(share(AutolinkExtension)).unwrap();
@@ -148,6 +189,37 @@ fn autolinks_are_found_in_linear_time(#[case] input: String, #[case] expected: S
     if !expected.is_empty() {
         assert_same(&expected, trim(&html));
     }
+}
+
+#[rstest]
+#[case::many_emoji_shortcodes(":heart:".repeat(20_000), "❤\u{fe0f}".repeat(20_000))]
+#[case::many_unknown_emoji_shortcodes(
+    format!(":heart:{}", " :unknown:".repeat(20_000)),
+    format!("❤\u{fe0f}{}", " :unknown:".repeat(20_000)),
+)]
+#[case::many_colons_that_could_start_or_end_an_emoji_shortcode(
+    format!(":heart: {}", ":a".repeat(20_000)),
+    format!("❤\u{fe0f} {}", ":a".repeat(20_000)),
+)]
+#[case::many_array_slices_with_emoji_shortcodes(
+    format!("{}:heart:", "a[:-1:][0] a[:100:, 0] ".repeat(10_000)),
+    format!("{}❤\u{fe0f}", "a[:-1:][0] a[:100:, 0] ".repeat(10_000)),
+)]
+#[case::multibyte_text_with_emoji_shortcodes_inside_of_words(
+    format!(":heart: é{}", "a:heart:".repeat(20_000)),
+    format!("❤\u{fe0f} é{}", "a:heart:".repeat(20_000)),
+)]
+#[case::unclosed_emoji_shortcode(
+    format!(":heart: :{}", "a".repeat(200_000)),
+    format!("❤\u{fe0f} :{}", "a".repeat(200_000)),
+)]
+fn emoji_in_linear_time(#[case] input: String, #[case] expected: String) {
+    let environment = environment("{}");
+    environment.add_extension(share(EmojiExtension)).unwrap();
+
+    let html = convert_in_time(environment, &input);
+
+    assert_same(&format!("<p>{expected}</p>"), trim(&html));
 }
 
 /// GHSA-3jp3-hwvj-8g9p, test 1.
@@ -314,6 +386,28 @@ fn transparent_delimiters_next_to_each_other() {
     }
 
     convert_in_time(environment, &"@=^".repeat(10_000));
+}
+
+#[test]
+fn delimiters_without_an_index() {
+    let environment = environment("{}");
+    environment
+        .add_inline_parser(share(DoubleBraceParser { with_index: false }), 0)
+        .unwrap();
+    environment
+        .add_delimiter_processor(share(UppercaseDelimiterProcessor))
+        .unwrap();
+    environment
+        .add_renderer(UPPERCASE_TEXT, share(UppercaseTextRenderer), 0)
+        .unwrap();
+    let openers = "{{a ".repeat(20_000);
+
+    let html = convert_in_time(environment, &format!("{openers}[{{{{y}}}}](/u)"));
+
+    assert_same(
+        &format!("<p>{openers}<a href=\"/u\">Y</a></p>"),
+        trim(&html),
+    );
 }
 
 #[test]
